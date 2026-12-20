@@ -19,37 +19,37 @@
 <path d="M 582.8 434.0 L 643.6 434.0 L 643.6 476.0 L 704.4 476.0" fill="none" stroke="#B45309" stroke-width="1.35" stroke-opacity="0.52"/>
 <rect x="42.0" y="260.0" width="290.0" height="60" fill="#1B365D" stroke="#0F172A" stroke-width="1.2"/>
 <text x="187.0" y="296.0" text-anchor="middle" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="15.5" font-weight="700" fill="#FFFDF9">Module 4 · ODE 数值解</text>
-<rect x="408.0" y="127.0" width="181.5" height="38" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.65"/>
-<text x="424.0" y="151.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#1E40AF">单步法与 Runge-Kutta</text>
-<rect x="704.4" y="88.0" width="298.6" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="408.0" y="127.0" width="181.5" height="38" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.65" class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-1" data-node-label="单步法与 Runge-Kutta"/>
+<text class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-1" data-node-label="单步法与 Runge-Kutta" x="424.0" y="151.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#1E40AF">单步法与 Runge-Kutta</text>
+<rect x="704.4" y="88.0" width="298.6" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-1" data-node-label="Butcher 表、局部截断误差与相容性 Σb_i = 1"/>
 <rect x="704.4" y="88.0" width="3.5" height="32" fill="#1E40AF"/>
-<text x="718.4" y="108.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="Butcher 表相容性 $\sum b_i=1$ 与高阶树条件">Butcher 表、局部截断误差与相容性 Σb_i = 1</text>
-<rect x="704.4" y="130.0" width="281.8" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-1" data-node-label="Butcher 表、局部截断误差与相容性 Σb_i = 1" x="718.4" y="108.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="Butcher 表相容性 $\sum b_i=1$ 与高阶树条件">Butcher 表、局部截断误差与相容性 Σb_i = 1</text>
+<rect x="704.4" y="130.0" width="281.8" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-1" data-node-label="显式 RK4 与隐式 Gauss-Legendre 配点 RK"/>
 <rect x="704.4" y="130.0" width="3.5" height="32" fill="#1E40AF"/>
-<text x="718.4" y="150.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">显式 RK4 与隐式 Gauss-Legendre 配点 RK</text>
-<rect x="704.4" y="172.0" width="239.9" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-1" data-node-label="显式 RK4 与隐式 Gauss-Legendre 配点 RK" x="718.4" y="150.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">显式 RK4 与隐式 Gauss-Legendre 配点 RK</text>
+<rect x="704.4" y="172.0" width="239.9" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-1" data-node-label="嵌入对 RK4(5) 自适应步长误差控制"/>
 <rect x="704.4" y="172.0" width="3.5" height="32" fill="#1E40AF"/>
-<text x="718.4" y="192.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">嵌入对 RK4(5) 自适应步长误差控制</text>
-<rect x="408.0" y="271.0" width="220.4" height="38" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.65"/>
-<text x="424.0" y="295.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#0F766E">线性多步法与 Dahlquist 屏障</text>
-<rect x="704.4" y="232.0" width="298.3" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-1" data-node-label="嵌入对 RK4(5) 自适应步长误差控制" x="718.4" y="192.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">嵌入对 RK4(5) 自适应步长误差控制</text>
+<rect x="408.0" y="271.0" width="220.4" height="38" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.65" class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-2" data-node-label="线性多步法与 Dahlquist 屏障"/>
+<text class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-2" data-node-label="线性多步法与 Dahlquist 屏障" x="424.0" y="295.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#0F766E">线性多步法与 Dahlquist 屏障</text>
+<rect x="704.4" y="232.0" width="298.3" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-2" data-node-label="特征多项式 ρ(ζ), σ(ζ) 与零稳定性根条件"/>
 <rect x="704.4" y="232.0" width="3.5" height="32" fill="#0F766E"/>
-<text x="718.4" y="252.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="零稳定性要求 $\rho(\zeta)=0$ 满足 $|\zeta|\le 1$ 且模 1 根为单根">特征多项式 ρ(ζ), σ(ζ) 与零稳定性根条件</text>
-<rect x="704.4" y="274.0" width="297.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-2" data-node-label="特征多项式 ρ(ζ), σ(ζ) 与零稳定性根条件" x="718.4" y="252.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="零稳定性要求 $\rho(\zeta)=0$ 满足 $|\zeta|\le 1$ 且模 1 根为单根">特征多项式 ρ(ζ), σ(ζ) 与零稳定性根条件</text>
+<rect x="704.4" y="274.0" width="297.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-2" data-node-label="Dahlquist 等价定理：相容 + 零稳定 &lt;=&gt; 收敛"/>
 <rect x="704.4" y="274.0" width="3.5" height="32" fill="#0F766E"/>
-<text x="718.4" y="294.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Dahlquist 等价定理：相容 + 零稳定 &lt;=&gt; 收敛</text>
-<rect x="704.4" y="316.0" width="320.0" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-2" data-node-label="Dahlquist 等价定理：相容 + 零稳定 &lt;=&gt; 收敛" x="718.4" y="294.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Dahlquist 等价定理：相容 + 零稳定 &lt;=&gt; 收敛</text>
+<rect x="704.4" y="316.0" width="320.0" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-2" data-node-label="Dahlquist 第一屏障与第二屏障：A-稳定阶数 ≤ 2"/>
 <rect x="704.4" y="316.0" width="3.5" height="32" fill="#0F766E"/>
-<text x="718.4" y="336.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="Dahlquist 第二屏障：A-稳定多步法阶数 $\le 2$">Dahlquist 第一屏障与第二屏障：A-稳定阶数 ≤ 2</text>
-<rect x="408.0" y="415.0" width="174.8" height="38" fill="#FFFBEB" stroke="#B45309" stroke-width="1.65"/>
-<text x="424.0" y="439.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#B45309">刚性方程与保结构积分</text>
-<rect x="704.4" y="376.0" width="275.7" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-2" data-node-label="Dahlquist 第一屏障与第二屏障：A-稳定阶数 ≤ 2" x="718.4" y="336.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="Dahlquist 第二屏障：A-稳定多步法阶数 $\le 2$">Dahlquist 第一屏障与第二屏障：A-稳定阶数 ≤ 2</text>
+<rect x="408.0" y="415.0" width="174.8" height="38" fill="#FFFBEB" stroke="#B45309" stroke-width="1.65" class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-3" data-node-label="刚性方程与保结构积分"/>
+<text class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-3" data-node-label="刚性方程与保结构积分" x="424.0" y="439.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#B45309">刚性方程与保结构积分</text>
+<rect x="704.4" y="376.0" width="275.7" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-3" data-node-label="绝对稳定域 |R(z)| ≤ 1、A-稳定与 L-稳定"/>
 <rect x="704.4" y="376.0" width="3.5" height="32" fill="#B45309"/>
-<text x="718.4" y="396.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="稳定函数 $R(z)$ 满足 $|R(z)|\le 1$ 与 $\lim_{z\to\infty}R(z)=0$">绝对稳定域 |R(z)| ≤ 1、A-稳定与 L-稳定</text>
-<rect x="704.4" y="418.0" width="272.9" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-3" data-node-label="绝对稳定域 |R(z)| ≤ 1、A-稳定与 L-稳定" x="718.4" y="396.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="稳定函数 $R(z)$ 满足 $|R(z)|\le 1$ 与 $\lim_{z\to\infty}R(z)=0$">绝对稳定域 |R(z)| ≤ 1、A-稳定与 L-稳定</text>
+<rect x="704.4" y="418.0" width="272.9" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-3" data-node-label="向后欧拉、梯形法、BDF1–6 与 Radau IIA"/>
 <rect x="704.4" y="418.0" width="3.5" height="32" fill="#B45309"/>
-<text x="718.4" y="438.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">向后欧拉、梯形法、BDF1–6 与 Radau IIA</text>
-<rect x="704.4" y="460.0" width="311.6" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-3" data-node-label="向后欧拉、梯形法、BDF1–6 与 Radau IIA" x="718.4" y="438.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">向后欧拉、梯形法、BDF1–6 与 Radau IIA</text>
+<rect x="704.4" y="460.0" width="311.6" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-3" data-node-label="哈密顿系统辛欧拉 / Störmer-Verlet 能量保界"/>
 <rect x="704.4" y="460.0" width="3.5" height="32" fill="#B45309"/>
-<text x="718.4" y="480.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">哈密顿系统辛欧拉 / Störmer-Verlet 能量保界</text>
+<text class="mm-node-hit" data-chapter-id="ch4" data-card-id="kc-ch4-3" data-node-label="哈密顿系统辛欧拉 / Störmer-Verlet 能量保界" x="718.4" y="480.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">哈密顿系统辛欧拉 / Störmer-Verlet 能量保界</text>
 </svg>

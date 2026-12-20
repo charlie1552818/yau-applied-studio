@@ -19,37 +19,37 @@
 <path d="M 540.7 434.0 L 599.7 434.0 L 599.7 476.0 L 658.8 476.0" fill="none" stroke="#B45309" stroke-width="1.35" stroke-opacity="0.52"/>
 <rect x="42.0" y="260.0" width="290.0" height="60" fill="#1B365D" stroke="#0F172A" stroke-width="1.2"/>
 <text x="187.0" y="296.0" text-anchor="middle" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="15.5" font-weight="700" fill="#FFFDF9">Module 1 · 逼近与积分</text>
-<rect x="408.0" y="127.0" width="146.6" height="38" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.65"/>
-<text x="424.0" y="151.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#1E40AF">多项式与样条插值</text>
-<rect x="658.8" y="88.0" width="359.3" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="408.0" y="127.0" width="146.6" height="38" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.65" class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-1" data-node-label="多项式与样条插值"/>
+<text class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-1" data-node-label="多项式与样条插值" x="424.0" y="151.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#1E40AF">多项式与样条插值</text>
+<rect x="658.8" y="88.0" width="359.3" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-1" data-node-label="插值余项 f(x)-p_n(x) = f^(n+1)(ξ)/(n+1)! · ω(x)"/>
 <rect x="658.8" y="88.0" width="3.5" height="32" fill="#1E40AF"/>
-<text x="672.8" y="108.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="插值余项 $f(x)-p_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}\prod_{i=0}^n(x-x_i)$">插值余项 f(x)-p_n(x) = f^(n+1)(ξ)/(n+1)! · ω(x)</text>
-<rect x="658.8" y="130.0" width="367.6" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-1" data-node-label="插值余项 f(x)-p_n(x) = f^(n+1)(ξ)/(n+1)! · ω(x)" x="672.8" y="108.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="插值余项 $f(x)-p_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}\prod_{i=0}^n(x-x_i)$">插值余项 f(x)-p_n(x) = f^(n+1)(ξ)/(n+1)! · ω(x)</text>
+<rect x="658.8" y="130.0" width="367.6" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-1" data-node-label="Runge 现象与 Chebyshev 节点极小化 ||ω||_∞ = 2^(1-n)"/>
 <rect x="658.8" y="130.0" width="3.5" height="32" fill="#1E40AF"/>
-<text x="672.8" y="150.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="Chebyshev 节点极小化 $\|\omega_{n+1}\|_\infty = 2^{-n}$">Runge 现象与 Chebyshev 节点极小化 ||ω||_∞ = 2^(1-n)</text>
-<rect x="658.8" y="172.0" width="213.9" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-1" data-node-label="Runge 现象与 Chebyshev 节点极小化 ||ω||_∞ = 2^(1-n)" x="672.8" y="150.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="Chebyshev 节点极小化 $\|\omega_{n+1}\|_\infty = 2^{-n}$">Runge 现象与 Chebyshev 节点极小化 ||ω||_∞ = 2^(1-n)</text>
+<rect x="658.8" y="172.0" width="213.9" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-1" data-node-label="自然三次样条极小曲率变分性质"/>
 <rect x="658.8" y="172.0" width="3.5" height="32" fill="#1E40AF"/>
-<text x="672.8" y="192.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">自然三次样条极小曲率变分性质</text>
-<rect x="408.0" y="271.0" width="174.8" height="38" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.65"/>
-<text x="424.0" y="295.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#0F766E">正交多项式与数值积分</text>
-<rect x="658.8" y="232.0" width="313.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-1" data-node-label="自然三次样条极小曲率变分性质" x="672.8" y="192.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">自然三次样条极小曲率变分性质</text>
+<rect x="408.0" y="271.0" width="174.8" height="38" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.65" class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-2" data-node-label="正交多项式与数值积分"/>
+<text class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-2" data-node-label="正交多项式与数值积分" x="424.0" y="295.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#0F766E">正交多项式与数值积分</text>
+<rect x="658.8" y="232.0" width="313.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-2" data-node-label="Gauss-Legendre n 点求积达到 2n-1 阶代数精度"/>
 <rect x="658.8" y="232.0" width="3.5" height="32" fill="#0F766E"/>
-<text x="672.8" y="252.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="Gauss-Legendre $n$ 点求积代数精度 $2n-1$">Gauss-Legendre n 点求积达到 2n-1 阶代数精度</text>
-<rect x="658.8" y="274.0" width="318.8" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-2" data-node-label="Gauss-Legendre n 点求积达到 2n-1 阶代数精度" x="672.8" y="252.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="Gauss-Legendre $n$ 点求积代数精度 $2n-1$">Gauss-Legendre n 点求积达到 2n-1 阶代数精度</text>
+<rect x="658.8" y="274.0" width="318.8" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-2" data-node-label="复合梯形/Simpson 误差与 Euler-Maclaurin 展开"/>
 <rect x="658.8" y="274.0" width="3.5" height="32" fill="#0F766E"/>
-<text x="672.8" y="294.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">复合梯形/Simpson 误差与 Euler-Maclaurin 展开</text>
-<rect x="658.8" y="316.0" width="217.1" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-2" data-node-label="复合梯形/Simpson 误差与 Euler-Maclaurin 展开" x="672.8" y="294.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">复合梯形/Simpson 误差与 Euler-Maclaurin 展开</text>
+<rect x="658.8" y="316.0" width="217.1" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-2" data-node-label="Romberg 外推加速与自适应积分"/>
 <rect x="658.8" y="316.0" width="3.5" height="32" fill="#0F766E"/>
-<text x="672.8" y="336.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Romberg 外推加速与自适应积分</text>
-<rect x="408.0" y="415.0" width="132.7" height="38" fill="#FFFBEB" stroke="#B45309" stroke-width="1.65"/>
-<text x="424.0" y="439.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#B45309">最佳逼近与 FFT</text>
-<rect x="658.8" y="376.0" width="295.7" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-2" data-node-label="Romberg 外推加速与自适应积分" x="672.8" y="336.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Romberg 外推加速与自适应积分</text>
+<rect x="408.0" y="415.0" width="132.7" height="38" fill="#FFFBEB" stroke="#B45309" stroke-width="1.65" class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-3" data-node-label="最佳逼近与 FFT"/>
+<text class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-3" data-node-label="最佳逼近与 FFT" x="424.0" y="439.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#B45309">最佳逼近与 FFT</text>
+<rect x="658.8" y="376.0" width="295.7" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-3" data-node-label="Chebyshev 交错点定理与最佳一致逼近唯一性"/>
 <rect x="658.8" y="376.0" width="3.5" height="32" fill="#B45309"/>
-<text x="672.8" y="396.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Chebyshev 交错点定理与最佳一致逼近唯一性</text>
-<rect x="658.8" y="418.0" width="242.8" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-3" data-node-label="Chebyshev 交错点定理与最佳一致逼近唯一性" x="672.8" y="396.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Chebyshev 交错点定理与最佳一致逼近唯一性</text>
+<rect x="658.8" y="418.0" width="242.8" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-3" data-node-label="正交投影与 L^2 最小二乘 Gram 矩阵"/>
 <rect x="658.8" y="418.0" width="3.5" height="32" fill="#B45309"/>
-<text x="672.8" y="438.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="正交投影与 $L^2$ 最小二乘 Gram 矩阵">正交投影与 L^2 最小二乘 Gram 矩阵</text>
-<rect x="658.8" y="460.0" width="296.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-3" data-node-label="正交投影与 L^2 最小二乘 Gram 矩阵" x="672.8" y="438.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="正交投影与 $L^2$ 最小二乘 Gram 矩阵">正交投影与 L^2 最小二乘 Gram 矩阵</text>
+<rect x="658.8" y="460.0" width="296.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-3" data-node-label="DFT 幺正性与 Cooley-Tukey O(N log N) 分治"/>
 <rect x="658.8" y="460.0" width="3.5" height="32" fill="#B45309"/>
-<text x="672.8" y="480.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="DFT 幺正性与 Cooley-Tukey $O(N\log N)$ 分治">DFT 幺正性与 Cooley-Tukey O(N log N) 分治</text>
+<text class="mm-node-hit" data-chapter-id="ch1" data-card-id="kc-ch1-3" data-node-label="DFT 幺正性与 Cooley-Tukey O(N log N) 分治" x="672.8" y="480.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="DFT 幺正性与 Cooley-Tukey $O(N\log N)$ 分治">DFT 幺正性与 Cooley-Tukey O(N log N) 分治</text>
 </svg>

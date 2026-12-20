@@ -19,37 +19,37 @@
 <path d="M 554.6 434.0 L 592.6 434.0 L 592.6 476.0 L 630.6 476.0" fill="none" stroke="#B45309" stroke-width="1.35" stroke-opacity="0.52"/>
 <rect x="42.0" y="260.0" width="290.0" height="60" fill="#1B365D" stroke="#0F172A" stroke-width="1.2"/>
 <text x="187.0" y="296.0" text-anchor="middle" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="15.5" font-weight="700" fill="#FFFDF9">Module 2 · 非线性求解</text>
-<rect x="408.0" y="127.0" width="132.5" height="38" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.65"/>
-<text x="424.0" y="151.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#1E40AF">不动点与收敛阶</text>
-<rect x="630.6" y="88.0" width="283.0" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="408.0" y="127.0" width="132.5" height="38" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.65" class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-1" data-node-label="不动点与收敛阶"/>
+<text class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-1" data-node-label="不动点与收敛阶" x="424.0" y="151.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#1E40AF">不动点与收敛阶</text>
+<rect x="630.6" y="88.0" width="283.0" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-1" data-node-label="Banach 压缩映射定理与误差界 ||x_k - x*||"/>
 <rect x="630.6" y="88.0" width="3.5" height="32" fill="#1E40AF"/>
-<text x="644.6" y="108.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="压缩映射误差界 $\|x_k-x^*\|\le \frac{L^k}{1-L}\|x_1-x_0\|$">Banach 压缩映射定理与误差界 ||x_k - x*||</text>
-<rect x="630.6" y="130.0" width="277.1" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-1" data-node-label="Banach 压缩映射定理与误差界 ||x_k - x*||" x="644.6" y="108.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="压缩映射误差界 $\|x_k-x^*\|\le \frac{L^k}{1-L}\|x_1-x_0\|$">Banach 压缩映射定理与误差界 ||x_k - x*||</text>
+<rect x="630.6" y="130.0" width="277.1" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-1" data-node-label="收敛阶 p 定义与局部导数判据 |g&#x27;(x*)| &lt; 1"/>
 <rect x="630.6" y="130.0" width="3.5" height="32" fill="#1E40AF"/>
-<text x="644.6" y="150.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="局部收敛判据 $|g'(x^*)|&lt;1$ 与 $p$ 阶收敛条件 $g^{(j)}(x^*)=0$">收敛阶 p 定义与局部导数判据 |g'(x*)| &lt; 1</text>
-<rect x="630.6" y="172.0" width="253.1" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-1" data-node-label="收敛阶 p 定义与局部导数判据 |g&#x27;(x*)| &lt; 1" x="644.6" y="150.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="局部收敛判据 $|g'(x^*)|&lt;1$ 与 $p$ 阶收敛条件 $g^{(j)}(x^*)=0$">收敛阶 p 定义与局部导数判据 |g'(x*)| &lt; 1</text>
+<rect x="630.6" y="172.0" width="253.1" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-1" data-node-label="Aitken Δ² 加速与 Steffensen 迭代"/>
 <rect x="630.6" y="172.0" width="3.5" height="32" fill="#1E40AF"/>
-<text x="644.6" y="192.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="Aitken $\Delta^2$ 加速与 Steffensen 无导数二阶法">Aitken Δ² 加速与 Steffensen 迭代</text>
-<rect x="408.0" y="271.0" width="146.6" height="38" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.65"/>
-<text x="424.0" y="295.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#0F766E">一维牛顿与割线法</text>
-<rect x="630.6" y="232.0" width="293.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-1" data-node-label="Aitken Δ² 加速与 Steffensen 迭代" x="644.6" y="192.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="Aitken $\Delta^2$ 加速与 Steffensen 无导数二阶法">Aitken Δ² 加速与 Steffensen 迭代</text>
+<rect x="408.0" y="271.0" width="146.6" height="38" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.65" class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-2" data-node-label="一维牛顿与割线法"/>
+<text class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-2" data-node-label="一维牛顿与割线法" x="424.0" y="295.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#0F766E">一维牛顿与割线法</text>
+<rect x="630.6" y="232.0" width="293.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-2" data-node-label="单根二次收敛 e_{k+1} ≈ [f&#x27;&#x27;/(2f&#x27;)] e_k²"/>
 <rect x="630.6" y="232.0" width="3.5" height="32" fill="#0F766E"/>
-<text x="644.6" y="252.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="单根二次收敛 $e_{k+1}\approx \frac{f''(x^*)}{2f'(x^*)}e_k^2$">单根二次收敛 e_{k+1} ≈ [f''/(2f')] e_k²</text>
-<rect x="630.6" y="274.0" width="319.8" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-2" data-node-label="单根二次收敛 e_{k+1} ≈ [f&#x27;&#x27;/(2f&#x27;)] e_k²" x="644.6" y="252.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="单根二次收敛 $e_{k+1}\approx \frac{f''(x^*)}{2f'(x^*)}e_k^2$">单根二次收敛 e_{k+1} ≈ [f''/(2f')] e_k²</text>
+<rect x="630.6" y="274.0" width="319.8" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-2" data-node-label="重根退化为线性收敛，修正步长 m·f/f&#x27; 恢复二阶"/>
 <rect x="630.6" y="274.0" width="3.5" height="32" fill="#0F766E"/>
-<text x="644.6" y="294.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="$m$ 重根退化为线性收敛，步长 $m\frac{f}{f'}$ 恢复二阶">重根退化为线性收敛，修正步长 m·f/f' 恢复二阶</text>
-<rect x="630.6" y="316.0" width="298.6" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-2" data-node-label="重根退化为线性收敛，修正步长 m·f/f&#x27; 恢复二阶" x="644.6" y="294.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="$m$ 重根退化为线性收敛，步长 $m\frac{f}{f'}$ 恢复二阶">重根退化为线性收敛，修正步长 m·f/f' 恢复二阶</text>
+<rect x="630.6" y="316.0" width="298.6" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-2" data-node-label="割线法黄金比例收敛阶 p = (1+√5)/2 ≈ 1.618"/>
 <rect x="630.6" y="316.0" width="3.5" height="32" fill="#0F766E"/>
-<text x="644.6" y="336.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="割线法超线性收敛阶 $p=\frac{1+\sqrt{5}}{2}\approx 1.618$">割线法黄金比例收敛阶 p = (1+√5)/2 ≈ 1.618</text>
-<rect x="408.0" y="415.0" width="146.6" height="38" fill="#FFFBEB" stroke="#B45309" stroke-width="1.65"/>
-<text x="424.0" y="439.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#B45309">高维非线性方程组</text>
-<rect x="630.6" y="376.0" width="310.3" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-2" data-node-label="割线法黄金比例收敛阶 p = (1+√5)/2 ≈ 1.618" x="644.6" y="336.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="割线法超线性收敛阶 $p=\frac{1+\sqrt{5}}{2}\approx 1.618$">割线法黄金比例收敛阶 p = (1+√5)/2 ≈ 1.618</text>
+<rect x="408.0" y="415.0" width="146.6" height="38" fill="#FFFBEB" stroke="#B45309" stroke-width="1.65" class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-3" data-node-label="高维非线性方程组"/>
+<text class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-3" data-node-label="高维非线性方程组" x="424.0" y="439.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#B45309">高维非线性方程组</text>
+<rect x="630.6" y="376.0" width="310.3" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-3" data-node-label="多元牛顿法 Jacobian 迭代与 Kantorovich 定理"/>
 <rect x="630.6" y="376.0" width="3.5" height="32" fill="#B45309"/>
-<text x="644.6" y="396.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">多元牛顿法 Jacobian 迭代与 Kantorovich 定理</text>
-<rect x="630.6" y="418.0" width="354.8" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-3" data-node-label="多元牛顿法 Jacobian 迭代与 Kantorovich 定理" x="644.6" y="396.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">多元牛顿法 Jacobian 迭代与 Kantorovich 定理</text>
+<rect x="630.6" y="418.0" width="354.8" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-3" data-node-label="Broyden 秩一更新与拟牛顿 BFGS / Sherman-Morrison"/>
 <rect x="630.6" y="418.0" width="3.5" height="32" fill="#B45309"/>
-<text x="644.6" y="438.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Broyden 秩一更新与拟牛顿 BFGS / Sherman-Morrison</text>
-<rect x="630.6" y="460.0" width="265.3" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-3" data-node-label="Broyden 秩一更新与拟牛顿 BFGS / Sherman-Morrison" x="644.6" y="438.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Broyden 秩一更新与拟牛顿 BFGS / Sherman-Morrison</text>
+<rect x="630.6" y="460.0" width="265.3" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-3" data-node-label="阻尼牛顿线搜索、信赖域与同伦路径跟踪"/>
 <rect x="630.6" y="460.0" width="3.5" height="32" fill="#B45309"/>
-<text x="644.6" y="480.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">阻尼牛顿线搜索、信赖域与同伦路径跟踪</text>
+<text class="mm-node-hit" data-chapter-id="ch2" data-card-id="kc-ch2-3" data-node-label="阻尼牛顿线搜索、信赖域与同伦路径跟踪" x="644.6" y="480.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">阻尼牛顿线搜索、信赖域与同伦路径跟踪</text>
 </svg>

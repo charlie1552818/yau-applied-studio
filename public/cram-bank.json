@@ -1,0 +1,1190 @@
+{
+  "version": "2026-12-20-v1",
+  "siteId": "yau-applied-studio",
+  "title": "丘赛应用计算 · 考前速背与盲背自测卡",
+  "subtitle": "紧扣丘成桐大学生数学竞赛（应用与计算数学方向 · 林家翘奖）官方 6 大模块与 2019–2026 真题，覆盖 44 张高密度考情规律、符号陷阱、秒杀二级结论、对比速查表与压轴口试套路卡",
+  "categories": [
+    {
+      "id": "intel",
+      "label": "考情与分值规律",
+      "description": "基于 2019–2026 全部 20 套丘赛应用与计算数学官方真题统计的赛制、模块权重与命题趋势"
+    },
+    {
+      "id": "conventions",
+      "label": "符号约定与陷阱",
+      "description": "DFT 归一化、条件数平方恶化、Dahlquist 单根、L-稳定、CFL、FEM 边界与 KKT 等高频失分点"
+    },
+    {
+      "id": "corollaries",
+      "label": "秒杀二级结论",
+      "description": "考场直接落笔或快速验算的硬核定理、精确常数界与误差阶公式"
+    },
+    {
+      "id": "tables",
+      "label": "核心对比结论表",
+      "description": "8 张跨方法全景对照表，一表打通算法选型、复杂度、稳定性与误差阶差异"
+    },
+    {
+      "id": "playbooks",
+      "label": "压轴大题与口试套路",
+      "description": "半决赛证明压轴题标准推演模板与清华总决赛 40+30 分钟全英文黑板口试策略"
+    }
+  ],
+  "items": [
+    {
+      "id": "acm-cram-intel-01",
+      "categoryId": "intel",
+      "chapterId": "ch3",
+      "tier": "S",
+      "title": "丘赛应用计算赛制与林家翘奖晋级规则",
+      "prompt": "应用与计算数学方向的半决赛笔试时长、题量、语言要求是什么？清华总决赛个人口试流程与林家翘奖名额如何分配？",
+      "answerMarkdown": "- **半决赛笔试**：每年 5 月中旬举行，==2 小时全英文闭卷，固定 5–6 道大型推导与证明题==，不考纯数值手算填表，核心考查严格误差界、稳定性证明与算法构造。\n- **清华总决赛**：半决赛前约 15 名入围，个人单项赛采用 ==40 分钟独立演草 + 30 分钟全英文黑板口试==，评委会在推导节点实时追问假设弱化与反例。\n- **奖项设置**：单项最高奖为林家翘奖，通常设个人金奖 1 名、银奖 3 名、铜奖 6 名；同时与其余方向合算全能赛 Overall 与团体赛 Team。",
+      "pitfall": "笔试为全英文作答，若只记住中文名词而写不出 coercivity、zero-stability、backward stability、complementary slackness 等术语，会严重拖慢 2 小时答题节奏。",
+      "tags": [
+        "赛制",
+        "林家翘奖",
+        "半决赛",
+        "总决赛口试"
+      ],
+      "cardId": "kc-ch3-1",
+      "textbookRef": {
+        "bookTitle": "丘赛应用与计算数学官方考试大纲",
+        "topic": "官方考纲与参考书目全览",
+        "pdfUrl": "materials/syllabus/yau-acm-official-syllabus.pdf",
+        "docFile": "yau-acm-official-syllabus.pdf",
+        "pageNum": 1,
+        "endPageNum": 3,
+        "totalPages": 3
+      }
+    },
+    {
+      "id": "acm-cram-intel-02",
+      "categoryId": "intel",
+      "chapterId": "ch5",
+      "tier": "S",
+      "title": "2019–2026 真题权重金字塔：数值线代与 PDE 占 46%",
+      "prompt": "汇总 2019–2026 全部 20 套官方笔试与总决赛真题共 82 题，六大模块的真实出题占比呈现什么结构？",
+      "answerMarkdown": "统计站内收录的 2019–2026 全部 82 道官方真题：\n- **第一梯队约 46%**：==PDE 数值解 20 题占 24.4%，数值线性代数 18 题占 22.0%==，合计 38 题占 46.3%，是半决赛与总决赛的绝对主战场。\n- **第二梯队约 34%**：最优化、应用建模与蒙特卡洛 16 题占 19.5%，常微分方程与刚性系统 11 题占 13.4%，合计 27 题占 32.9%。\n- **第三梯队约 20%**：插值逼近与 FFT 11 题占 13.4%，非线性方程与不动点 6 题占 7.3%，合计 17 题占 20.7%。\n\n==将数值线代、PDE、刚性 ODE 与凸优化四大板块吃透，即可覆盖近 80% 的核心分值。==",
+      "pitfall": "复习时若把过半精力耗在冷门初等插值变形上，而对 Krylov 极小性、刚性 A/L-稳定与有限元 Lax-Milgram 推演不熟，考场往往会在后四道大题连续失血。",
+      "tags": [
+        "权重分布",
+        "真题统计",
+        "备赛策略"
+      ],
+      "cardId": "kc-ch5-2",
+      "textbookRef": {
+        "bookTitle": "2027 备赛逐日计划",
+        "topic": "34 周阶段地图与模块权重规划",
+        "pdfUrl": "materials/syllabus/yau-acm-2027-prep-plan.pdf",
+        "docFile": "yau-acm-2027-prep-plan.pdf",
+        "pageNum": 1,
+        "endPageNum": 6,
+        "totalPages": 20
+      }
+    },
+    {
+      "id": "acm-cram-intel-03",
+      "categoryId": "intel",
+      "chapterId": "ch3",
+      "tier": "S",
+      "title": "数值线代命题主线：正交不变性、带位移 QR 与谱迭代",
+      "prompt": "历年丘赛数值线代大题最偏爱哪三类证明结构？2025 与 2026 半决赛分别考查了什么核心定理？",
+      "answerMarkdown": "- **正交分解与 SVD 极值**：2021 P4 与 2025 P4 围绕 ==SVD 旋转不变性、Eckart-Young 最佳子空间逼近与亏秩最小二乘== 设问。\n- **特征值算法结构定理**：2026 P4 直接考查 ==带位移 QR 迭代的唯一性、正交相似不变性、精确特征值位移一步降阶与累计幂乘积分解== $\\hat{Q}_k\\hat{R}_k=\\prod_{i=0}^{k-1}(A-\\sigma_i I)$；2026 P5 考查非对称矩阵不动点与奇异值/正规性条件。\n- **稀疏迭代与 Krylov 极小化**：2020 P6、2022 总决赛与多套资格考反复考查 Jacobi/GS 谱半径关系、CG 的 Chebyshev 误差界与 GMRES 残差最优性。",
+      "pitfall": "不要只背算法伪代码步骤，丘赛几乎每道线代大题都要求从正交性、奇异值极小极大原理或 Krylov 多项式空间出发写出严格证明。",
+      "tags": [
+        "SVD",
+        "带位移QR",
+        "Krylov",
+        "2026真题"
+      ],
+      "cardId": "kc-ch3-2",
+      "textbookRef": {
+        "bookTitle": "Trefethen & Bau《数值线性代数》",
+        "topic": "Lectures 4–5 SVD 与 Part V QR 特征值",
+        "pdfUrl": "materials/textbooks/trefethen-bau-numerical-linear-algebra.pdf",
+        "docFile": "trefethen-bau-numerical-linear-algebra.pdf",
+        "pageNum": 31,
+        "endPageNum": 46,
+        "totalPages": 371
+      }
+    },
+    {
+      "id": "acm-cram-intel-04",
+      "categoryId": "intel",
+      "chapterId": "ch5",
+      "tier": "S",
+      "title": "PDE 数值解命题升级：FEM 变分与全离散能量法合流",
+      "prompt": "对比 2020–2024 与 2025–2026 的 PDE 真题，命题从单一差分格式演进到了什么高度？",
+      "answerMarkdown": "- **早年双轨独立**：传统半决赛常将有限差分 von Neumann/CFL 分析（如 2020 P5、2022 P5、2023 P5）与椭圆有限元 Lax-Milgram/Céa（如 2021 P6、2024 P5）分题考查。\n- **近年全离散融合**：==2026 半决赛 P1 将对流扩散方程的 P1 Lagrange 有限元空间离散与隐式欧拉时间离散合一==，要求连贯完成弱形式、无散度对流项能量消去、无条件 $L^2$ 稳定证明与三对角/非对称线性系统组装。\n- **双范数稳定并重**：2025 P5 要求同时对反应扩散 $\\theta$-格式给出 ==$\\ell^\\infty$ 极大值原理衰减条件与 $\\ell^2$ 能量/von Neumann 稳定条件==。",
+      "pitfall": "写有限元大题时常遗漏检验函数空间 $H_0^1(\\Omega)$ 的边界约束声明，或在证明能量稳定时忘记利用分部积分说明对流项 $\\int b u_x u\\,\\mathrm{d}x = 0$。",
+      "tags": [
+        "P1有限元",
+        "全离散",
+        "能量稳定",
+        "2026P1"
+      ],
+      "cardId": "kc-ch5-3",
+      "textbookRef": {
+        "bookTitle": "ETH Hiptmair《偏微分方程数值方法》2025",
+        "topic": "Ch.1.8–2.3 椭圆变分与一维 P1 有限元组装",
+        "pdfUrl": "materials/textbooks/eth-hiptmair-numpde-2025.pdf",
+        "docFile": "eth-hiptmair-numpde-2025.pdf",
+        "pageNum": 115,
+        "endPageNum": 156,
+        "totalPages": 1018
+      }
+    },
+    {
+      "id": "acm-cram-intel-05",
+      "categoryId": "intel",
+      "chapterId": "ch6",
+      "tier": "A",
+      "title": "优化与建模压轴风向：无限维泛函、凸对偶与渐近/MC",
+      "prompt": "模块 6 最优化、应用建模与蒙特卡洛在近年半决赛和总决赛中主要通过哪些载体拉区分度？",
+      "answerMarkdown": "- **凸分析与非光滑优化**：==2025 总决赛团体 P2 考查 Log-Sum-Exp 凸共轭与负熵变分原理，2026 P6 考查次微分、近端算子与凸集投影==，均高度贴合 Boyd《凸优化》Ch.3/5/9。\n- **无限维非线性求解**：2026 P2 将牛顿法与 BFGS 拟牛顿法搬入 Sobolev 空间 $H_0^1$，考查 Fréchet 导数、二阶收敛与曲率正定保持。\n- **应用渐近与随机模拟**：总决赛个人与团体卷频现奇异摄动边界层匹配、WKB 展开、随机游走扩散极限、重要性抽样方差缩减与 QMC 误差界。",
+      "pitfall": "只准备有限维光滑无约束优化会在这类压轴题吃亏；务必熟练计算示性函数、$\\ell_1$ 范数与分段最大值的次微分及共轭函数。",
+      "tags": [
+        "凸对偶",
+        "近端算子",
+        "Fréchet导数",
+        "奇异摄动"
+      ],
+      "cardId": "kc-ch6-2",
+      "textbookRef": {
+        "bookTitle": "Boyd & Vandenberghe《凸优化》",
+        "topic": "Ch.5.1–5.5 Lagrange 对偶与 KKT 理论",
+        "pdfUrl": "materials/textbooks/boyd-vandenberghe-convex-optimization.pdf",
+        "docFile": "boyd-vandenberghe-convex-optimization.pdf",
+        "pageNum": 229,
+        "endPageNum": 266,
+        "totalPages": 714
+      }
+    },
+    {
+      "id": "acm-cram-intel-06",
+      "categoryId": "intel",
+      "chapterId": "ch1",
+      "tier": "A",
+      "title": "前两题抢分策略：Chebyshev、正交多项式与收敛阶测定",
+      "prompt": "半决赛试卷的 P1–P2 常来自模块 1 与模块 2，如何在开场 30 分钟内稳拿这两题满分？",
+      "answerMarkdown": "- **模块 1 固定套路**：==Chebyshev 极值/零点余项界（2021 P1）、三次样条 $S''$ 分段线性退化（2021 P2）、带权正交多项式三项递推与 Golub-Welsch 矩阵（2022 P1、2023 P2、2024 P3）==。\n- **模块 2 固定套路**：围绕不动点 $x^*$ 做高阶 Taylor 展开待定参数求最高阶（2025 P1）、Banach 压缩步数上界（2020 P2）、多维非线性 Gauss-Seidel 雅可比范数（2022 P2）。\n- **时间预算**：这两题推导链短、答案可自我校验，==建议控制在 25–30 分钟内完结==，为后四道线代/ODE/PDE/优化硬骨头留足 90 分钟。",
+      "pitfall": "在 P1 的 Chebyshev 题中极易把零点因子 $2^{-n}$ 与极值点因子 $2^{-(n-1)}$ 混用，或者把 $n$ 次多项式的节点个数误写成 $n$ 个而不是 $n+1$ 个。",
+      "tags": [
+        "时间分配",
+        "Chebyshev",
+        "高斯求积",
+        "收敛阶"
+      ],
+      "cardId": "kc-ch1-1",
+      "textbookRef": {
+        "bookTitle": "Conte & de Boor《基础数值分析》",
+        "topic": "Ch.2 多项式插值与余项定理",
+        "pdfUrl": "materials/textbooks/conte-deboor-elementary-numerical-analysis.pdf",
+        "docFile": "conte-deboor-elementary-numerical-analysis.pdf",
+        "pageNum": 46,
+        "endPageNum": 72,
+        "totalPages": 445
+      }
+    },
+    {
+      "id": "acm-cram-conv-01",
+      "categoryId": "conventions",
+      "chapterId": "ch1",
+      "tier": "S",
+      "title": "DFT 归一化约定：$1/N$ 与 $1/\\sqrt{N}$ 及其 Parseval 常数",
+      "prompt": "工程常用非酉 DFT 与数学常用酉 DFT 的正逆变换系数、矩阵幺正性、Parseval 等式和不确定性原理分别是什么？",
+      "answerMarkdown": "设 $x\\in\\mathbb{C}^N$，旋转因子 $\\omega_N = e^{-2\\pi i/N}$：\n- **非酉约定（信号/数值软件默认）**：$\\hat{x}_k = \\sum_{j=0}^{N-1} x_j \\omega_N^{jk}$，逆变换 $x_j = \\frac{1}{N}\\sum_{k=0}^{N-1} \\hat{x}_k \\omega_N^{-jk}$。此时 ==Parseval 恒等式多出因子 $N$：$\\|\\hat{x}\\|_2^2 = N\\|x\\|_2^2$==，矩阵 $F_N^* F_N = N I_N$。\n- **酉约定（谱分析/丘赛证明常用）**：$\\tilde{F}_N = \\frac{1}{\\sqrt{N}} F_N$，正逆变换均乘 $\\frac{1}{\\sqrt{N}}$。此时 ==$\\tilde{F}_N^* \\tilde{F}_N = I_N$ 严格保 2-范数 $\\|\\tilde{F}_N x\\|_2 = \\|x\\|_2$==，且 $\\tilde{F}_N^4 = I_N$，特征值仅取 $\\{\\pm 1, \\pm i\\}$。\n- **离散稀疏不确定性（2019 Team P2）**：在任一约定下非零向量均满足 ==$\\|x\\|_0\\|\\hat{x}\\|_0 \\ge N$==。",
+      "pitfall": "在循环卷积定理与 Parseval 能量计算中，若题目给的是无 $1/\\sqrt{N}$ 缩放的 DFT，却直接套用 $\\|\\hat{x}\\|_2 = \\|x\\|_2$，结果会整体差一个 $N$ 倍因子。",
+      "tags": [
+        "DFT",
+        "FFT",
+        "Parseval",
+        "酉矩阵",
+        "不确定性原理"
+      ],
+      "cardId": "kc-ch1-3",
+      "textbookRef": {
+        "bookTitle": "Hairer《完整数值分析讲义》",
+        "topic": "三角插值与快速傅里叶变换 FFT",
+        "pdfUrl": "materials/textbooks/hairer-complete-numerical-notes.pdf",
+        "docFile": "hairer-complete-numerical-notes.pdf",
+        "pageNum": 27,
+        "endPageNum": 47,
+        "totalPages": 168
+      }
+    },
+    {
+      "id": "acm-cram-conv-02",
+      "categoryId": "conventions",
+      "chapterId": "ch3",
+      "tier": "S",
+      "title": "矩阵条件数 $\\kappa_2(A)=\\sigma_{\\max}/\\sigma_{\\min}$ 与正规方程 $\\kappa_2(A^TA)=\\kappa_2(A)^2$ 平方恶化",
+      "prompt": "为何用正规方程 $A^TA x = A^T b$ 求解最小二乘问题在数值上高度危险？它与 Householder QR / SVD 的条件数依赖有何本质差异？",
+      "answerMarkdown": "对列满秩矩阵 $A\\in\\mathbb{R}^{m\\times n}\\;(m\\ge n)$，其 2-范数条件数定义为 ==$\\kappa_2(A) = \\|A\\|_2\\|A^+\\|_2 = \\frac{\\sigma_1(A)}{\\sigma_n(A)}$==。\n- **正规方程平方恶化**：$A^TA$ 的特征值为 $\\sigma_i(A)^2$，故\n$$\\kappa_2(A^TA) = \\frac{\\sigma_1(A)^2}{\\sigma_n(A)^2} = \\kappa_2(A)^2$$\n==当 $\\kappa_2(A) \\gtrsim \\varepsilon_{\\mathrm{mach}}^{-1/2} \\approx 10^8$ 时，双精度下构造 $A^TA$ 会直接淹没小奇异值信息，导致 $A^TA$ 失去数值正定性。==\n- **QR / SVD 优势**：Householder QR 与 SVD 直接在 $A$ 上施加正交变换，不显式形成 $A^TA$；在零残差或小残差情形下，解误差仅按 $\\mathcal{O}(\\kappa_2(A)\\varepsilon_{\\mathrm{mach}})$ 放大。",
+      "pitfall": "注意当最小二乘残差较大 $\\|r\\|_2 \\sim \\|b\\|_2$ 时，问题本身对矩阵扰动 $\\delta A$ 的条件数也会含 $\\kappa_2(A)^2\\tan\\theta$ 项，但这源于问题固有敏感度，仍不能成为用正规方程破坏小残差精度的理由。",
+      "tags": [
+        "条件数",
+        "正规方程",
+        "最小二乘",
+        "Householder QR",
+        "SVD"
+      ],
+      "cardId": "kc-ch3-1",
+      "textbookRef": {
+        "bookTitle": "Trefethen & Bau《数值线性代数》",
+        "topic": "Lectures 18–19 最小二乘条件数与正规方程稳定性",
+        "pdfUrl": "materials/textbooks/trefethen-bau-numerical-linear-algebra.pdf",
+        "docFile": "trefethen-bau-numerical-linear-algebra.pdf",
+        "pageNum": 141,
+        "endPageNum": 162,
+        "totalPages": 371
+      }
+    },
+    {
+      "id": "acm-cram-conv-03",
+      "categoryId": "conventions",
+      "chapterId": "ch4",
+      "tier": "S",
+      "title": "Dahlquist 零稳定性：特征多项式 $\\rho(\\zeta)$ 模 1 根必须为单根",
+      "prompt": "写出线性 $k$ 步法第一特征多项式 $\\rho(\\zeta)$ 的根条件，并说明为何允许 $|\\zeta|=1$ 的单根却不允许模 1 重根？",
+      "answerMarkdown": "对线性 $k$ 步法 $\\sum_{j=0}^k \\alpha_j y_{n+j} = h\\sum_{j=0}^k \\beta_j f_{n+j}\\;(\\alpha_k\\ne 0)$，定义第一特征多项式 $\\rho(\\zeta)=\\sum_{j=0}^k \\alpha_j \\zeta^j$。\n- **Dahlquist 根条件（零稳定性充要条件）**：==$\\rho(\\zeta)=0$ 的所有根满足 $|\\zeta_i|\\le 1$，且所有落在单位圆 $|\\zeta_i|=1$ 上的根必须为单根==。\n- **为何重根必失稳**：测试方程 $y'=0$ 对应常系数齐次递推 $\\sum \\alpha_j y_{n+j}=0$。若 $|\\zeta_0|=1$ 为 $m\\ge 2$ 重根，通解含 $n^{m-1}\\zeta_0^n$，当固定终时 $T=nh$ 且 $h\\to 0$ 时，$n=T/h\\to\\infty$，初始微小扰动将被无界放大。\n- **隐蔽陷阱**：相容性必然推出 $\\rho(1)=0$，因此 $\\zeta=1$ 已经占去一个模 1 根，检验时必须确认 $\\rho'(1)\\ne 0$ 且其余根无单位圆重根。",
+      "pitfall": "切忌把零稳定性写成“所有根满足 $|\\zeta_i|<1$”（因为相容方法恒有 $\\zeta=1$），也切忌漏写“模 1 根必须为单根”的附加限定。",
+      "tags": [
+        "零稳定性",
+        "Dahlquist根条件",
+        "线性多步法"
+      ],
+      "cardId": "kc-ch4-2",
+      "textbookRef": {
+        "bookTitle": "Hairer–Nørsett–Wanner《常微分方程数值解》Vol.1",
+        "topic": "Ch.III.3 线性多步法零稳定性与根条件",
+        "pdfUrl": "materials/textbooks/hairer-norsett-wanner-ode-vol1.pdf",
+        "docFile": "hairer-norsett-wanner-ode-vol1.pdf",
+        "pageNum": 395,
+        "endPageNum": 425,
+        "totalPages": 539
+      }
+    },
+    {
+      "id": "acm-cram-conv-04",
+      "categoryId": "conventions",
+      "chapterId": "ch4",
+      "tier": "S",
+      "title": "A-稳定性与 L-稳定性区别：$\\lim_{z\\to\\infty}R(z)=0$ 判定刚性阻尼",
+      "prompt": "A-稳定与 L-稳定的严格数学定义分别是什么？梯形法与隐式欧拉在极大刚性步长 $z=h\\lambda\\ll -1$ 下行为有何差异？",
+      "answerMarkdown": "对 Dahlquist 测试方程 $y'=\\lambda y\\;(z=h\\lambda\\in\\mathbb{C})$，单步法满足 $y_{n+1}=R(z)y_n$，绝对稳定域 $\\mathcal{S}=\\{z\\in\\mathbb{C}:|R(z)|\\le 1\\}$。\n- **A-稳定性**：==左半复平面 $\\mathbb{C}_-=\\{z:\\operatorname{Re}(z)\\le 0\\}\\subseteq \\mathcal{S}$==，等价于 $R(z)$ 在 $\\mathbb{C}_-$ 解析且虚轴上 $|R(iy)|\\le 1$（由最大模原理）。\n- **L-稳定性**：==在 A-稳定的基础上额外要求 $\\lim_{\\operatorname{Re}(z)\\to -\\infty} R(z) = 0$==（对有理函数即分母次数严格高于分子次数）。\n- **经典对比（2025 P6）**：梯形法 $R_{\\mathrm{TR}}(z)=\\frac{1+z/2}{1-z/2}$ 满足 A-稳定，但 $R_{\\mathrm{TR}}(-\\infty)=-1$ 非 L-稳定，极大刚性分量会以 $(-1)^n$ 符号交错且几乎不衰减；隐式欧拉 $R_{\\mathrm{BE}}(z)=\\frac{1}{1-z}$ 与 Radau IIA 满足 $R(-\\infty)=0$，一步强力阻尼刚性瞬态。",
+      "pitfall": "不要误以为“A-稳定就足够求解任意刚性问题”；面对刚性初值层或含跳跃激励系统，非 L-稳定的梯形法与 Crank-Nicolson 格式都会产生顽固的高频锯齿振荡。",
+      "tags": [
+        "A-稳定",
+        "L-稳定",
+        "梯形法",
+        "隐式欧拉",
+        "刚性ODE"
+      ],
+      "cardId": "kc-ch4-3",
+      "textbookRef": {
+        "bookTitle": "LeVeque《常/偏微分方程有限差分法》",
+        "topic": "Ch.8 刚性 ODE 与 A/L-稳定性对比",
+        "pdfUrl": "materials/textbooks/leveque-fdm-ode-pde-am585.pdf",
+        "docFile": "leveque-fdm-ode-pde-am585.pdf",
+        "pageNum": 8,
+        "endPageNum": 12,
+        "totalPages": 125
+      }
+    },
+    {
+      "id": "acm-cram-conv-05",
+      "categoryId": "conventions",
+      "chapterId": "ch5",
+      "tier": "S",
+      "title": "热方程显式 FTCS 稳定性：$r\\le 1/2$ 与高维 $r\\le 1/(2d)$ 陷阱",
+      "prompt": "写出 $d$ 维热方程 $u_t=\\nu\\Delta u$ 在各向同性网格 $h$ 上显式中心差分格式（FTCS）的 von Neumann 放大因子与精确稳定条件。",
+      "answerMarkdown": "令网格比 $r=\\frac{\\nu\\Delta t}{h^2}$，对 $d$ 维拉普拉斯算子取标准 $(2d+1)$ 点中心差分，代入 Fourier 模态 $e^{i\\boldsymbol{\\theta}\\cdot\\mathbf{j}}$ 得放大因子：\n$$g(\\boldsymbol{\\theta}) = 1 - 4r\\sum_{m=1}^{d} \\sin^2\\left(\\frac{\\theta_m}{2}\\right)$$\n- **最坏高频模态**：当所有方向均取 Nyquist 锯齿波 $\\theta_1=\\dots=\\theta_d=\\pi$ 时，$g(\\boldsymbol{\\pi})=1-4dr$。\n- **充要稳定条件**：要求 $|g(\\boldsymbol{\\theta})|\\le 1$ 等价于 $1-4dr\\ge -1$，即 ==$r = \\frac{\\nu\\Delta t}{h^2} \\le \\frac{1}{2d}$==。\n- **维数效应**：1D 要求 $r\\le 1/2$，2D 缩严至 $r\\le 1/4$，3D 缩严至 $r\\le 1/6$；且同时保证离散系数非负与 $\\ell^\\infty$ 极值原理。",
+      "pitfall": "在多维矩形非等距网格 $(\\Delta x_1,\\dots,\\Delta x_d)$ 上，稳定条件不是各自 $\\le 1/2$，而是各方向网格比之和受控：$\\nu\\Delta t\\sum_{m=1}^d \\frac{1}{\\Delta x_m^2}\\le \\frac{1}{2}$。",
+      "tags": [
+        "热方程",
+        "FTCS",
+        "高维稳定性",
+        "von Neumann"
+      ],
+      "cardId": "kc-ch5-1",
+      "textbookRef": {
+        "bookTitle": "LeVeque《常/偏微分方程有限差分法》",
+        "topic": "抛物差分格式与 von Neumann 放大因子",
+        "pdfUrl": "materials/textbooks/leveque-fdm-ode-pde-am585.pdf",
+        "docFile": "leveque-fdm-ode-pde-am585.pdf",
+        "pageNum": 78,
+        "endPageNum": 92,
+        "totalPages": 125
+      }
+    },
+    {
+      "id": "acm-cram-conv-06",
+      "categoryId": "conventions",
+      "chapterId": "ch5",
+      "tier": "S",
+      "title": "CFL 只是双曲差分必要条件而不是充分条件",
+      "prompt": "如何用几何依赖域表述 CFL 条件？举出满足 CFL 却无条件不稳定的经典反例，并给出迎风与 Lax-Friedrichs 的稳定范围。",
+      "answerMarkdown": "- **CFL 几何本质**：==偏微分方程真解的物理依赖域必须包含在离散格式的数值依赖域之内==；若违反 CFL，随着 $\\Delta t,h\\to 0$，修改物理依赖域内但数值模板外的初值不会改变数值解，因此不可能收敛。\n- **经典反例（FTCS 解平流方程 $u_t+au_x=0$）**：令库朗数 $\\nu=\\frac{a\\Delta t}{h}$。即使满足 CFL $|\\nu|\\le 1$，中心差分 $u_j^{n+1}=u_j^n-\\frac{\\nu}{2}(u_{j+1}^n-u_{j-1}^n)$ 的放大因子满足 ==$|g(\\theta)|^2 = 1 + \\nu^2\\sin^2\\theta > 1$（对 $\\sin\\theta\\ne 0$），在固定 $\\nu$ 下无条件不稳定==。\n- **迎风与 Lax-Friedrichs**：按特征线方向取迎风格式（$a>0$ 向后差分，$a<0$ 向前差分），$|g(\\theta)|^2 = 1-2|\\nu|(1-|\\nu|)(1-\\cos\\theta)\\le 1\\iff |\\nu|\\le 1$；Lax-Friedrichs 与 Lax-Wendroff 亦以 $|\\nu|\\le 1$ 为充要稳定条件。",
+      "pitfall": "考场写证明时，不可仅凭“满足 $|a|\\Delta t/h\\le 1$ 故格式稳定”下结论；CFL 只能用来否决格式或确定步长上限，证明稳定性必须做 von Neumann 或能量/极值分析。",
+      "tags": [
+        "CFL条件",
+        "必要不充分",
+        "FTCS反例",
+        "迎风格式"
+      ],
+      "cardId": "kc-ch5-1",
+      "textbookRef": {
+        "bookTitle": "ETH Hiptmair《偏微分方程数值方法》2025",
+        "topic": "Ch.11 标量双曲方程 CFL 与迎风格式",
+        "pdfUrl": "materials/textbooks/eth-hiptmair-numpde-2025.pdf",
+        "docFile": "eth-hiptmair-numpde-2025.pdf",
+        "pageNum": 694,
+        "endPageNum": 740,
+        "totalPages": 1018
+      }
+    },
+    {
+      "id": "acm-cram-conv-07",
+      "categoryId": "conventions",
+      "chapterId": "ch5",
+      "tier": "S",
+      "title": "有限元本质 Dirichlet 与自然 Neumann 边界条件的弱形式分工",
+      "prompt": "在二阶椭圆边值问题 $-\\Delta u = f$ 的有限元弱形式中，Dirichlet 与 Neumann 边界条件分别在哪里体现？非齐次 Dirichlet 边界如何处理？",
+      "answerMarkdown": "将方程乘检验函数 $v$ 在 $\\Omega$ 上分部积分得 $\\int_\\Omega \\nabla u\\cdot\\nabla v\\,\\mathrm{d}x - \\int_{\\partial\\Omega}(\\partial_n u)v\\,\\mathrm{d}s = \\int_\\Omega fv\\,\\mathrm{d}x$。\n- **本质边界条件（Dirichlet，$u=g_D$ on $\\Gamma_D$）**：==强加在函数空间本身==——试探解取仿射空间 $V_g=\\{u\\in H^1(\\Omega):u|_{\\Gamma_D}=g_D\\}$，检验函数取齐次空间 $V_0=\\{v\\in H^1(\\Omega):v|_{\\Gamma_D}=0\\}$；令 $u=u_0+u_g$（$u_g$ 为已知提举函数）后，转化为在 $V_0$ 上求解 $a(u_0,v)=\\ell(v)-a(u_g,v)$。\n- **自然边界条件（Neumann，$\\partial_n u = g_N$ on $\\Gamma_N$）**：==不限制检验与试探函数空间，而是经分部积分自然进入右端线性泛函== $\\ell(v)=\\int_\\Omega fv\\,\\mathrm{d}x + \\int_{\\Gamma_N} g_N v\\,\\mathrm{d}s$。\n- **纯 Neumann 兼容性**：当 $\\Gamma_D=\\varnothing$ 时，需满足相容条件 $\\int_\\Omega f\\,\\mathrm{d}x + \\int_{\\partial\\Omega} g_N\\,\\mathrm{d}s = 0$，并在零均值商空间 $\\{v\\in H^1:\\int_\\Omega v=0\\}$ 上恢复强制性。",
+      "pitfall": "Robin 边界 $\\partial_n u + \\alpha u = g_R$ 同样属于自然边界条件，不限制空间，其 $\\alpha u$ 项进入左侧双线性形式 $\\int_{\\Gamma_R}\\alpha u v\\,\\mathrm{d}s$ 且在 $\\alpha>0$ 时自动提供强制性。",
+      "tags": [
+        "本质边界条件",
+        "自然边界条件",
+        "提举函数",
+        "有限元弱形式"
+      ],
+      "cardId": "kc-ch5-2",
+      "textbookRef": {
+        "bookTitle": "Brenner & Scott《有限元数学理论》",
+        "topic": "Ch.2.5–2.7 变分问题与边界条件处理",
+        "pdfUrl": "materials/textbooks/brenner-scott-fem-2008.pdf",
+        "docFile": "brenner-scott-fem-2008.pdf",
+        "pageNum": 63,
+        "endPageNum": 81,
+        "totalPages": 404
+      }
+    },
+    {
+      "id": "acm-cram-conv-08",
+      "categoryId": "conventions",
+      "chapterId": "ch6",
+      "tier": "S",
+      "title": "KKT 互补松弛符号方向与 Slater 约束规范（CQ）",
+      "prompt": "写出标准凸规划的 KKT 四组条件并标清乘子符号；为何缺少 Slater 条件时凸问题的最优解也可能不满足 KKT？",
+      "answerMarkdown": "标准形式 $\\min_x f_0(x)$ 满足 $f_i(x)\\le 0\\;(i=1,\\dots,m)$ 与 $h_j(x)=0\\;(j=1,\\dots,p)$，Lagrange 函数 $L(x,\\lambda,\\nu)=f_0(x)+\\sum\\lambda_i f_i(x)+\\sum\\nu_j h_j(x)$。\n- **KKT 四组条件**：\n  1. 原始可行：$f_i(x^*)\\le 0,\\;h_j(x^*)=0$；\n  2. 对偶可行：==$\\lambda_i^* \\ge 0$==（等式乘子 $\\nu_j^*$ 符号自由）；\n  3. 互补松弛：==$\\lambda_i^* f_i(x^*) = 0$==（非激活约束 $f_i(x^*)<0$ 必有 $\\lambda_i^*=0$）；\n  4. 驻点方程：$\\nabla f_0(x^*) + \\sum \\lambda_i^*\\nabla f_i(x^*) + \\sum \\nu_j^*\\nabla h_j(x^*) = 0$。\n- **Slater 约束规范**：==存在可行点 $\\tilde{x}\\in\\operatorname{relint}(\\mathcal{D})$ 使所有非仿射不等式严格成立 $f_i(\\tilde{x})<0$ 且 $A\\tilde{x}=b$==，此时强对偶 $p^*=d^*$ 成立且 KKT 为最优充要条件。\n- **无 Slater 反例**：$\\min x$ 满足 $x^2\\le 0$，最优解 $x^*=0$ 处梯度方程 $1 + 2\\lambda x^* = 1 = 0$ 无解。",
+      "pitfall": "若把不等式约束写成 $g_i(x)\\ge 0$ 却直接套用 $L=f_0+\\lambda g_i$ 且令 $\\lambda\\ge 0$，乘子符号立即反号！动笔统一改写为 $\\min f_0$ 与 $f_i(x)\\le 0$ 可彻底杜绝符号错误。",
+      "tags": [
+        "KKT条件",
+        "互补松弛",
+        "Slater条件",
+        "强对偶"
+      ],
+      "cardId": "kc-ch6-1",
+      "textbookRef": {
+        "bookTitle": "Boyd & Vandenberghe《凸优化》",
+        "topic": "Ch.5.2–5.5 Slater 条件与 KKT 最优性",
+        "pdfUrl": "materials/textbooks/boyd-vandenberghe-convex-optimization.pdf",
+        "docFile": "boyd-vandenberghe-convex-optimization.pdf",
+        "pageNum": 229,
+        "endPageNum": 266,
+        "totalPages": 714
+      }
+    },
+    {
+      "id": "acm-cram-conv-09",
+      "categoryId": "conventions",
+      "chapterId": "ch3",
+      "tier": "A",
+      "title": "向后稳定性与问题条件数分离：误差分析核心公式",
+      "prompt": "严格区分问题条件数 $\\kappa$、算法前向稳定性与算法向后稳定性，并写出三者联系的基本定理。",
+      "answerMarkdown": "- **条件数是问题的属性**：反映精确映射 $f$ 对输入扰动的敏感度，$\\kappa(x) = \\lim_{\\delta\\to 0}\\sup_{\\|\\delta x\\|\\le\\delta}\\frac{\\|f(x+\\delta x)-f(x)\\|/\\|f(x)\\|}{\\|\\delta x\\|/\\|x\\|}$，与采用何种算法无关。\n- **向后稳定性是算法的属性**：数值算法 $\\tilde{f}$ 称为向后稳定，指对每个输入 $x$ 存在微小扰动 $\\delta x$ 使 ==$\\tilde{f}(x) = f(x+\\delta x)$ 且 $\\frac{\\|\\delta x\\|}{\\|x\\|} = \\mathcal{O}(\\varepsilon_{\\mathrm{mach}})$==。\n- **基本误差定理（Trefethen Theorem 15.1）**：==向后稳定算法作用于条件数为 $\\kappa$ 的问题，保证前向相对误差满足 $\\frac{\\|\\tilde{f}(x)-f(x)\\|}{\\|f(x)\\|} = \\mathcal{O}(\\kappa(x)\\varepsilon_{\\mathrm{mach}})$==。\n- **典型对照**：Householder QR 与带列主元 LU（实际增长因子 $\\mathcal{O}(1)$）向后稳定；无选主元 LU 与经典 Gram-Schmidt 失去正交性则向后不稳定。",
+      "pitfall": "不要说“病态问题没有向后稳定算法”——即使 $A$ 极度病态，Householder QR 依然是向后稳定的，只是前向误差会因 $\\kappa(A)$ 放大而不可避免地变大。",
+      "tags": [
+        "向后稳定性",
+        "条件数",
+        "前向误差",
+        "浮点数分析"
+      ],
+      "cardId": "kc-ch3-1",
+      "textbookRef": {
+        "bookTitle": "Trefethen & Bau《数值线性代数》",
+        "topic": "Lectures 12–16 条件数、浮点算术与向后稳定性",
+        "pdfUrl": "materials/textbooks/trefethen-bau-numerical-linear-algebra.pdf",
+        "docFile": "trefethen-bau-numerical-linear-algebra.pdf",
+        "pageNum": 97,
+        "endPageNum": 128,
+        "totalPages": 371
+      }
+    },
+    {
+      "id": "acm-cram-conv-10",
+      "categoryId": "conventions",
+      "chapterId": "ch2",
+      "tier": "A",
+      "title": "割线法超线性阶 $\\frac{1+\\sqrt{5}}{2}$ 与重根牛顿退化为线性阶",
+      "prompt": "割线法的收敛阶由哪条递推式导出？当 $x^*$ 为 $f$ 的 $m\\ge 2$ 重根时，标准牛顿法收敛率退化为多少？如何恢复二阶收敛？",
+      "answerMarkdown": "- **割线法超线性阶**：误差满足 $|e_{k+1}| \\approx \\left|\\frac{f''(x^*)}{2f'(x^*)}\\right||e_k|\\,|e_{k-1}|$，设 $|e_{k+1}|\\sim C|e_k|^p$ 代入得 $p^2 - p - 1 = 0$，故 ==割线法收敛阶为黄金分割比 $p = \\frac{1+\\sqrt{5}}{2} \\approx 1.618$==（每步仅需 1 次函数求值，效率指数 $1.618 > \\sqrt{2}\\approx 1.414$）。\n- **重根牛顿退化**：设 $f(x)=(x-x^*)^m h(x)\\;(h(x^*)\\ne 0,\\;m\\ge 2)$，则 $g(x)=x-f(x)/f'(x)$ 满足 $g'(x^*)=1-\\frac{1}{m}=\\frac{m-1}{m}\\in(0,1)$，==收敛退化为线性一阶，渐近误差因子为 $\\frac{m-1}{m}$==。\n- **恢复二阶的两种标准修正**：已知重数 $m$ 时改用 ==$x_{k+1} = x_k - m\\frac{f(x_k)}{f'(x_k)}$==；未知重数时对单根辅助函数 $u(x)=\\frac{f(x)}{f'(x)}$ 施加标准牛顿法 $x_{k+1}=x_k - \\frac{f f'}{(f')^2 - f f''}$。",
+      "pitfall": "若把割线法的一个端点固定为 $x_0$（即常斜率弦法），递推变为 $|e_{k+1}|\\approx C|e_0||e_k|$，收敛阶立即从 $1.618$ 跌回一阶线性。",
+      "tags": [
+        "割线法",
+        "黄金分割阶",
+        "重根牛顿",
+        "收敛阶"
+      ],
+      "cardId": "kc-ch2-2",
+      "textbookRef": {
+        "bookTitle": "Conte & de Boor《基础数值分析》",
+        "topic": "Ch.3.5 牛顿法、重根与割线法收敛阶",
+        "pdfUrl": "materials/textbooks/conte-deboor-elementary-numerical-analysis.pdf",
+        "docFile": "conte-deboor-elementary-numerical-analysis.pdf",
+        "pageNum": 96,
+        "endPageNum": 125,
+        "totalPages": 445
+      }
+    },
+    {
+      "id": "acm-cram-cor-01",
+      "categoryId": "corollaries",
+      "chapterId": "ch1",
+      "tier": "S",
+      "title": "Chebyshev 节点极小极大上界：$\\|\\omega_{n+1}\\|_\\infty = 2^{-n}$ 与极值点 $2^{-(n-1)}$",
+      "prompt": "写出区间 $[-1,1]$ 上首一 $n+1$ 次多项式一致范数的精确极小值，并区分 Chebyshev 零点与极值点的插值误差上界公式。",
+      "answerMarkdown": "由第一类 Chebyshev 多项式 $T_m(x)=\\cos(m\\arccos x)$ 首项系数为 $2^{m-1}$ 及切比雪夫等振荡定理：\n- **Chebyshev 零点（共 $n+1$ 点）**：取 $x_k = \\cos\\frac{(2k+1)\\pi}{2(n+1)}\\;(k=0,\\dots,n)$，节点多项式 $\\omega_{n+1}(x) = 2^{-n} T_{n+1}(x)$ 达到所有首一 $n+1$ 次多项式的全局极小一致模：\n$$\\min_{\\omega\\in\\tilde{\\Pi}_{n+1}} \\|\\omega\\|_{L^\\infty[-1,1]} = 2^{-n}, \\qquad \\|f-P_n\\|_\\infty \\le \\frac{\\|f^{(n+1)}\\|_\\infty}{2^n(n+1)!}$$\n- **Chebyshev–Lobatto 极值点（2021 P1，共 $n+1$ 点）**：取 $x_k=\\cos\\frac{k\\pi}{n}\\;(k=0,\\dots,n)$，对应首一多项式 $\\frac{1}{2^{n-1}}(1-x^2)U_{n-1}(x)$ 满足 ==$\\|\\omega_{n+1}\\|_\\infty \\le 2^{-(n-1)}$==，仅比零点大 2 倍但包含区间端点。\n- **一般区间 $[a,b]$ 缩放**：需额外乘因子 $\\left(\\frac{b-a}{2}\\right)^{n+1}$。",
+      "pitfall": "审题看清 $n$ 表示多项式次数还是节点总数：若 $n$ 个节点插值 $n-1$ 次多项式，零点上界因子为 $2^{-(n-1)}/n!$；若 $n+1$ 个节点插值 $n$ 次多项式，因子为 $2^{-n}/(n+1)!$。",
+      "tags": [
+        "Chebyshev极小极大",
+        "插值余项",
+        "2021P1",
+        "Lebesgue常数"
+      ],
+      "cardId": "kc-ch1-1",
+      "textbookRef": {
+        "bookTitle": "Conte & de Boor《基础数值分析》",
+        "topic": "Ch.6.2 Chebyshev 多项式与极小极大逼近",
+        "pdfUrl": "materials/textbooks/conte-deboor-elementary-numerical-analysis.pdf",
+        "docFile": "conte-deboor-elementary-numerical-analysis.pdf",
+        "pageNum": 268,
+        "endPageNum": 282,
+        "totalPages": 445
+      }
+    },
+    {
+      "id": "acm-cram-cor-02",
+      "categoryId": "corollaries",
+      "chapterId": "ch1",
+      "tier": "S",
+      "title": "Gauss-Legendre $n$ 点求积精度 $2n-1$ 与 Golub-Welsch 矩阵",
+      "prompt": "证明 $n$ 点高斯求积为何最高达到 $2n-1$ 次代数精度且权重恒正，并写出用对称三对角矩阵求节点与权重的公式。",
+      "answerMarkdown": "设 $\\{q_k\\}$ 为带正权 $w(x)>0$ 的规范正交多项式，三项递推 $x q_k = \\beta_{k+1}q_{k+1}+\\alpha_k q_k+\\beta_k q_{k-1}$。\n- **精确度 $2n-1$ 与不可超越性**：对任意 $\\deg(p)\\le 2n-1$，带余除法 $p = q\\cdot q_n + r$（$\\deg q,\\deg r\\le n-1$），由正交性 $\\int w q q_n = 0$ 与节点为 $q_n$ 零点得求积精确；取 $p=q_n^2\\ge 0$ 积分正而求积和为 $0$，证 ==$2n-1$ 为严格上界==。\n- **权重恒正**：取 $p(x)=\\ell_k(x)^2\\;(\\deg=2n-2\\le 2n-1)$，立得 ==$w_k = \\int_a^b w(x)\\ell_k(x)^2\\,\\mathrm{d}x > 0$==。\n- **Golub-Welsch 定理（2023 P2）**：构造对称三对角 Jacobi 矩阵 $J_n$（对角元 $\\alpha_k$、次对角元 $\\beta_k$），则 ==求积节点即 $J_n$ 的特征值 $\\lambda_k$，权重 $w_k = \\mu_0 (v_{1,k})^2$==，其中 $\\mu_0=\\int_a^b w(x)\\,\\mathrm{d}x$，$v_k$ 为单位特征向量。",
+      "pitfall": "在 Golub-Welsch 公式中，若三项递推是针对首一正交多项式 $P_{k+1}=(x-a_k)P_k-b_k P_{k-1}$，次对角元必须取 $\\beta_k=\\sqrt{b_k}$，不可直接把 $b_k$ 填进对称矩阵。",
+      "tags": [
+        "高斯求积",
+        "Golub-Welsch",
+        "正交多项式",
+        "2023P2"
+      ],
+      "cardId": "kc-ch1-3",
+      "textbookRef": {
+        "bookTitle": "Conte & de Boor《基础数值分析》",
+        "topic": "Ch.7.3 高斯求积与正交多项式理论",
+        "pdfUrl": "materials/textbooks/conte-deboor-elementary-numerical-analysis.pdf",
+        "docFile": "conte-deboor-elementary-numerical-analysis.pdf",
+        "pageNum": 326,
+        "endPageNum": 336,
+        "totalPages": 445
+      }
+    },
+    {
+      "id": "acm-cram-cor-03",
+      "categoryId": "corollaries",
+      "chapterId": "ch3",
+      "tier": "S",
+      "title": "Eckart-Young-Mirsky 低秩截断误差定理",
+      "prompt": "写出任意矩阵 $A$ 最佳秩-$k$ 逼近在谱范数与 Frobenius 范数下的精确误差表达式，并简述谱范数下界证明的关键维数论证。",
+      "answerMarkdown": "设 $A=\\sum_{i=1}^r \\sigma_i u_i v_i^T\\;(\\sigma_1\\ge\\dots\\ge\\sigma_r>0)$，截断 SVD $A_k = \\sum_{i=1}^k \\sigma_i u_i v_i^T$：\n$$\\min_{\\operatorname{rank}(B)\\le k}\\|A-B\\|_2 = \\|A-A_k\\|_2 = \\sigma_{k+1}, \\qquad \\min_{\\operatorname{rank}(B)\\le k}\\|A-B\\|_F = \\|A-A_k\\|_F = \\left(\\sum_{i=k+1}^r \\sigma_i^2\\right)^{1/2}$$\n- **谱范数下界三行证法（2025 P4）**：对任意 $\\operatorname{rank}(B)\\le k$，有 $\\dim\\ker(B)\\ge n-k$；与 $k+1$ 维子空间 $W=\\operatorname{span}\\{v_1,\\dots,v_{k+1}\\}$ 交集非空，取单位向量 $z\\in\\ker(B)\\cap W$，立得 ==$\\|(A-B)z\\|_2 = \\|Az\\|_2 = \\left(\\sum_{i=1}^{k+1}\\sigma_i^2 c_i^2\\right)^{1/2} \\ge \\sigma_{k+1}$==。\n- **子空间投影推论**：样本矩阵 $X$ 的最佳 $k$ 维正交投影子空间由前 $k$ 个左奇异向量张成。",
+      "pitfall": "若 $\\sigma_k = \\sigma_{k+1}$，最佳秩-$k$ 逼近值仍唯一等于 $\\sigma_{k+1}$，但达到极小的矩阵 $A_k$ 不唯一；唯一性成立当且仅当存在谱隙 $\\sigma_k > \\sigma_{k+1}$。",
+      "tags": [
+        "Eckart-Young",
+        "SVD",
+        "低秩逼近",
+        "2025P4"
+      ],
+      "cardId": "kc-ch3-1",
+      "textbookRef": {
+        "bookTitle": "Trefethen & Bau《数值线性代数》",
+        "topic": "Lectures 4–5 SVD 与最佳低秩逼近",
+        "pdfUrl": "materials/textbooks/trefethen-bau-numerical-linear-algebra.pdf",
+        "docFile": "trefethen-bau-numerical-linear-algebra.pdf",
+        "pageNum": 31,
+        "endPageNum": 46,
+        "totalPages": 371
+      }
+    },
+    {
+      "id": "acm-cram-cor-04",
+      "categoryId": "corollaries",
+      "chapterId": "ch3",
+      "tier": "S",
+      "title": "共轭梯度法（CG）最优多项式与 Chebyshev 收敛界",
+      "prompt": "写出对称正定系统 $Ax=b$ 下 CG 第 $k$ 步的 $A$-范数极小性及其由 Chebyshev 多项式导出的精确收敛上界。",
+      "answerMarkdown": "对对称正定矩阵 $A\\in\\mathbb{R}^{n\\times n}$，定义能量范数 $\\|e\\|_A = \\sqrt{e^T A e}$，条件数 $\\kappa=\\lambda_{\\max}/\\lambda_{\\min}$。\n- **Krylov 最优性**：CG 第 $k$ 步迭代 $x_k\\in x_0 + \\mathcal{K}_k(A,r_0)$ 精确极小化能量误差：\n$$\\|e_k\\|_A = \\min_{p\\in\\mathcal{P}_k,\\;p(0)=1}\\|p(A)e_0\\|_A \\le \\left(\\min_{p\\in\\mathcal{P}_k,\\;p(0)=1}\\max_{\\lambda\\in\\sigma(A)}|p(\\lambda)|\\right)\\|e_0\\|_A$$\n- **Chebyshev 收敛上界**：在区间 $[\\lambda_{\\min},\\lambda_{\\max}]$ 上取移位归一化 Chebyshev 多项式 $p_k(\\lambda)=\\frac{T_k\\left(\\frac{\\lambda_{\\max}+\\lambda_{\\min}-2\\lambda}{\\lambda_{\\max}-\\lambda_{\\min}}\\right)}{T_k\\left(\\frac{\\kappa+1}{\\kappa-1}\\right)}$，导出\n$$\\|e_k\\|_A \\le 2\\left(\\frac{\\sqrt{\\kappa}-1}{\\sqrt{\\kappa}+1}\\right)^k \\|e_0\\|_A$$\n- **聚类谱超速**：==若 $A$ 仅有 $m$ 个互异特征值，CG 至多 $m$ 步精确终止；若有 $r$ 个离群大特征值，前 $r$ 步消除后按剩余簇条件数加速收敛==。",
+      "pitfall": "Chebyshev 界控制的是 $A$-范数 $\\|e_k\\|_A$ 而不是 2-范数残差 $\\|r_k\\|_2$；CG 的 $\\|r_k\\|_2$ 未必单调下降（单调下降的是 $\\|e_k\\|_A$ 与 MINRES/GMRES 的 $\\|r_k\\|_2$）。",
+      "tags": [
+        "共轭梯度",
+        "CG",
+        "Krylov",
+        "Chebyshev界"
+      ],
+      "cardId": "kc-ch3-3",
+      "textbookRef": {
+        "bookTitle": "Saad《大型稀疏线性系统迭代法》2e",
+        "topic": "Ch.6.7–6.11 共轭梯度法与 Chebyshev 收敛界",
+        "pdfUrl": "materials/textbooks/saad-iterative-methods-sparse-2e.pdf",
+        "docFile": "saad-iterative-methods-sparse-2e.pdf",
+        "pageNum": 180,
+        "endPageNum": 238,
+        "totalPages": 567
+      }
+    },
+    {
+      "id": "acm-cram-cor-05",
+      "categoryId": "corollaries",
+      "chapterId": "ch3",
+      "tier": "S",
+      "title": "Gershgorin 圆盘定理与 Weyl 对称特征值扰动界",
+      "prompt": "陈述 Gershgorin 圆盘定理（含孤立连通分支计数）与 Hermitian 矩阵的 Weyl 特征值扰动不等式，并与 Bauer-Fike 对比。",
+      "answerMarkdown": "- **Gershgorin 圆盘**：$A\\in\\mathbb{C}^{n\\times n}$ 的每个特征值必落于圆盘并集 $\\bigcup_{i=1}^n D_i$，其中 $D_i = \\{z\\in\\mathbb{C}:|z-a_{ii}|\\le R_i\\}$，$R_i=\\sum_{j\\ne i}|a_{ij}|$；==若 $m$ 个圆盘构成与其他圆盘不交的连通分支，则该分支恰含 $m$ 个特征值（计重数）==。对 $A^T$ 同样成立，且严格对角占优（$|a_{ii}|>R_i$）蕴含 $A$ 非奇异。\n- **Weyl 扰动定理**：对 Hermitian/实对称矩阵 $A,E$（特征值按降序排列），由 Courant-Fischer 极小极大原理立得：\n$$|\\lambda_k(A+E) - \\lambda_k(A)| \\le \\|E\\|_2, \\qquad \\forall k=1,\\dots,n$$\n- **Bauer-Fike 对比**：对一般可对角化阵 $A=V\\Lambda V^{-1}$，扰动界为 ==$\\min_i|\\mu-\\lambda_i|\\le \\kappa_2(V)\\|E\\|_2$==，非正规矩阵因 $\\kappa_2(V)\\gg 1$ 可能极度敏感。",
+      "pitfall": "利用相似变换 $D^{-1}AD$ 缩放行/列常能把重叠的 Gershgorin 圆盘分离为孤立圆盘，从而证明特征值互异或精确定位主特征值。",
+      "tags": [
+        "Gershgorin圆盘",
+        "Weyl定理",
+        "特征值扰动",
+        "Bauer-Fike"
+      ],
+      "cardId": "kc-ch3-2",
+      "textbookRef": {
+        "bookTitle": "Golub & Van Loan《矩阵计算》3e",
+        "topic": "Ch.7–8 Gershgorin 与对称特征值 Weyl 扰动",
+        "pdfUrl": "materials/textbooks/golub-van-loan-matrix-computations-3e.pdf",
+        "docFile": "golub-van-loan-matrix-computations-3e.pdf",
+        "pageNum": 355,
+        "endPageNum": 400,
+        "totalPages": 723
+      }
+    },
+    {
+      "id": "acm-cram-cor-06",
+      "categoryId": "corollaries",
+      "chapterId": "ch4",
+      "tier": "S",
+      "title": "Dahlquist 第一与第二屏障：多步法最高阶极限",
+      "prompt": "精确默写 Dahlquist 第一屏障与第二屏障的结论，说明 BDF 系列在哪一阶失去 A-稳定与零稳定。",
+      "answerMarkdown": "- **第一 Dahlquist 屏障（零稳定性限制）**：零稳定的线性 $k$ 步法最高阶数 $p$ 满足：\n  - 显式方法（$\\beta_k=0$）：==$p \\le k$==；\n  - 隐式方法：==$k$ 为偶数时 $p \\le k+2$，$k$ 为奇数时 $p \\le k+1$==（达到 $k+2$ 的方法所有根必落在单位圆上，如 Simpson 法，无任何阻尼裕度）。\n- **第二 Dahlquist 屏障（A-稳定性限制）**：\n  1. ==不存在任何显式 A-稳定的线性多步法==；\n  2. ==任意 A-稳定的线性多步法阶数必满足 $p \\le 2$==；\n  3. 在所有 $p=2$ 的 A-稳定多步法中，==梯形法具有最小误差常数 $|C_3|=\\frac{1}{12}$==。\n- **BDF 家族节点**：BDF1（隐式欧拉）与 BDF2 为 A-稳定且 L-稳定；BDF3–BDF6 为 $A(\\alpha)$-稳定但非 A-稳定；==BDF$k$（$k\\ge 7$）失去零稳定性而发散==。",
+      "pitfall": "注意第二屏障仅限制“线性多步法”，并不限制隐式 Runge-Kutta 方法——$s$ 级 Gauss-Legendre 隐式 RK 可以达到任意高阶 $2s$ 且全阶 A-稳定，Radau IIA 达到 $2s-1$ 阶且 L-稳定。",
+      "tags": [
+        "Dahlquist屏障",
+        "BDF",
+        "A-稳定",
+        "零稳定"
+      ],
+      "cardId": "kc-ch4-2",
+      "textbookRef": {
+        "bookTitle": "Hairer–Nørsett–Wanner《常微分方程数值解》Vol.1",
+        "topic": "Ch.III.3 Dahlquist 第一与第二屏障",
+        "pdfUrl": "materials/textbooks/hairer-norsett-wanner-ode-vol1.pdf",
+        "docFile": "hairer-norsett-wanner-ode-vol1.pdf",
+        "pageNum": 395,
+        "endPageNum": 425,
+        "totalPages": 539
+      }
+    },
+    {
+      "id": "acm-cram-cor-07",
+      "categoryId": "corollaries",
+      "chapterId": "ch5",
+      "tier": "S",
+      "title": "Lax-Richtmyer 等价定理与离散稳定性证明核心",
+      "prompt": "写出 Lax-Richtmyer 等价定理的完整条件与结论，并给出由相容性与稳定性推导收敛性的核心递推不等式。",
+      "answerMarkdown": "考虑 Banach 空间中适定线性初值问题 $u_t = \\mathcal{L}u$ 与两层线性差分格式 $U^{n+1} = C_{\\Delta t} U^n$：\n- **Lax-Richtmyer 等价定理**：==对适定线性问题与相容的线性有限差分格式，数值解收敛的充要条件是格式 Lax-Richtmyer 稳定==，即存在常数 $K>0$ 使对所有 $0\\le n\\Delta t\\le T$ 满足 ==$\\|C_{\\Delta t}^n\\| \\le K$==。\n- **充分性证明骨架**：令全局误差 $E^n = U^n - u(t_n)$，由局部截断误差 $\\tau^n$ 得 $E^{n+1} = C_{\\Delta t} E^n - \\Delta t\\,\\tau^n$。递推展开并取范数：\n$$\\|E^n\\| \\le \\|C_{\\Delta t}^n\\|\\|E^0\\| + \\Delta t\\sum_{j=0}^{n-1}\\|C_{\\Delta t}^{n-1-j}\\|\\|\\tau^j\\| \\le K\\|E^0\\| + K T\\max_{0\\le j<n}\\|\\tau^j\\| \\to 0$$\n- **Hilbert 空间与 Parseval**：常系数周期问题在 $\\ell^2$ 范数下，稳定性等价于 von Neumann 条件 $|g(\\theta)|\\le 1 + C\\Delta t$。",
+      "pitfall": "定理成立要求三个硬前提：PDE 本身适定、差分算子线性、稳定性与相容性在同一范数下成立；对非线性守恒律，仅相容+稳定不足以选出物理熵解。",
+      "tags": [
+        "Lax-Richtmyer",
+        "相容性",
+        "稳定性",
+        "收敛性"
+      ],
+      "cardId": "kc-ch5-1",
+      "textbookRef": {
+        "bookTitle": "LeVeque《常/偏微分方程有限差分法》",
+        "topic": "Ch.2.5–2.11 截断误差、稳定性与收敛等价性",
+        "pdfUrl": "materials/textbooks/leveque-fdm-ode-pde-am585.pdf",
+        "docFile": "leveque-fdm-ode-pde-am585.pdf",
+        "pageNum": 32,
+        "endPageNum": 42,
+        "totalPages": 125
+      }
+    },
+    {
+      "id": "acm-cram-cor-08",
+      "categoryId": "corollaries",
+      "chapterId": "ch5",
+      "tier": "S",
+      "title": "Céa 最佳逼近引理与 Aubin-Nitsche $L^2$ 提阶论证",
+      "prompt": "写出 Céa 引理的常数表达式（区分一般非对称与对称正定情形），并简述 Aubin-Nitsche 对偶技巧如何将 $P_1$ 有限元误差从 $\\mathcal{O}(h)$ 提升至 $\\mathcal{O}(h^2)$。",
+      "answerMarkdown": "设双线性形式 $a(\\cdot,\\cdot)$ 在 Hilbert 空间 $V$ 上连续（$|a(u,v)|\\le M\\|u\\|_V\\|v\\|_V$）且强制（$a(v,v)\\ge\\alpha\\|v\\|_V^2$），Galerkin 解 $u_h\\in V_h$ 满足正交性 $a(u-u_h,v_h)=0$。\n- **Céa 引理**：对任意 $v_h\\in V_h$，由 $\\alpha\\|u-u_h\\|_V^2 \\le a(u-u_h, u-u_h) = a(u-u_h, u-v_h) \\le M\\|u-u_h\\|_V\\|u-v_h\\|_V$ 得\n$$\\|u-u_h\\|_V \\le \\frac{M}{\\alpha}\\inf_{v_h\\in V_h}\\|u-v_h\\|_V$$\n==当 $a$ 对称正定时，在能量范数 $\\|v\\|_a=\\sqrt{a(v,v)}$ 下常数精确降为 $1$，即 $u_h$ 是 $u$ 的最佳能量投影==。\n- **Aubin-Nitsche 对偶提升**：构造对偶问题 $a(v,w)=(u-u_h, v)_{L^2}$，取 $v=e=u-u_h$ 并插入对偶插值 $w_h\\in V_h$：\n$$\\|e\\|_{L^2}^2 = a(e, w-w_h) \\le M\\|e\\|_{H^1}\\|w-w_h\\|_{H^1} \\le C h \\|e\\|_{H^1}\\|w\\|_{H^2} \\le C' h \\|e\\|_{H^1}\\|e\\|_{L^2}$$\n两边消去 $\\|e\\|_{L^2}$ 即得 ==$\\|u-u_h\\|_{L^2} \\le C' h \\|u-u_h\\|_{H^1} = \\mathcal{O}(h^2)$==（需 $H^2$ 椭圆正则性 $\\|w\\|_{H^2}\\le C_R\\|e\\|_{L^2}$）。",
+      "pitfall": "在含凹角（re-entrant corner）的非凸多边形区域上，对偶问题失去 $H^2$ 正则性，Aubin-Nitsche 无法拿到完整的 $\\mathcal{O}(h^2)$ 阶数。",
+      "tags": [
+        "Céa引理",
+        "Aubin-Nitsche",
+        "有限元误差",
+        "Lax-Milgram"
+      ],
+      "cardId": "kc-ch5-2",
+      "textbookRef": {
+        "bookTitle": "Brenner & Scott《有限元数学理论》",
+        "topic": "Ch.5.7 Aubin-Nitsche 对偶与 L2 误差估计",
+        "pdfUrl": "materials/textbooks/brenner-scott-fem-2008.pdf",
+        "docFile": "brenner-scott-fem-2008.pdf",
+        "pageNum": 141,
+        "endPageNum": 152,
+        "totalPages": 404
+      }
+    },
+    {
+      "id": "acm-cram-cor-09",
+      "categoryId": "corollaries",
+      "chapterId": "ch6",
+      "tier": "S",
+      "title": "$L$-光滑梯度下降步长 $\\eta\\le 1/L$ 与强凸线性收缩因子 $\\frac{\\kappa-1}{\\kappa+1}$",
+      "prompt": "写出 $L$-光滑凸函数梯度下降的下降引理、次线性速率，以及 $\\mu$-强凸下的最优步长与精确距离收缩因子。",
+      "answerMarkdown": "设 $f$ 可微且梯度 $L$-Lipschitz 连续（$\\|\\nabla f(x)-\\nabla f(y)\\|_2\\le L\\|x-y\\|_2$）：\n- **下降引理**：$f(y)\\le f(x)+\\langle\\nabla f(x),y-x\\rangle+\\frac{L}{2}\\|y-x\\|_2^2$。取 $x_{k+1}=x_k-\\eta\\nabla f(x_k)$ 与 ==$\\eta\\le\\frac{1}{L}$==（一般仅保下降需 $\\eta<\\frac{2}{L}$），当 $\\eta=\\frac{1}{L}$ 时：\n$$f(x_{k+1}) \\le f(x_k) - \\frac{1}{2L}\\|\\nabla f(x_k)\\|_2^2, \\qquad f(x_k)-f(x^*) \\le \\frac{L\\|x_0-x^*\\|_2^2}{2k}$$\n- **$\\mu$-强凸线性收敛（$\\kappa=L/\\mu$）**：利用强凸协强制不等式，==取最优步长 $\\eta^* = \\frac{2}{\\mu+L}$== 可达到精确压缩：\n$$\\|x_k - x^*\\|_2 \\le \\left(\\frac{\\kappa-1}{\\kappa+1}\\right)^k \\|x_0 - x^*\\|_2$$\n若取常用步长 $\\eta=\\frac{1}{L}$，则满足 $\\|x_k-x^*\\|_2^2 \\le \\left(1-\\frac{1}{\\kappa}\\right)^k\\|x_0-x^*\\|_2^2$。",
+      "pitfall": "对比 CG 与 Nesterov 加速：普通强凸梯度下降迭代次数按 $\\mathcal{O}(\\kappa\\log(1/\\varepsilon))$ 增长，而 Nesterov 加速动量法可降至 $\\mathcal{O}(\\sqrt{\\kappa}\\log(1/\\varepsilon))$。",
+      "tags": [
+        "梯度下降",
+        "L-光滑",
+        "强凸",
+        "线性收敛"
+      ],
+      "cardId": "kc-ch6-2",
+      "textbookRef": {
+        "bookTitle": "Boyd & Vandenberghe《凸优化》",
+        "topic": "Ch.9.3 梯度下降与强凸收敛速率分析",
+        "pdfUrl": "materials/textbooks/boyd-vandenberghe-convex-optimization.pdf",
+        "docFile": "boyd-vandenberghe-convex-optimization.pdf",
+        "pageNum": 471,
+        "endPageNum": 515,
+        "totalPages": 714
+      }
+    },
+    {
+      "id": "acm-cram-cor-10",
+      "categoryId": "corollaries",
+      "chapterId": "ch6",
+      "tier": "A",
+      "title": "Monte Carlo $\\mathcal{O}(N^{-1/2})$ 速率与重要性抽样零方差理想密度",
+      "prompt": "为何高维积分优先选择 Monte Carlo 而不是张量高斯求积？写出重要性抽样估计量及其理论零方差最优密度 $q^*(x)$。",
+      "answerMarkdown": "- **维数无关收敛**：对 $I=\\mathbb{E}_p[f(X)]$，独立同分布样本均值 $\\hat{I}_N=\\frac{1}{N}\\sum_{i=1}^N f(X_i)$ 的均方根误差为 ==$\\operatorname{RMSE}=\\frac{\\sigma}{\\sqrt{N}} = \\mathcal{O}(N^{-1/2})$==，完全独立于维数 $d$；而 $d$ 维张量积求积阶数退化为 $\\mathcal{O}(N^{-r/d})$。\n- **重要性抽样（Importance Sampling）**：选取支集覆盖 $\\{x:f(x)p(x)\\ne 0\\}$ 的建议密度 $q(x)$，构造无偏估计\n$$\\hat{I}_q = \\frac{1}{N}\\sum_{i=1}^N \\frac{f(X_i)p(X_i)}{q(X_i)}, \\qquad X_i\\stackrel{\\text{i.i.d.}}{\\sim} q$$\n- **零方差最优密度**：由 Cauchy-Schwarz 不等式，方差最小化由 ==$q^*(x) = \\frac{|f(x)|p(x)}{\\int |f(t)|p(t)\\,\\mathrm{d}t}$== 达到；特别当 $f(x)\\ge 0$ 时 $q^*(x)=\\frac{f(x)p(x)}{I}$，单样本比值恒为常数 $I$，==理论方差精确等于 $0$==。",
+      "pitfall": "若建议密度 $q(x)$ 的尾部比目标 $|f(x)|p(x)$ 衰减更快，权重比 $p(x)/q(x)$ 无界会导致估计量方差无穷大，数值表现反而比朴素 MC 更差。",
+      "tags": [
+        "蒙特卡洛",
+        "重要性抽样",
+        "零方差密度",
+        "高维积分"
+      ],
+      "cardId": "kc-ch6-3",
+      "textbookRef": {
+        "bookTitle": "Art Owen《蒙特卡洛与拟蒙特卡洛方法》",
+        "topic": "Ch.17 重要性抽样与方差缩减理论",
+        "pdfUrl": "materials/textbooks/owen-monte-carlo-qmc.pdf",
+        "docFile": "owen-monte-carlo-qmc.pdf",
+        "pageNum": 131,
+        "endPageNum": 156,
+        "totalPages": 197
+      }
+    },
+    {
+      "id": "acm-cram-cor-11",
+      "categoryId": "corollaries",
+      "chapterId": "ch5",
+      "tier": "A",
+      "title": "标量守恒律 Rankine-Hugoniot 激波速度与 Lax 熵条件",
+      "prompt": "写出非线性守恒律 $u_t + f(u)_x = 0$ 的弱解激波速度公式与凸通量下的 Lax 熵判据，并以 Burgers 方程说明为何需熵条件。",
+      "answerMarkdown": "对标量守恒律 $u_t + f(u)_x = 0$，即使初值光滑，特征线相交也会在有限时间 $t_b = \\frac{-1}{\\min_x f''(u_0)u_0'(x)}$ 内形成激波间断。\n- **Rankine-Hugoniot 跳跃条件**：设间断线 $x=x_s(t)$ 两侧状态为 $u_L, u_R$，由积分守恒律 $\\frac{\\mathrm{d}}{\\mathrm{d}t}\\int u\\,\\mathrm{d}x = f(u_L)-f(u_R)$ 导出激波传播速度：\n$$s = \\frac{\\mathrm{d}x_s}{\\mathrm{d}t} = \\frac{f(u_R) - f(u_L)}{u_R - u_L}$$\n- **Lax 熵条件（凸通量 $f''>0$）**：弱解不唯一，物理容许激波必须满足 ==$f'(u_L) > s > f'(u_R)$==，几何含义是两侧特征线均汇入激波而不是从激波发出。\n- **无粘 Burgers 方程 $f(u)=\\frac{1}{2}u^2$**：$u_L>u_R$ 形成激波，速度 ==$s=\\frac{u_L+u_R}{2}$==；$u_L<u_R$ 对应连续中心稀疏波 $u(x,t)=x/t$。",
+      "pitfall": "数值离散守恒律必须写成守恒通量差形式 $U_j^{n+1}=U_j^n-\\frac{\\Delta t}{h}(F_{j+1/2}-F_{j-1/2})$（Lax-Wendroff 定理），非守恒差分形式会收敛到错误激波速度！",
+      "tags": [
+        "Rankine-Hugoniot",
+        "守恒律",
+        "Lax熵条件",
+        "Burgers方程"
+      ],
+      "cardId": "kc-ch5-1",
+      "textbookRef": {
+        "bookTitle": "ETH Hiptmair《偏微分方程数值方法》2025",
+        "topic": "Ch.11.1–11.3 守恒律、激波速度与熵条件",
+        "pdfUrl": "materials/textbooks/eth-hiptmair-numpde-2025.pdf",
+        "docFile": "eth-hiptmair-numpde-2025.pdf",
+        "pageNum": 694,
+        "endPageNum": 740,
+        "totalPages": 1018
+      }
+    },
+    {
+      "id": "acm-cram-cor-12",
+      "categoryId": "corollaries",
+      "chapterId": "ch6",
+      "tier": "A",
+      "title": "奇异摄动主平衡与匹配渐近边界层厚度判定",
+      "prompt": "面对 $\\varepsilon y'' + a(x)y' + b(x)y = 0\\;(\\varepsilon\\ll 1)$，如何一眼判定边界层出现在左端还是右端、厚度 $\\delta(\\varepsilon)$ 是多少，以及内外解如何匹配？",
+      "answerMarkdown": "考虑两点边值问题 $\\varepsilon y'' + a(x)y' + b(x)y = 0$ 于 $x\\in[0,1]$：\n- **边界层位置判据**：令 $x=x_0+\\delta X$，高阶项给出衰减速。==若 $a(x)>0$ 恒正，边界层位于左端 $x=0$；若 $a(x)<0$ 恒负，边界层位于右端 $x=1$==（仅在该端内解呈指数衰减 $e^{-a X}$ 从而可与外解匹配）；若 $a(x)$ 在内点变号则可能产生内部过渡层。\n- **主平衡定厚度 $\\delta(\\varepsilon)$**：\n  - 含一阶项 $a\\ne 0$：$\\frac{\\varepsilon}{\\delta^2}\\sim\\frac{1}{\\delta}$ 得 ==$\\delta(\\varepsilon)=\\mathcal{O}(\\varepsilon)$==；\n  - 无一阶项 $a\\equiv 0,\\;b(x)<0$：$\\frac{\\varepsilon}{\\delta^2}\\sim 1$ 得 ==$\\delta(\\varepsilon)=\\mathcal{O}(\\sqrt{\\varepsilon})$== 且两端同时出现边界层。\n- **Prandtl 匹配与一致复合解**：==$\\lim_{X\\to\\infty}Y_{\\mathrm{in}}(X)=\\lim_{x\\to 0^+}y_{\\mathrm{out}}(x)=y_{\\mathrm{match}}$==，一致有效解为 $y_{\\mathrm{unif}} = y_{\\mathrm{out}} + Y_{\\mathrm{in}} - y_{\\mathrm{match}}$。",
+      "pitfall": "合成一致解时常忘记减去重叠公共项 $y_{\\mathrm{match}}$，导致 $x\\to 0$ 与 $x\\sim O(1)$ 处同时多加了一份常数偏移。",
+      "tags": [
+        "奇异摄动",
+        "边界层",
+        "主平衡",
+        "匹配渐近展开"
+      ],
+      "cardId": "kc-ch6-3",
+      "textbookRef": {
+        "bookTitle": "Hunter《渐近分析与奇异摄动讲义》",
+        "topic": "Ch.4 奇异摄动、主平衡与边界层匹配",
+        "pdfUrl": "materials/uni-notes/08_Hunter_Asymptotic_Analysis_and_Singular_Perturbation.pdf",
+        "docFile": "08_Hunter_Asymptotic_Analysis_and_Singular_Perturbation.pdf",
+        "pageNum": 54,
+        "endPageNum": 78,
+        "totalPages": 91
+      }
+    },
+    {
+      "id": "acm-cram-tab-01",
+      "categoryId": "tables",
+      "chapterId": "ch3",
+      "tier": "S",
+      "title": "矩阵直接分解全景对比：LU / Cholesky / QR / SVD",
+      "prompt": "对比列主元 LU、Cholesky、Householder QR 与 SVD 在矩阵要求、浮点计算量、向后稳定性及亏秩最小二乘中的核心差异。",
+      "answerMarkdown": "| 分解方法 | 适用矩阵 | 计算量 flops | 稳定性与选主元 | 最小二乘 / 亏秩能力 |\n| :--- | :--- | :--- | :--- | :--- |\n| 列主元 LU | 一般方阵 $n\\times n$ | $\\frac{2}{3}n^3$ | 增长因子最坏 $2^{n-1}$，实践向后稳定 | 仅方阵非奇异求解 |\n| Cholesky $LL^T$ | 对称正定 SPD | $\\frac{1}{3}n^3$ | ==无需选主元即无条件向后稳定== | 正规方程但 $\\kappa_2^2$ 恶化 |\n| Householder QR | 满列秩 $m\\times n$ | $2mn^2-\\frac{2}{3}n^3$ | 正交变换绝对向后稳定 | 满列秩最小二乘首选 |\n| 紧致 SVD | 任意 $m\\times n$ | $\\mathcal{O}(mn^2+n^3)$ | 最高数值精度，暴露全部奇异值 | ==唯一可靠处理亏秩与最小范数解== |\n\n==考场选型铁律：SPD 直接选 Cholesky，满秩最小二乘选 Householder QR，亏秩或低秩逼近必选 SVD。==",
+      "pitfall": "经典 Gram-Schmidt（CGS）对病态矩阵会严重丧失正交性，修正 Gram-Schmidt（MGS）误差仍为 $\\mathcal{O}(\\kappa(A)\\varepsilon_{\\mathrm{mach}})$，只有 Householder QR 能做到严格机器精度正交。",
+      "tags": [
+        "LU",
+        "Cholesky",
+        "QR",
+        "SVD",
+        "对比表"
+      ],
+      "cardId": "kc-ch3-1",
+      "textbookRef": {
+        "bookTitle": "Golub & Van Loan《矩阵计算》3e",
+        "topic": "Ch.5.3 正规方程、QR 与 SVD 最小二乘对比",
+        "pdfUrl": "materials/textbooks/golub-van-loan-matrix-computations-3e.pdf",
+        "docFile": "golub-van-loan-matrix-computations-3e.pdf",
+        "pageNum": 245,
+        "endPageNum": 268,
+        "totalPages": 723
+      }
+    },
+    {
+      "id": "acm-cram-tab-02",
+      "categoryId": "tables",
+      "chapterId": "ch3",
+      "tier": "S",
+      "title": "定常迭代与 Krylov 求解器全景选型表",
+      "prompt": "对比 Jacobi、Gauss-Seidel、SOR、CG、MINRES 与 GMRES 的矩阵前提、核心极小化性质与收敛速率。",
+      "answerMarkdown": "| 求解方法 | 矩阵结构要求 | 每步成本 / 递推长度 | 核心极小化 / 收敛判据 | 1D/2D Poisson 迭代阶 |\n| :--- | :--- | :--- | :--- | :--- |\n| Jacobi / GS | 严格对角占优或 SPD | $\\mathcal{O}(\\mathrm{nnz})$ 局部更新 | $\\rho(B_{\\mathrm{GS}})=\\rho(B_J)^2$（相容序） | $\\mathcal{O}(h^{-2})$ |\n| 最优 SOR | 相容序 / 实谱 $\\rho(B_J)<1$ | $\\mathcal{O}(\\mathrm{nnz})$ | $\\omega_{\\mathrm{opt}}=\\frac{2}{1+\\sqrt{1-\\rho_J^2}}$ | $\\mathcal{O}(h^{-1})$ |\n| 共轭梯度 CG | ==对称正定 SPD== | 短三项递推，$1$ 次 $Av$ | 极小化 $\\|e_k\\|_A$，速率 $\\frac{\\sqrt{\\kappa}-1}{\\sqrt{\\kappa}+1}$ | $\\mathcal{O}(\\sqrt{\\kappa})=\\mathcal{O}(h^{-1})$ |\n| MINRES | 对称不定 | Lanczos 短三项递推 | 极小化残差 $\\|r_k\\|_2$ | 依赖正负谱区间对称性 |\n| GMRES | ==任意非奇异非对称== | Arnoldi 全正交，内存 $\\mathcal{O}(kn)$ | 极小化 $\\|r_k\\|_2$，非正规需防停滞 | 需重启动 GMRES($m$) + 预条件 |\n\n==带对流项的非对称离散矩阵不可直接用 CG，必须切换为 GMRES 或 BiCGSTAB。==",
+      "pitfall": "在 2026 P1 的对流扩散全离散矩阵 $A_h=\\frac{\\alpha}{\\tau}M+\\beta C+\\gamma K$ 中，由于对流矩阵 $C$ 反对称，当 $\\beta\\ne 0$ 时 $A_h$ 非对称，不可把 CG 写成适用求解器。",
+      "tags": [
+        "CG",
+        "GMRES",
+        "MINRES",
+        "SOR",
+        "对比表"
+      ],
+      "cardId": "kc-ch3-3",
+      "textbookRef": {
+        "bookTitle": "Saad《大型稀疏线性系统迭代法》2e",
+        "topic": "Ch.4 & Ch.6 定常迭代与 Krylov 方法全览",
+        "pdfUrl": "materials/textbooks/saad-iterative-methods-sparse-2e.pdf",
+        "docFile": "saad-iterative-methods-sparse-2e.pdf",
+        "pageNum": 180,
+        "endPageNum": 238,
+        "totalPages": 567
+      }
+    },
+    {
+      "id": "acm-cram-tab-03",
+      "categoryId": "tables",
+      "chapterId": "ch4",
+      "tier": "S",
+      "title": "经典 ODE 时间积分格式稳定性与阶数总表",
+      "prompt": "系统对比显式欧拉、隐式欧拉、梯形法、经典 RK4、BDF2 与 Gauss 隐式 RK 的阶数、稳定函数、A-稳定性与 L-稳定性。",
+      "answerMarkdown": "| ODE 格式 | 类型与阶数 | 稳定函数 $R(z)$ 或特征方程 | A-稳定 | L-稳定 | 考场核心特性 |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| 显式欧拉 FE | 显式 1 阶 | $1+z$ | 否 | 否 | $|1+z|\\le 1$，实负轴限 $h\\le 2/|\\lambda|$ |\n| 隐式欧拉 BE | 隐式 1 阶 | $\\frac{1}{1-z}$ | ==是== | ==是== | $R(\\infty)=0$，刚性瞬态强阻尼 |\n| 梯形法 TR | 隐式 2 阶 | $\\frac{1+z/2}{1-z/2}$ | ==是== | 否 | $R(\\infty)=-1$，大步长锯齿振荡 |\n| 经典 RK4 | 显式 4 阶 | $\\sum_{j=0}^4 \\frac{z^j}{j!}$ | 否 | 否 | 实负轴截距约 $-2.785$，含部分虚轴 |\n| BDF2 | 隐式 2 步 2 阶 | $(3-2z)\\gamma^2-4\\gamma+1=0$ | ==是== | ==是== | $z\\to\\infty$ 根全趋于 $0$，刚性主力 |\n| $s$ 级 Gauss-RK | 隐式 $2s$ 阶 | $(s,s)$ 对角 Padé 逼近 | ==是== | 否 | $|R(\\infty)|=1$，保二次不变量与辛结构 |\n\n==刚性高阶首选 BDF2 或 Radau IIA（L-稳定）；哈密顿长期保能量/辛结构首选 Gauss-RK 或 Störmer-Verlet。==",
+      "pitfall": "经典 RK4 虽然在虚轴上包含一段 $[-i 2\\sqrt{2}, i 2\\sqrt{2}]$（适合无耗散波动半离散），但任何显式 RK 的稳定域都是有界闭集，面对刚性问题一律受步长锁死。",
+      "tags": [
+        "ODE对比表",
+        "RK4",
+        "BDF2",
+        "Gauss-RK",
+        "L-稳定"
+      ],
+      "cardId": "kc-ch4-3",
+      "textbookRef": {
+        "bookTitle": "Hairer《完整数值分析讲义》",
+        "topic": "Ch.III 绝对稳定域与刚性 ODE 格式总表",
+        "pdfUrl": "materials/textbooks/hairer-complete-numerical-notes.pdf",
+        "docFile": "hairer-complete-numerical-notes.pdf",
+        "pageNum": 74,
+        "endPageNum": 90,
+        "totalPages": 168
+      }
+    },
+    {
+      "id": "acm-cram-tab-04",
+      "categoryId": "tables",
+      "chapterId": "ch5",
+      "tier": "S",
+      "title": "热方程与平流方程经典有限差分格式全景对照",
+      "prompt": "对比热方程 FTCS/BTCS/Crank-Nicolson 与平流方程迎风/Lax-Friedrichs/Lax-Wendroff 的截断阶、稳定性、耗散与色散特征。",
+      "answerMarkdown": "| 差分格式 | 对应 PDE | 局部截断阶 | 稳定性条件 | 耗散 / 色散与极值性质 |\n| :--- | :--- | :--- | :--- | :--- |\n| 热方程 FTCS | $u_t=\\nu u_{xx}$ | $\\mathcal{O}(\\Delta t + h^2)$ | $r=\\frac{\\nu\\Delta t}{h^2}\\le\\frac{1}{2}$ | $r\\le 1/2$ 时保正且满足 $\\ell^\\infty$ 极值原理 |\n| 热方程 BTCS | $u_t=\\nu u_{xx}$ | $\\mathcal{O}(\\Delta t + h^2)$ | ==无条件 $\\ell^2,\\ell^\\infty$ 稳定== | $M$-矩阵，强阻尼高频，无振荡 |\n| 热方程 CN | $u_t=\\nu u_{xx}$ | $\\mathcal{O}(\\Delta t^2 + h^2)$ | ==无条件 $\\ell^2$ 稳定== | $r>1$ 时失去 $\\ell^\\infty$ 保正，高频锯齿振荡 |\n| 一阶迎风 | $u_t+au_x=0$ | $\\mathcal{O}(\\Delta t + h)$ | $|\\nu|=|a|\\Delta t/h\\le 1$ | 凸组合保单调，含数值粘性 $\\frac{|a|h}{2}(1-|\\nu|)$ |\n| Lax-Friedrichs | $u_t+au_x=0$ | $\\mathcal{O}(\\Delta t + h^2/\\Delta t)$ | $|\\nu|\\le 1$ | 强数值耗散，激波抹平明显 |\n| Lax-Wendroff | $u_t+au_x=0$ | $\\mathcal{O}(\\Delta t^2 + h^2)$ | $|\\nu|\\le 1$ | 二阶精度但非单调，间断附近出现色散过冲 |\n\n==Godunov 定理提醒：线性保单调差分格式的精度阶数至多为 1 阶。==",
+      "pitfall": "Crank-Nicolson 在 $\\ell^2$ 下无条件稳定，但在离散极大值原理 $\\ell^\\infty$ 下并非无条件保正（1D 需 $r\\le 1$ 使右端矩阵 $(I-\\frac{r}{2}L)$ 非负），2025 P5 正考查此细节。",
+      "tags": [
+        "有限差分",
+        "Crank-Nicolson",
+        "迎风",
+        "Lax-Wendroff",
+        "对比表"
+      ],
+      "cardId": "kc-ch5-1",
+      "textbookRef": {
+        "bookTitle": "LeVeque《常/偏微分方程有限差分法》",
+        "topic": "抛物与双曲有限差分格式系统对比",
+        "pdfUrl": "materials/textbooks/leveque-fdm-ode-pde-am585.pdf",
+        "docFile": "leveque-fdm-ode-pde-am585.pdf",
+        "pageNum": 78,
+        "endPageNum": 92,
+        "totalPages": 125
+      }
+    },
+    {
+      "id": "acm-cram-tab-05",
+      "categoryId": "tables",
+      "chapterId": "ch5",
+      "tier": "A",
+      "title": "有限差分（FDM）、有限元（FEM）与谱方法综合对比",
+      "prompt": "从数学框架、复杂几何与自然边界处理、典型误差阶以及离散矩阵条件数四个维度对比 FDM、FEM 与谱方法。",
+      "answerMarkdown": "| 维度 | 有限差分 FDM | 有限元 FEM | 谱方法 Spectral |\n| :--- | :--- | :--- | :--- |\n| 数学基础 | 强形式 + Taylor 展开 | 弱形式 + Sobolev 空间 | 全局正交基 / Fourier 展开 |\n| 几何与自然边界 | 依赖结构网格，弯边界难处理 | ==非结构网格天然适配 Neumann/复杂域== | 仅限规则/周期几何域 |\n| 误差阶（光滑解） | $\\mathcal{O}(h^p)$ 代数阶 | $P_k$ 元 $H^1\\;\\mathcal{O}(h^k),\\;L^2\\;\\mathcal{O}(h^{k+1})$ | ==指数/谱精度 $\\mathcal{O}(e^{-cN})$== |\n| 2 阶椭圆矩阵性质 | 稀疏带状，$\\kappa_2=\\mathcal{O}(h^{-2})$ | 稀疏 SPD，$\\kappa_2=\\mathcal{O}(h^{-2})$ | 稠密（或 FFT），Chebyshev $\\kappa_2=\\mathcal{O}(N^4)$ |\n| 核心分析定理 | Lax-Richtmyer + von Neumann | Lax-Milgram + Céa + Aubin-Nitsche | Parseval + 多项式逼近理论 |\n\n==遇到变系数不连续介质或复杂自然边界，首选 FEM 变分框架；周期光滑高精问题首选 Fourier 谱方法。==",
+      "pitfall": "一维变系数椭圆方程 $-(a(x)u')'=f$ 在 $a(x)$ 分段常值跳跃处，直接差分取算术平均会丢阶，而有限元/有限体积自然导出调和平均 $\\frac{2a_- a_+}{a_-+a_+}$。",
+      "tags": [
+        "FDM",
+        "FEM",
+        "谱方法",
+        "条件数",
+        "对比表"
+      ],
+      "cardId": "kc-ch5-3",
+      "textbookRef": {
+        "bookTitle": "ETH Hiptmair《偏微分方程数值方法》2025",
+        "topic": "Ch.1–2 有限元、差分与谱方法框架对比",
+        "pdfUrl": "materials/textbooks/eth-hiptmair-numpde-2025.pdf",
+        "docFile": "eth-hiptmair-numpde-2025.pdf",
+        "pageNum": 115,
+        "endPageNum": 156,
+        "totalPages": 1018
+      }
+    },
+    {
+      "id": "acm-cram-tab-06",
+      "categoryId": "tables",
+      "chapterId": "ch1",
+      "tier": "A",
+      "title": "插值、样条与数值求积公式精度与稳定性速查表",
+      "prompt": "将等距插值、Chebyshev 插值、三次样条、复化梯形、复化 Simpson 与 $n$ 点 Gauss 求积的误差阶、稳定性与关键特征列成速查表。",
+      "answerMarkdown": "| 方法 | 误差阶 / 代数精确度 | 稳定性 / 权重特征 | 核心注意事项 |\n| :--- | :--- | :--- | :--- |\n| 等距多项式插值 | $\\frac{f^{(n+1)}(\\xi)}{(n+1)!}\\omega_{n+1}$ | $\\Lambda_n\\sim \\frac{2^{n+1}}{e n\\log n}$ 指数发散 | ==Runge 函数 $1/(1+25x^2)$ 边界剧烈发散== |\n| Chebyshev 插值 | $\\frac{\\|f^{(n+1)}\\|_\\infty}{2^n(n+1)!}$ | $\\Lambda_n\\sim\\frac{2}{\\pi}\\log n$ 对数增长 | 解析函数呈几何指数收敛 |\n| 三次样条 $S\\in C^2$ | $\\mathcal{O}(h^4)$（$f\\in C^4$） | 严格对角占优三对角，无振荡 | 自然样条极小化弯曲能 $\\int (S'')^2\\,\\mathrm{d}x$ |\n| 复化梯形公式 | $\\mathcal{O}(h^2)$，精度 $1$ | 权重全正 | ==周期光滑函数由 Euler-Maclaurin 呈超代数收敛== |\n| 复化 Simpson | $\\mathcal{O}(h^4)$，精度 $3$ | 权重全正（需偶数子区间） | Newton-Cotes 高阶 $n\\ge 8$ 出现负权重失稳 |\n| $n$ 点 Gauss 求积 | 精度 ==$2n-1$==，余项 $f^{(2n)}/(2n)!$ | 权重 $w_k>0$ 恒正，绝对稳定 | 节点为正交多项式零点 / Jacobi 阵特征值 |",
+      "pitfall": "不要因为复化梯形在一般非周期函数上仅二阶就低估它——对光滑周期函数整周期积分，Euler-Maclaurin 所有奇数阶端点导数差全部抵消，误差衰减快于任意 $h^m$。",
+      "tags": [
+        "插值",
+        "三次样条",
+        "Euler-Maclaurin",
+        "高斯求积",
+        "对比表"
+      ],
+      "cardId": "kc-ch1-2",
+      "textbookRef": {
+        "bookTitle": "Conte & de Boor《基础数值分析》",
+        "topic": "Ch.6.7 样条与 Ch.7.3 高斯求积对比",
+        "pdfUrl": "materials/textbooks/conte-deboor-elementary-numerical-analysis.pdf",
+        "docFile": "conte-deboor-elementary-numerical-analysis.pdf",
+        "pageNum": 304,
+        "endPageNum": 336,
+        "totalPages": 445
+      }
+    },
+    {
+      "id": "acm-cram-tab-07",
+      "categoryId": "tables",
+      "chapterId": "ch2",
+      "tier": "A",
+      "title": "非线性求根与拟牛顿法收敛阶与计算代价对比",
+      "prompt": "对比二分法、不动点迭代、割线法、牛顿法、两点三阶法、Broyden 与 BFGS 的收敛阶、求导成本与收敛条件。",
+      "answerMarkdown": "| 方法 | 收敛阶 $p$ | 每步导数 / 线性求解代价 | 局部 / 全局成立前提 |\n| :--- | :--- | :--- | :--- |\n| 二分法 | 线性（误差减半） | 仅 $1$ 次 $f$，无需导数 | 仅需异号区间 $f(a)f(b)<0$，全局必收敛 |\n| 不动点 $x_{k+1}=g(x_k)$ | 线性（$g'(x^*)\\ne 0$） | 仅 $1$ 次 $g$ | 局部 $|g'(x^*)|<1$；全局需压缩映射 $L<1$ |\n| 割线法 | ==超线性 $\\frac{1+\\sqrt{5}}{2}\\approx 1.618$== | $1$ 次 $f$，无需 $f'$ | 单根 $f'(x^*)\\ne 0$ 且初值足够近 |\n| 牛顿法 | ==二阶（单根）== / 一阶（重根） | $f+J_f$ 与 $\\mathcal{O}(n^3)$ 求解 | 单根局部二阶；重根因子 $\\frac{m-1}{m}$ |\n| 两点三阶法（2025 P1） | 三阶 | $1$ 次 $f$ + $2$ 次 $f'$ | Taylor 待定系数消去一、二阶误差项 |\n| Broyden 秩一 | $q$-超线性 | 仅 $F$，Sherman-Morrison $\\mathcal{O}(n^2)$ | 一般非线性方程组，无需对称性 |\n| BFGS 拟牛顿 | ==$q$-超线性== | 仅 $\\nabla f$，$\\mathcal{O}(n^2)$ 秩二更新 | ==优化必保曲率条件 $y_k^T s_k>0$ 维持正定== |",
+      "pitfall": "在无约束优化中，如果线搜索不满足 Wolfe 条件，可能破坏 $y_k^T s_k > 0$，导致 BFGS 近似 Hessian $B_{k+1}$ 失去正定性、搜索方向不再下降。",
+      "tags": [
+        "牛顿法",
+        "割线法",
+        "Broyden",
+        "BFGS",
+        "对比表"
+      ],
+      "cardId": "kc-ch2-3",
+      "textbookRef": {
+        "bookTitle": "ETH Zürich《数值计算科学与工程》",
+        "topic": "Ch.8 非线性求根与 Ch.12 BFGS 拟牛顿",
+        "pdfUrl": "materials/textbooks/eth-numcse-numerical-book.pdf",
+        "docFile": "eth-numcse-numerical-book.pdf",
+        "pageNum": 165,
+        "endPageNum": 180,
+        "totalPages": 397
+      }
+    },
+    {
+      "id": "acm-cram-tab-08",
+      "categoryId": "tables",
+      "chapterId": "ch6",
+      "tier": "A",
+      "title": "凸优化算法与随机/拟随机积分收敛率速查表",
+      "prompt": "汇总次梯度法、光滑梯度下降、Nesterov 加速、近端梯度、牛顿法与 MC/QMC 的核心假设和收敛速率。",
+      "answerMarkdown": "| 方法 | 函数光滑 / 凸性假设 | 迭代或样本误差率 | 每步成本与核心要点 |\n| :--- | :--- | :--- | :--- |\n| 次梯度法 | 非光滑凸，次梯度有界 $G$ | $\\mathcal{O}(1/\\sqrt{k})$ | 步长 $\\eta_k\\sim 1/\\sqrt{k}$，函数值未必单调降 |\n| 梯度下降 GD | 凸 + $L$-光滑 | $\\mathcal{O}(L/k)$ | 步长 $\\eta=1/L$，单调下降 |\n| 强凸 GD | $\\mu$-强凸 + $L$-光滑 | ==$\\mathcal{O}\\left(\\left(\\frac{\\kappa-1}{\\kappa+1}\\right)^k\\right)$== | 迭代次数 $\\mathcal{O}(\\kappa\\log(1/\\varepsilon))$ |\n| Nesterov 加速 | 凸 / $\\mu$-强凸 + $L$-光滑 | ==$\\mathcal{O}(L/k^2)$ / $\\left(1-\\frac{1}{\\sqrt{\\kappa}}\\right)^k$== | 达到一阶黑盒最优下界，迭代 $\\mathcal{O}(\\sqrt{\\kappa}\\log(1/\\varepsilon))$ |\n| 近端梯度 ISTA/FISTA | $f$ 光滑凸 + $g$ 闭适当凸 | $\\mathcal{O}(1/k)$ / $\\mathcal{O}(1/k^2)$ | 处理 $\\ell_1$ 正则化软阈值与指示函数投影 |\n| 阻尼牛顿法 | 强凸 + Hessian Lipschitz | 阻尼线性 + ==局部二阶== | 需解 $\\nabla^2 f\\cdot d = -\\nabla f$，$\\mathcal{O}(n^3)$ |\n| MC / QMC 积分 | 有限方差 / 有限 HK 变差 | $\\mathcal{O}(N^{-1/2})$ / $\\mathcal{O}((\\log N)^d/N)$ | MC 维数无关；QMC 中低维高精加速 |",
+      "pitfall": "不要混淆非光滑次梯度法的 $\\mathcal{O}(1/\\sqrt{k})$ 与光滑梯度下降的 $\\mathcal{O}(1/k)$；复合非光滑目标 $f+g$（如 LASSO）用近端梯度可保留光滑速率 $\\mathcal{O}(1/k)$ 甚至加速到 $\\mathcal{O}(1/k^2)$。",
+      "tags": [
+        "次梯度",
+        "Nesterov加速",
+        "FISTA",
+        "MC",
+        "QMC",
+        "对比表"
+      ],
+      "cardId": "kc-ch6-2",
+      "textbookRef": {
+        "bookTitle": "Boyd & Vandenberghe《凸优化》",
+        "topic": "Ch.9 无约束优化与梯度/牛顿法收敛对比",
+        "pdfUrl": "materials/textbooks/boyd-vandenberghe-convex-optimization.pdf",
+        "docFile": "boyd-vandenberghe-convex-optimization.pdf",
+        "pageNum": 471,
+        "endPageNum": 515,
+        "totalPages": 714
+      }
+    },
+    {
+      "id": "acm-cram-play-01",
+      "categoryId": "playbooks",
+      "chapterId": "ch3",
+      "tier": "S",
+      "title": "压轴套路 1：SVD 与正交不变性证明四步模板",
+      "prompt": "面对最小二乘极小范数、高维最佳低秩子空间或矩阵范数不等式证明题，如何用 SVD 四步模板快速破题？",
+      "answerMarkdown": "1. **写入标准分解**：对任意 $A\\in\\mathbb{R}^{m\\times n}\\;(\\operatorname{rank}=r)$，立写完全 SVD $A=U\\Sigma V^T$ 与紧致 SVD $A=U_1\\Sigma_1 V_1^T$，标明 $\\sigma_1\\ge\\dots\\ge\\sigma_r>0$。\n2. **正交旋转化对角**：==利用正交阵保 2-范数与 Frobenius 范数==，令 $z=V^T x=(z_1,z_2)^T$、$c=U^T b=(c_1,c_2)^T$，将耦合矩阵目标拆成独立标量平方和 $\\|Ax-b\\|_2^2 = \\|\\Sigma_1 z_1 - c_1\\|_2^2 + \\|c_2\\|_2^2$。\n3. **分离零空间与截断**：最小范数解立取 $z_2=0\\implies x^+=V_1\\Sigma_1^{-1}U_1^T b$；最佳 $k$ 维子空间将目标转化为 $\\max_{Q^TQ=I_k}\\|Q^T X\\|_F^2 = \\max\\operatorname{tr}(Q^T X X^T Q)$，由前 $k$ 个左奇异向量达到（2025 P4）。\n4. **维数交集或奇异值交错收口**：证明下界时取 $\\ker(B)\\cap\\operatorname{span}\\{v_1,\\dots,v_{k+1}\\}$ 中单位向量一步锁定 $\\sigma_{k+1}$。",
+      "pitfall": "证明 Frobenius 范数下的子空间极值时，切记写明 $\\operatorname{tr}(Q^T A Q) = \\sum_{i=1}^k \\lambda_i(Q^T A Q) \\le \\sum_{i=1}^k \\lambda_i(A)$（由 Ky Fan / Cauchy 交错定理），不要跳过这一步直接宣称显然。",
+      "tags": [
+        "SVD模板",
+        "正交不变性",
+        "Ky Fan",
+        "2025P4"
+      ],
+      "cardId": "kc-ch3-1",
+      "textbookRef": {
+        "bookTitle": "Trefethen & Bau《数值线性代数》",
+        "topic": "Lectures 4–5 SVD 几何与证明技巧",
+        "pdfUrl": "materials/textbooks/trefethen-bau-numerical-linear-algebra.pdf",
+        "docFile": "trefethen-bau-numerical-linear-algebra.pdf",
+        "pageNum": 31,
+        "endPageNum": 46,
+        "totalPages": 371
+      }
+    },
+    {
+      "id": "acm-cram-play-02",
+      "categoryId": "playbooks",
+      "chapterId": "ch3",
+      "tier": "A",
+      "title": "压轴套路 2：带位移 QR 迭代与 Krylov 多项式极小化证明链",
+      "prompt": "如何完整证明带位移 QR 的正交相似性与幂乘积公式（2026 P4），以及如何从 Krylov 空间推出 CG/GMRES 误差界？",
+      "answerMarkdown": "- **带位移 QR 四步证明链（2026 P4）**：\n  1. 非奇异阵 $A_k-\\sigma_k I$ 存在唯一 $Q_k R_k$（要求 $R_k$ 对角元严格为正）；\n  2. 由 $R_k = Q_k^T(A_k-\\sigma_k I)$ 得 ==$A_{k+1} = R_k Q_k + \\sigma_k I = Q_k^T A_k Q_k$，保持正交相似与对称/上 Hessenberg 结构==；\n  3. 若 $\\sigma_k$ 为精确特征值且上 Hessenberg 阵不可约，则 $R_k$ 末行全零，立得 $A_{k+1}$ 末行仅 $(n,n)$ 元等于 $\\sigma_k$ 实现一步降阶；\n  4. 数学归纳法利用 $Q_k(A_{k+1}-\\sigma I) = (A_k-\\sigma I)Q_k$ 推出 ==$\\hat{Q}_k\\hat{R}_k = \\prod_{i=0}^{k-1}(A-\\sigma_i I)$==。\n- **Krylov 多项式压界模板**：写 $e_k = p_k(A)e_0\\;(p_k(0)=1)$，特征分解 $A=V\\Lambda V^{-1}$ 把算子范数转化为谱集上的标量多项式极小极大问题，再代入移位 Chebyshev 多项式或显式消去离群特征值的因式 $(1-\\lambda/\\mu_j)$。",
+      "pitfall": "证带位移 QR 唯一性时若不声明 $R_k$ 对角元为正，对角符号矩阵 $S=\\operatorname{diag}(\\pm 1)$ 可改写 $QR=(QS)(SR)$ 导致不唯一。",
+      "tags": [
+        "带位移QR",
+        "Krylov多项式",
+        "2026P4",
+        "证明模板"
+      ],
+      "cardId": "kc-ch3-3",
+      "textbookRef": {
+        "bookTitle": "Trefethen & Bau《数值线性代数》",
+        "topic": "Part V 带位移 QR 与 Part VI Krylov 分析",
+        "pdfUrl": "materials/textbooks/trefethen-bau-numerical-linear-algebra.pdf",
+        "docFile": "trefethen-bau-numerical-linear-algebra.pdf",
+        "pageNum": 215,
+        "endPageNum": 245,
+        "totalPages": 371
+      }
+    },
+    {
+      "id": "acm-cram-play-03",
+      "categoryId": "playbooks",
+      "chapterId": "ch4",
+      "tier": "S",
+      "title": "压轴套路 3：ODE 阶数与 A/L-稳定性五步全覆盖模板",
+      "prompt": "面对任意含参数的新单步法或线性多步法（如 2026 P3 单步 $b$-方法），按哪五步写解答可以滴水不漏拿满分？",
+      "answerMarkdown": "1. **局部截断误差与阶数**：把精确解 $y(t_{n+1})$ 与 $y'(t_{n+1})$ 在 $t_n$ 处做 Taylor 展开，消去低阶项锁定 $d_{n+1} = \\frac{y(t_{n+1})-\\Phi_h(y(t_n))}{h} = C_{p+1}h^p y^{(p+1)}(t_n) + \\mathcal{O}(h^{p+1})$。\n2. **推导稳定函数 / 特征方程**：代入 Dahlquist 测试方程 $y'=\\lambda y\\;(z=h\\lambda)$，解出 $R(z)$ 或多步特征多项式 $\\pi(\\zeta;z)=\\rho(\\zeta)-z\\sigma(\\zeta)$。\n3. **A-稳定性判别（最大模原理）**：==检查两件事：（a）$R(z)$ 在左半平面 $\\operatorname{Re}(z)<0$ 无极点；（b）虚轴 $z=iy$ 上 $|R(iy)|^2\\le 1$ 对所有 $y\\in\\mathbb{R}$ 成立==。\n4. **L-稳定性与刚性渐近**：计算 $\\lim_{z\\to -\\infty} R(z)$，区分单调阻尼（$=0$）与符号振荡（$=-1$）。\n5. **多步法必补零稳定**：单独令 $z=0$ 验证 $\\rho(\\zeta)=0$ 满足 Dahlquist 根条件，并结合离散 Gronwall 不等式完成全局收敛证明。",
+      "pitfall": "在验证有理函数 $R(z)$ 的 A-稳定性时，只检查虚轴 $|R(iy)|\\le 1$ 而不检查左半平面无极点是重大逻辑漏洞——例如 $R(z)=\\frac{1-z}{1+z}$ 满足 $|R(iy)|=1$ 却在 $z=-1$ 处发散！",
+      "tags": [
+        "最大模原理",
+        "A-稳定证明",
+        "2026P3",
+        "离散Gronwall"
+      ],
+      "cardId": "kc-ch4-1",
+      "textbookRef": {
+        "bookTitle": "Hairer–Nørsett–Wanner《常微分方程数值解》Vol.1",
+        "topic": "Ch.II.1–II.3 Runge-Kutta 阶条件与稳定性证明",
+        "pdfUrl": "materials/textbooks/hairer-norsett-wanner-ode-vol1.pdf",
+        "docFile": "hairer-norsett-wanner-ode-vol1.pdf",
+        "pageNum": 145,
+        "endPageNum": 175,
+        "totalPages": 539
+      }
+    },
+    {
+      "id": "acm-cram-play-04",
+      "categoryId": "playbooks",
+      "chapterId": "ch5",
+      "tier": "S",
+      "title": "压轴套路 4：PDE 差分 $\\ell^2$（von Neumann）与 $\\ell^\\infty$（极大值）双线证明",
+      "prompt": "面对 2025 P5 这类同时要求证明 $\\ell^\\infty$ 与 $\\ell^2$ 稳定性的抛物/反应扩散差分大题，标准推演步骤是什么？",
+      "answerMarkdown": "- **线 A：$\\ell^\\infty$ 极大值原理（保正与单调衰减）**：\n  1. 把格式整理为 $A U^{n+1} = B U^n$；\n  2. 证明右端矩阵 $B$ 非负（$B_{ij}\\ge 0$）且行和有界 $\\|B\\|_\\infty \\le \\beta$（通常决定显式权重步长上限）；\n  3. ==证明左端 $A$ 为严格对角占优 $M$-矩阵（对角正、非对角非正、行和 $\\ge \\alpha>0$）==，取 $|U_k^{n+1}|=\\|U^{n+1}\\|_\\infty$ 直接三角不等式放缩得 $\\alpha\\|U^{n+1}\\|_\\infty \\le \\|A U^{n+1}\\|_\\infty \\le \\beta\\|U^n\\|_\\infty$。\n- **线 B：$\\ell^2$ 能量法与 von Neumann 分析**：\n  1. 周期或全空间情形代入 $U_j^n = g(\\theta)^n e^{ij\\theta}$，利用 $e^{i\\theta}-2+e^{-i\\theta}=-4\\sin^2(\\theta/2)$ 显式求出 $g(\\theta)$ 并验证 $|g(\\theta)|\\le 1+C\\Delta t$；\n  2. 含齐次 Dirichlet 边界或变系数时改用 ==离散能量法==：两端与 $U^{n+1}$ 或 $U^{n+1}+U^n$ 作离散内积并分部求和（summation by parts）。",
+      "pitfall": "有界域齐次 Dirichlet 边界上，仅做周期 von Neumann 分析在严格意义下是启发式的；如果题目含非恒定系数或复杂边界，务必用对称正定矩阵特征值或分部求和能量法补齐严谨性。",
+      "tags": [
+        "M-矩阵",
+        "极大值原理",
+        "离散能量法",
+        "2025P5"
+      ],
+      "cardId": "kc-ch5-1",
+      "textbookRef": {
+        "bookTitle": "LeVeque《常/偏微分方程有限差分法》",
+        "topic": "Ch.2.10–2.11 2-范数与最大模稳定性证明",
+        "pdfUrl": "materials/textbooks/leveque-fdm-ode-pde-am585.pdf",
+        "docFile": "leveque-fdm-ode-pde-am585.pdf",
+        "pageNum": 35,
+        "endPageNum": 42,
+        "totalPages": 125
+      }
+    },
+    {
+      "id": "acm-cram-play-05",
+      "categoryId": "playbooks",
+      "chapterId": "ch5",
+      "tier": "S",
+      "title": "压轴套路 5：有限元弱形式、全离散稳定与刚度矩阵组装模板",
+      "prompt": "复盘 2026 半决赛 P1（对流扩散方程 P1 有限元 + 隐式欧拉），写出完整的五段式满分作答流水线。",
+      "answerMarkdown": "1. **弱形式与空间声明**：明确 $V=H_0^1(\\Omega)$，方程乘 $v\\in V$ 分部积分得 $(\\alpha u_t, v) + (\\beta u_x, v) + (\\gamma u_x, v_x) = (f,v)$。\n2. **对流项反对称能量消去**：==对任意 $v\\in H_0^1(0,1)$，由分部积分 $\\int_0^1 v_x v\\,\\mathrm{d}x = \\frac{1}{2}v^2\\big|_0^1 = 0$==，对流项在取检验函数 $v=u_h^{n+1}$ 时精确归零！\n3. **隐式欧拉全离散 $L^2$ 稳定**：取 $v_h=u_h^{n+1}$，利用恒等式 ==$(a-b)a = \\frac{1}{2}(a^2 - b^2 + (a-b)^2)$== 及扩散项 $\\gamma\\|u_{h,x}^{n+1}\\|_{L^2}^2 \\ge 0$，配合 Cauchy-Schwarz 与 Young 不等式（或 Poincaré）立得无条件 $L^2$ 稳定。\n4. **一维 P1 单元矩阵默写**：均匀步长 $h$ 下，三对角质量阵 $M = \\frac{h}{6}\\operatorname{tridiag}(1,4,1)$，刚度阵 $K = \\frac{1}{h}\\operatorname{tridiag}(-1,2,-1)$，对流阵 $C = \\frac{1}{2}\\operatorname{tridiag}(-1,0,1)$。\n5. **适定性与误差阶收口**：对椭圆步调用 Lax-Milgram + Céa + 插值误差 $\\|u-I_h u\\|_{H^1}\\le Ch|u|_{H^2}$ 给出 $H^1$ 一阶与 Aubin-Nitsche $L^2$ 二阶。",
+      "pitfall": "写出 $M,C,K$ 矩阵时务必检查尺度因子 $h$ 的幂次：质量阵 $\\propto h$、对流阵 $\\propto h^0$（与 $h$ 无关）、刚度阵 $\\propto h^{-1}$，量纲自检一秒防错。",
+      "tags": [
+        "P1有限元",
+        "质量阵刚度阵",
+        "隐式欧拉",
+        "2026P1"
+      ],
+      "cardId": "kc-ch5-3",
+      "textbookRef": {
+        "bookTitle": "Brenner & Scott《有限元数学理论》",
+        "topic": "Ch.2.5–2.7 Lax-Milgram 与一维 P1 组装",
+        "pdfUrl": "materials/textbooks/brenner-scott-fem-2008.pdf",
+        "docFile": "brenner-scott-fem-2008.pdf",
+        "pageNum": 63,
+        "endPageNum": 81,
+        "totalPages": 404
+      }
+    },
+    {
+      "id": "acm-cram-play-06",
+      "categoryId": "playbooks",
+      "chapterId": "ch6",
+      "tier": "A",
+      "title": "压轴套路 6：凸共轭、次微分、近端算子与 KKT 实战流水线",
+      "prompt": "遇到带 $\\ell_1$ 正则化、Log-Sum-Exp 或凸集约束的优化证明题（如 2025 Team P2、2026 P6），按什么固定顺序推演？",
+      "answerMarkdown": "1. **判定定义域与凸性**：检查有效域 $\\operatorname{dom} f$ 是否非空凸闭；求共轭 $f^*(y)=\\sup_x(\\langle y,x\\rangle-f(x))$ 时先判何时上确界为 $+\\infty$ 以锁定 $\\operatorname{dom} f^*$（例如 $\\operatorname{lse}^*(y)$ 仅在单纯形 $\\{y\\ge 0,\\;\\mathbf{1}^T y=1\\}$ 上有限）。\n2. **次微分计算与法锥**：对约束 $\\min_{x\\in K} f(x)$ 等价改写为 $\\min f(x) + I_K(x)$，最优充要条件 ==$0\\in\\partial f(x^*) + N_K(x^*)$==，其中法锥 $N_K(x)=\\{g:\\langle g,y-x\\rangle\\le 0,\\;\\forall y\\in K\\}$。\n3. **近端算子与 Moreau 分解**：$\\operatorname{prox}_{\\lambda f}(v)=\\arg\\min_x\\left(f(x)+\\frac{1}{2\\lambda}\\|x-v\\|_2^2\\right)$ 等价于 $v-x\\in\\lambda\\partial f(x)$；若 $f$ 复杂而 $f^*$ 简单，用 ==Moreau 恒等式 $v=\\operatorname{prox}_f(v)+\\operatorname{prox}_{f^*}(v)$== 瞬间转化。\n4. **Slater + KKT 分情况求解**：验证一个严格内点确保强对偶，写出 KKT 四组条件并按互补松弛分激活集合求解。",
+      "pitfall": "计算 $f(x)=\\max_{1\\le i\\le m} f_i(x)$ 的次微分时，结果是所有达到最大值的激活分量梯度之凸包 $\\operatorname{conv}\\{\\nabla f_i(x): f_i(x)=f(x)\\}$，不要漏写凸包。",
+      "tags": [
+        "Fenchel共轭",
+        "次微分",
+        "Moreau分解",
+        "2025TeamP2",
+        "2026P6"
+      ],
+      "cardId": "kc-ch6-1",
+      "textbookRef": {
+        "bookTitle": "Boyd & Vandenberghe《凸优化》",
+        "topic": "Ch.3.3 凸共轭与 Log-Sum-Exp 例题",
+        "pdfUrl": "materials/textbooks/boyd-vandenberghe-convex-optimization.pdf",
+        "docFile": "boyd-vandenberghe-convex-optimization.pdf",
+        "pageNum": 104,
+        "endPageNum": 116,
+        "totalPages": 714
+      }
+    },
+    {
+      "id": "acm-cram-play-07",
+      "categoryId": "playbooks",
+      "chapterId": "ch2",
+      "tier": "A",
+      "title": "压轴套路 7：非线性迭代收敛阶、Banach 压缩与无限维 BFGS 论证",
+      "prompt": "面对参数化高阶迭代（2025 P1）、多维非线性松弛（2022 P2）及无限维泛函牛顿/BFGS（2026 P2），各自的第一步破题动作是什么？",
+      "answerMarkdown": "- **一维高阶迭代测定（2025 P1）**：令 $e_k=x_k-x^*$，设 $c_j=\\frac{f^{(j)}(x^*)}{j! f'(x^*)}$，用 $f(x_k)=f'(x^*)(e_k+c_2 e_k^2+c_3 e_k^3+\\dots)$ 与 $f'(x_k)=f'(x^*)(1+2c_2 e_k+3c_3 e_k^2+\\dots)$ 展开迭代映射，令低阶系数归零即锁定最优参数与最高阶。\n- **多维非线性 Gauss-Seidel（2022 P2）**：由隐函数定理在解 $x^*$ 处对 $F_i(x_1^{(k+1)},\\dots,x_i^{(k+1)},x_{i+1}^{(k)},\\dots)=0$ 求导，得出迭代矩阵 ==$G = -(D+L)^{-1}U$==，再证 $\\rho(G)<1$ 或 $\\|G\\|_\\infty<1$。\n- **无限维牛顿与 BFGS（2026 P2）**：==通过方向导数 $\\lim_{t\\to 0}\\frac{J(u+tv)-J(u)}{t}$ 写出 Fréchet 导数 $J'(u)$ 与二阶导数 $J''(u)$==，用 Sobolev 嵌入 $H_0^1(0,1)\\hookrightarrow L^\\infty(0,1)$ 证 $J''$ 局部 Lipschitz 连续得牛顿二阶收敛；对 BFGS 重点验证曲率内积 $\\langle y_k, s_k\\rangle > 0$ 与正定保持。",
+      "pitfall": "在无限维 Hilbert 空间中，不要把弱导数或 Gâteaux 导数直接等同于 Fréchet 导数——需要补证线性泛函有界且余项满足 $o(\\|h\\|_V)$ 一致收敛。",
+      "tags": [
+        "Taylor阶测定",
+        "非线性GS",
+        "Fréchet导数",
+        "2026P2"
+      ],
+      "cardId": "kc-ch2-3",
+      "textbookRef": {
+        "bookTitle": "ETH Zürich《数值计算科学与工程》",
+        "topic": "Ch.12 拟牛顿法与 BFGS 更新",
+        "pdfUrl": "materials/textbooks/eth-numcse-numerical-book.pdf",
+        "docFile": "eth-numcse-numerical-book.pdf",
+        "pageNum": 245,
+        "endPageNum": 266,
+        "totalPages": 397
+      }
+    },
+    {
+      "id": "acm-cram-play-08",
+      "categoryId": "playbooks",
+      "chapterId": "ch6",
+      "tier": "A",
+      "title": "清华总决赛 40+30 分钟全英文黑板口试应答策略",
+      "prompt": "在总决赛 40 分钟独立演草和 30 分钟全英文面对面黑板口试中，如何分配节奏、应对卡壳与评委追问？",
+      "answerMarkdown": "- **40 分钟演草室黄金分配**：\n  1. 前 5 分钟通览全部 3–4 题，按熟悉度排序，锁定 2 道必拿完整证明的主攻题；\n  2. 中间 28 分钟把主攻题的 ==核心引理、边界条件与常数依赖== 完整写清，并做退化检验（如 $n=1$、对称矩阵、$\\varepsilon\\to 0$ 极限）；\n  3. 最后 7 分钟为未完全攻克的难题整理清晰思路、特例结论与可能障碍点。\n- **30 分钟黑板口试四条铁律**：\n  1. ==开场用 1 分钟先报全局路线（\"First I verify coercivity via Poincaré, then apply Lax-Milgram, finally lift to $L^2$ by Aubin-Nitsche\"）==，再落笔板书；\n  2. 遇到评委打断追问（如“非对称时还成立吗？”“能否弱化光滑性？”），直接正面回应边界或构造 1 维反例；\n  3. 卡壳时保持出声思考（think aloud），主动汇报已证中间引理与待证缺口，切忌背对评委长时间沉默擦黑板。",
+      "pitfall": "口试评委看重数学直觉与可迁移的证明框架，过度陷入冗长代数抄写而占满 30 分钟，反而会错失展示核心思想和回答加分追问的机会。",
+      "tags": [
+        "清华总决赛",
+        "英文口试",
+        "黑板答辩",
+        "极限验算"
+      ],
+      "cardId": "kc-ch6-3",
+      "textbookRef": {
+        "bookTitle": "2027 备赛逐日计划",
+        "topic": "6 月总决赛口试演练与完成判据",
+        "pdfUrl": "materials/syllabus/yau-acm-2027-prep-plan.pdf",
+        "docFile": "yau-acm-2027-prep-plan.pdf",
+        "pageNum": 18,
+        "endPageNum": 20,
+        "totalPages": 20
+      }
+    }
+  ]
+}

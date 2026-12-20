@@ -1,0 +1,98 @@
+[
+  {
+    "chapterId": "ch1",
+    "layerTag": "Module 1 · Interpolation, Approximation & FFT",
+    "sections": [
+      "多项式插值余项、等距节点 Runge 发散、Chebyshev 极值节点最小化 $\\max|\\omega_n(x)| = 2^{1-n}$（2021 P1）与分段样条（2021 P2）",
+      "正交多项式三项递推（Chebyshev / Legendre / 带权 $\\log(1/x)$）、最佳 $L^2$ 逼近、Golub-Welsch 对称三对角特征值求高斯求积节点（2023 P2、2024 P3）",
+      "欧拉-麦克劳林渐近误差与无穷区间变量代换（2024 P2）、Richardson 外推（2023 P1）、Cooley-Tukey FFT 与离散不确定性原理 $\\|x\\|_0\\|\\hat{x}\\|_0\\ge N$（2019 Team P2）"
+    ],
+    "formulas": [
+      "Chebyshev 插值误差：$\\|f-P_n\\|_\\infty \\le \\frac{1}{2^{n-1}(n+1)!}\\|f^{(n+1)}\\|_\\infty$；正交 Lagrange 基 $R_i(x)=\\ell_i(x)/\\sqrt{w_i}$",
+      "Gauss-Chebyshev 求积：$\\int_{-1}^1 \\frac{f(x)}{\\sqrt{1-x^2}}\\,\\mathrm{d}x = \\frac{\\pi}{n}\\sum_{k=0}^{n-1}f\\!\\left(\\cos\\frac{(2k+1)\\pi}{2n}\\right)$（精确度 $2n-1$）"
+    ],
+    "examTraps": "无穷区间积分截断与有理映射各有适用区间（取决于衰减指数 $\\alpha$）；用三次样条判线性先查节点处二阶导数 $S''(t_i)=0$，切忌展开四组未知系数硬解。",
+    "pptFile": "03_notes.pdf",
+    "textbookDoc": "conte-deboor-elementary-numerical-analysis.pdf"
+  },
+  {
+    "chapterId": "ch2",
+    "layerTag": "Module 2 · Nonlinear Equations & Root Finding",
+    "sections": [
+      "Banach 压缩映射定理、不动点全局收敛与先验步数估计（2021 P3）、固定点割线退化为线性收敛（2020 P2）",
+      "牛顿法局部二阶收敛、单调凸函数全局收敛区间判别（2022 Finals Ind P2）、重根线性退化 $(m-1)/m$ 与两点三阶迭代法构造（2025 P1）",
+      "非线性方程组 Jacobi 谱半径判据、非线性 Gauss-Seidel 局部收敛（2022 P2）、Banach 空间 Fréchet 导数牛顿法与 BFGS 拟牛顿更新（2026 P2）"
+    ],
+    "formulas": [
+      "压缩映射步数界：$|x_n - x^*| \\le L^n |x_0 - x^*|$；牛顿误差递推 $e_{k+1} \\approx \\frac{f''(x^*)}{2f'(x^*)}e_k^2$",
+      "两点三阶最优迭代（2025 P1）：$x_{k+1}=x_k - \\frac{f(x_k)}{f'(x_k - \\frac{1}{2}f(x_k)/f'(x_k))}$（$\\alpha=1,\\;\\beta=\\frac{1}{2}$）"
+    ],
+    "examTraps": "固定一个端点的弦截法（Regula Falsi / 2020 P2）仅是一阶线性收敛，不要与自由割线法 $p=(1+\\sqrt{5})/2$ 混淆；重根牛顿法不乘重数 $m$ 会退回线性收敛。",
+    "pptFile": "04_MIT10_34F15_Lec01.pdf",
+    "textbookDoc": "eth-numcse-numerical-book.pdf"
+  },
+  {
+    "chapterId": "ch3",
+    "layerTag": "Module 3 · Numerical Linear Algebra & Krylov",
+    "sections": [
+      "SVD 几何与亏秩最小二乘极小范数解（2021 P4）、Eckart-Young 最佳低秩正交基（2025 P4）、Sherman-Morrison $\\mathcal{O}(n)$ 秩-1 求解（2024 P1）与 Givens 旋转分解",
+      "Gershgorin 圆盘、严格对角占优矩阵范数与谱界（2022 P3）、列主元 LU 增长因子 $\\rho\\le 2$（2023 Team P1）、鞍点块矩阵谱与正规矩阵不动点（2026 P5）",
+      "幂法渐近速率 $|\\lambda_2/\\lambda_1|$（2020 P3、2023 P3）、带位移 QR 迭代（2026 P4）、三对角 $\\rho(B_{GS})=\\rho(B_J)^2$（2022 Ind P3）与 Krylov / CG / GMRES 最优多项式唯一性（2020 P6）"
+    ],
+    "formulas": [
+      "亏秩最小二乘极小范数解：$x^+ = V_1\\Sigma_1^{-1}U_1^T b,\\; \\|x^+\\|_2 \\le \\|b\\|_2/\\sigma_r$；带位移 QR：$\\hat{Q}_{k+1}\\hat{R}_{k+1}=\\prod_{i=0}^k(A-\\sigma_i I)$",
+      "共轭梯度 $A$-范数误差界：$\\|e_k\\|_A \\le 2\\left(\\frac{\\sqrt{\\kappa(A)}-1}{\\sqrt{\\kappa(A)}+1}\\right)^k\\|e_0\\|_A$；Sherman-Morrison 可逆当且仅当 $1+v^TA^{-1}u\\ne 0$"
+    ],
+    "examTraps": "非正规矩阵 $\\rho(A)$ 可远小于 $\\|A\\|_2$，判断迭代 $x_{k+1}=Gx_k+c$ 收敛以谱半径 $\\rho(G)<1$ 为充要条件，而单步收缩需看范数 $\\|G\\|<1$；证明 $Ax=x\\Rightarrow A^Tx=x$ 必须用 $\\sigma_1(A)\\le 1$ 或正规性（2026 P5）。",
+    "pptFile": "05_Fall_18.335_Lecture10.pdf",
+    "textbookDoc": "saad-iterative-methods-sparse-2e.pdf"
+  },
+  {
+    "chapterId": "ch4",
+    "layerTag": "Module 4 · Numerical ODEs & Stiffness",
+    "sections": [
+      "单步 Runge-Kutta 阶条件（2023 P4）、半隐式 SDIRK 绝对稳定域（2021 P5）与 SSP 强稳定保持凸组合步长上界（2022 P4）",
+      "线性多步法相容性/零稳定性/Dahlquist 屏障、BDF2 二阶隐式稳定性分析（2020 P4）、二阶 Störmer 辛格式（2019 Team P5）与多速率格式（2023 Ind P3）",
+      "刚性系统 $\\theta/b$-方法 A-稳定性 $b\\ge 1/2$（2026 P3）、显/隐式欧拉与梯形法刚性对比（2025 P6）、离散 Gronwall 引理与高振荡一致精度格式（2022 Overall P1）"
+    ],
+    "formulas": [
+      "单步 $b$-方法稳定函数：$g(z) = \\frac{1+(1-b)z}{1-bz}$；A-稳定 $\\iff b\\ge\\frac{1}{2}$；二阶精度 $\\iff b=\\frac{1}{2}$",
+      "BDF2 特征方程：$(3-2z)\\gamma^2 - 4\\gamma + 1 = 0$（零稳定根 $\\gamma=1,\\frac{1}{3}$）；SSP-RK2 最优步长 $k^* = k_{\\text{FE}}$"
+    ],
+    "examTraps": "显式欧拉解刚性方程 $y_1'=-1000y_1+999y_2$ 时步长受制于快衰模态 $h\\le 2/1000=0.002$；梯形法虽 A-稳定但不 L-稳定，极大步长下 $g(z)\\to -1$ 会产生锯齿振荡。",
+    "pptFile": "06_chap2.pdf",
+    "textbookDoc": "hairer-norsett-wanner-ode-vol1.pdf"
+  },
+  {
+    "chapterId": "ch5",
+    "layerTag": "Module 5 · Numerical PDEs: FDM & FEM",
+    "sections": [
+      "抛物与双曲方程有限差分格式：FTCS、Crank-Nicolson、$\\theta$-格式 $\\ell^\\infty/\\ell^2$ 稳定性（2023 P5、2024 P6、2025 P5）、三阶 Lax-Wendroff（2022 P5）与色散方程 $u_t=u_{xxx}$（2024 P5）",
+      "Richardson 蛙跳热方程无条件失稳与 Du Fort-Frankel 修正（2019 Ind P2）、CFL 必要条件 vs von Neumann 充要条件（2023 Ind P4）、Lax-Richtmyer 扰动稳定（2020 P5）与保能量格式（2022 Ind P1、2023 Overall P1）",
+      "Sobolev 空间弱形式、Lax-Milgram 与 Céa 引理、对流扩散 P1-FEM + 隐式欧拉全离散 $L^2$ 稳定（2026 P1）、四阶梁 CG(3) 有限元与 Aubin-Nitsche 对偶（2021 P6）及仿射等价与周期均匀化"
+    ],
+    "formulas": [
+      "1D 热方程 FTCS 稳定条件：$\\frac{D\\Delta t}{(\\Delta x)^2}\\le\\frac{1}{2}$；反应扩散 $\\theta$-格式 $\\theta\\in[\\frac{1}{2},1]$ 无条件 $\\ell^2$ 稳定",
+      "对流扩散 P1-FEM 全离散：$\\alpha\\left(\\frac{u_h^n-u_h^{n-1}}{\\tau},v_h\\right) + \\beta(\\partial_x u_h^n,v_h) + \\gamma(\\partial_x u_h^n,\\partial_x v_h) = (f,v_h)$"
+    ],
+    "examTraps": "双曲迎风方向必须匹配波速符号 $a>0$ 向左取后向差分；做 P1-FEM 对流项 $(\\beta u_x, u)$ 能量估计时利用齐次边界分部积分直接归零，切忌把对流项当成耗散项放缩。",
+    "pptFile": "06_chap3.pdf",
+    "textbookDoc": "brenner-scott-fem-2008.pdf"
+  },
+  {
+    "chapterId": "ch6",
+    "layerTag": "Module 6 · Optimization, Modeling & Monte Carlo",
+    "sections": [
+      "凸集投影变分不等式与距离函数梯度（2019 Ind P3）、$L$-光滑凸函数协强制不等式（2019 Team P4）、Log-Sum-Exp 共轭负熵与 Softmax（2025 Team P2）及次微分运算法则（2026 P6）",
+      "近端算子 $\\operatorname{prox}_{\\alpha f}$ 软阈值与复合（2025 Overall P1）、$\\ell_1$ 稀疏恢复零空间性质（2024 Overall P1）、整数规划动态规划（2022 P6）与 Lagrange 对偶 KKT 框架",
+      "奇异摄动边界层匹配渐近（2025 Overall P2）、Schrödinger 半经典 WKB 展开（2023 P6）、FitzHugh-Nagumo 神经元动力学（2019 Ind P4）、随机游走扩散极限（2024 Overall P2）与蒙特卡洛/QMC 误差分析"
+    ],
+    "formulas": [
+      "凸投影变分不等式：$(z-\\Pi_K(z))^T(d-\\Pi_K(z))\\le 0\\;(\\forall d\\in K)$，$\\nabla\\left(\\frac{1}{2}\\|z-\\Pi_K(z)\\|_2^2\\right)=z-\\Pi_K(z)$",
+      "Log-Sum-Exp 共轭：$\\operatorname{lse}^*(y)=\\sum_i y_i\\log y_i\\;(y\\in\\Delta_{K-1})$；次微分 $\\partial(\\max_i x_i)(0) = \\Delta_{n-1}$"
+    ],
+    "examTraps": "奇异摄动边界层位置由一阶导数系数符号决定（$\\varepsilon y''+(1+\\varepsilon)y'+y=0$ 系数 $+1>0$ 必在左端 $x=0$ 形成边界层，而非右端）；求次微分时不要忘记示性函数 $\\delta_{\\mathbb{R}_+^n}$ 在原点的法锥是 $-\\mathbb{R}_+^n$。",
+    "pptFile": "09_bv_cvxslides.pdf",
+    "textbookDoc": "boyd-vandenberghe-convex-optimization.pdf"
+  }
+]

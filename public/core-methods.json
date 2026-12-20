@@ -1,0 +1,817 @@
+{
+  "version": "2026-12-20-v1",
+  "siteId": "yau-applied-studio",
+  "title": "应用与计算数学四大核心通法专题",
+  "subtitle": "以 2026 第十七届丘赛半决赛第 1 题（对流扩散方程 P1 有限元 + 隐式欧拉全离散）为母题，贯通矩阵分解、Krylov 迭代、稳定性理论与变分对偶四大支柱，并直连本地教材精确页码与 16 道精选课后习题",
+  "sidebarTitle": "四大核心通法",
+  "sidebarSubtitle": "2026 半决赛第 1 题 · 全离散专题",
+  "anchorPaperId": 1,
+  "anchorQuestionIndex": 0,
+  "anchorQuestionId": "acm-wr-2026-q1",
+  "anchorQuestionLabel": "2026 半决赛第 1 题（对流扩散 P1-FEM）",
+  "selectionMatrix": {
+    "title": "丘赛应用与计算数学考场 4 大核心工具选型速查矩阵",
+    "headers": [
+      "考题场景与结构特征",
+      "首选主力通法",
+      "快速验算 / 补强工具",
+      "考场高频失分提醒"
+    ],
+    "rows": [
+      [
+        "最小二乘、低秩逼近、条件数与特征值分解（2021 P4 / 2025 P4 / 2026 P4–P5）",
+        "01 矩阵分解、SVD 与条件数分析",
+        "Gershgorin 圆盘 + 正交旋转保 2-范数",
+        "非正规矩阵切忌混淆谱半径 $\\rho(A)$ 与 2-范数 $\\sigma_1(A)$；亏秩最小二乘最小范数解须令 $z_2=0$"
+      ],
+      [
+        "大型稀疏方程组求解、FEM 刚度矩阵加速与分裂收敛（2020 P6 / 2022 Ind P3）",
+        "02 Krylov 子空间与预条件迭代 CG/GMRES",
+        "Young 定理 $\\rho(B_{GS})=\\rho(B_J)^2$ 与切比雪夫上界",
+        "SPD 矩阵选 CG（$\\sqrt{\\kappa}$ 速率），含对流非对称矩阵必改用 GMRES / BiCGSTAB"
+      ],
+      [
+        "ODE 刚性测试、多步法屏障、PDE 差分 CFL 与能量稳定（2025 P5–P6 / 2026 P1, P3）",
+        "03 稳定性分析：von Neumann / Dahlquist / CFL",
+        "极值原理凸组合（$\\ell^\\infty$）+ Poincaré 阻尼",
+        "CFL 只是双曲必要条件；梯形法 A-稳定但非 L-稳定，极大刚性步长会正负交错振荡"
+      ],
+      [
+        "弱解唯一性、FEM 误差估计、凸投影、次微分与 KKT 对偶（2021 P6 / 2026 P1–P2, P6）",
+        "04 变分弱形式与凸对偶 KKT 框架",
+        "Céa 引理 + Aubin-Nitsche 对偶 + Slater 检验",
+        "本质边界进空间 $V$、自然边界进右端；求次微分勿漏示性函数法锥 $-\\mathbb{R}_+^n$"
+      ]
+    ]
+  },
+  "methods": [
+    {
+      "id": "svd-conditioning",
+      "code": "01",
+      "shortTitle": "矩阵分解与 SVD / 条件数",
+      "sidebarHint": "数值线代基石 · 谱与范数",
+      "title": "1. 矩阵分解、奇异值 SVD 与条件数分析（数值线代核心通法）",
+      "badge": "高频核心 · 必考",
+      "tone": "accent",
+      "summary": "以 SVD、QR 分解（Householder / Givens）与 Gershgorin 谱界为统一工具，处理亏秩最小二乘、最优低秩逼近、带位移 QR 特征值与有限元离散矩阵病态性分析。",
+      "derivationMarkdown": "### 核心定位：用正交不变量拆解矩阵几何与误差放大\n\n在 2026 半决赛第 1 题（c）问组装出对流扩散全离散矩阵 $A_h = \\frac{\\alpha}{\\tau}M + \\beta C + \\gamma K$ 后，矩阵条件数 $\\kappa_2(A_h)$ 直接决定舍入误差放大倍数与迭代求解收敛速度；而在 2021 P4、2025 P4、2026 P4–P5 中，SVD 与 QR 分解更是直接作为压轴证明工具反复登场。\n\n#### 1. SVD 几何分解与亏秩最小二乘极小范数解\n对任意 $A\\in\\mathbb{R}^{m\\times n}$（$r=\\operatorname{rank}(A)$），分解 $A=U\\Sigma V^T = U_1\\Sigma_1 V_1^T$（$U,V$ 正交，$\\Sigma_1=\\operatorname{diag}(\\sigma_1,\\dots,\\sigma_r)$）。利用正交矩阵保 2-范数：$$\\|Ax-b\\|_2^2 = \\|\\Sigma V^T x - U^T b\\|_2^2 = \\|\\Sigma_1 z_1 - U_1^T b\\|_2^2 + \\|U_2^T b\\|_2^2$$\n立得全部最小二乘解 $x = V_1\\Sigma_1^{-1}U_1^T b + V_2 z_2$，极小 2-范数解唯一取 $z_2=0$，满足精确上界：$$\\|x^+\\|_2 = \\|\\Sigma_1^{-1}U_1^T b\\|_2 \\le \\frac{\\|b\\|_2}{\\sigma_r}$$\n\n#### 2. Eckart-Young 最佳秩-$k$ 逼近与条件数扰动界\n截断 SVD $A_k = \\sum_{i=1}^k \\sigma_i u_i v_i^T$ 同时在 2-范数与 Frobenius 范数下取得全局最优低秩逼近：$$\\min_{\\operatorname{rank}(B)\\le k}\\|A-B\\|_2 = \\sigma_{k+1}, \\qquad \\min_{\\operatorname{rank}(B)\\le k}\\|A-B\\|_F = \\left(\\sum_{i=k+1}^r \\sigma_i^2\\right)^{1/2}$$\n对于线性系统 $Ax=b$ 的扰动 $(A+\\delta A)(x+\\delta x)=b+\\delta b$，相对误差受条件数 $\\kappa(A)=\\|A\\|\\|A^{-1}\\|$ 控制：$$\\frac{\\|\\delta x\\|}{\\|x\\|} \\le \\frac{\\kappa(A)}{1-\\kappa(A)\\frac{\\|\\delta A\\|}{\\|A\\|}}\\left(\\frac{\\|\\delta A\\|}{\\|A\\|} + \\frac{\\|\\delta b\\|}{\\|b\\|}\\right)$$\n对 1D P1 有限元刚度阵 $K=\\frac{1}{h}\\operatorname{tridiag}(-1,2,-1)$，特征值 $\\lambda_k(K)=\\frac{4}{h}\\sin^2\\frac{k\\pi}{2(N+1)}$，故纯椭圆刚度阵条件数按 $\\kappa_2(K)\\approx\\frac{4}{\\pi^2}h^{-2}=\\mathcal{O}(h^{-2})$ 增长；加入隐式时间步质量阵 $\\frac{\\alpha}{\\tau}M$ 后，最小特征值被抬升，条件数缓和为 $\\mathcal{O}(1+\\gamma\\tau/(\\alpha h^2))$。\n\n#### 3. 带位移 QR 迭代与 Gershgorin 谱界\n- **带位移 QR（2026 P4）**：$A_k-\\sigma_k I=Q_k R_k,\\;A_{k+1}=R_k Q_k+\\sigma_k I=Q_k^T A_k Q_k$ 保持正交相似，且累计满足 $\\hat{Q}_{k+1}\\hat{R}_{k+1}=\\prod_{i=0}^k(A-\\sigma_i I)$；\n- **Gershgorin 圆盘（2022 P3 / 2024 P4）**：对严格对角占优对称矩阵，区间 $[\\min_i(a_{ii}-R_i), \\max_i(a_{ii}+R_i)]$ 直接锁定 $\\|A\\|_2$ 与 $\\|A^{-1}\\|_2$。\n\n> **考场自检清单：**\n> 1. 见到 $\\min\\|Ax-b\\|_2$ 或正交投影残差和，第一时间写 SVD 旋转到奇异基；\n> 2. 见到非对称矩阵 $Ax=x$ 问 $A^Tx=x$（2026 P5），直接展开 $\\|(A^T-I)x\\|_2^2$ 检查 $\\sigma_1(A)\\le 1$ 或正规性 $AA^T=A^TA$。\n",
+      "textbookRefs": [
+        {
+          "id": "acm-m1-tref",
+          "bookTitle": "Trefethen & Bau《数值线性代数》",
+          "section": "Lectures 4–5 SVD & Lectures 12–15 Conditioning and Stability",
+          "pdfUrl": "materials/textbooks/trefethen-bau-numerical-linear-algebra.pdf",
+          "docFile": "trefethen-bau-numerical-linear-algebra.pdf",
+          "pageNum": 31,
+          "endPageNum": 46,
+          "totalPages": 371,
+          "highlightNote": "详述 SVD 几何意义、低秩逼近定理与数值条件数分析，直接覆盖 2021 P4 与 2025 P4。",
+          "previewClips": [
+            {
+              "page": 31,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 32,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        },
+        {
+          "id": "acm-m1-gvl",
+          "bookTitle": "Golub & Van Loan《矩阵计算》3e",
+          "section": "Ch.2.5–2.7 SVD、敏感度分析与投影",
+          "pdfUrl": "materials/textbooks/golub-van-loan-matrix-computations-3e.pdf",
+          "docFile": "golub-van-loan-matrix-computations-3e.pdf",
+          "pageNum": 84,
+          "endPageNum": 102,
+          "totalPages": 723,
+          "highlightNote": "权威矩阵分析章节，提供线性系统扰动界、伪逆性质与子空间夹角精确推导。",
+          "previewClips": [
+            {
+              "page": 84,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 85,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        },
+        {
+          "id": "acm-m1-vmls",
+          "bookTitle": "Boyd & Vandenberghe《应用线性代数导论》",
+          "section": "Ch.12 Least Squares & Ch.16 Constrained Least Squares",
+          "pdfUrl": "materials/textbooks/stanford-vmls-boyd-vandenberghe.pdf",
+          "docFile": "stanford-vmls-boyd-vandenberghe.pdf",
+          "pageNum": 235,
+          "endPageNum": 250,
+          "totalPages": 473,
+          "highlightNote": "以清晰几何直觉呈现最小二乘正交性原理、QR 求解与极小范数约束解。",
+          "previewClips": [
+            {
+              "page": 235,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 236,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "saad-sparse-0004",
+          "bookId": "saad-sparse",
+          "bookTitle": "Saad《大型稀疏线性系统迭代法》2e",
+          "chapterTitle": "Background in Linear Algebra",
+          "number": "Problem P-1.4",
+          "title": "Problem P-1.4 · g ( q ) P-1.4 Let A be an n×n orthogonal matrix,",
+          "reason": "【正交矩阵谱结构】强化酉/正交变换保 2-范数与特征值落于单位圆的核心推演",
+          "pdfPath": "materials/textbooks/saad-iterative-methods-sparse-2e.pdf",
+          "page": 63,
+          "totalPages": 567,
+          "clips": [
+            {
+              "page": 63,
+              "y0": 0.1878,
+              "y1": 0.2572
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "saad-sparse-0036",
+          "bookId": "saad-sparse",
+          "bookTitle": "Saad《大型稀疏线性系统迭代法》2e",
+          "chapterTitle": "Background in Linear Algebra",
+          "number": "Problem P-1.37",
+          "title": "Problem P-1.37 · P-1.37 Consider a nonsingular matrix A. Given an",
+          "reason": "【非奇异扰动界】训练利用诱导范数估计矩阵扰动可逆性与条件数上界",
+          "pdfPath": "materials/textbooks/saad-iterative-methods-sparse-2e.pdf",
+          "page": 65,
+          "totalPages": 567,
+          "clips": [
+            {
+              "page": 65,
+              "y0": 0.7489,
+              "y1": 0.95
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "saad-sparse-0003",
+          "bookId": "saad-sparse",
+          "bookTitle": "Saad《大型稀疏线性系统迭代法》2e",
+          "chapterTitle": "Background in Linear Algebra",
+          "number": "Problem P-1.3",
+          "title": "Problem P-1.3 · P-1.3 Show that if λ is any nonzero eigenvalue o",
+          "reason": "【乘积矩阵谱等价】理解 $AB$ 与 $BA$ 共享非零特征值，直接呼应 QR 迭代 $RQ$ 与 $QR$ 相似性",
+          "pdfPath": "materials/textbooks/saad-iterative-methods-sparse-2e.pdf",
+          "page": 63,
+          "totalPages": 567,
+          "clips": [
+            {
+              "page": 63,
+              "y0": 0.1219,
+              "y1": 0.2048
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "stanford-vmls-0239",
+          "bookId": "stanford-vmls",
+          "bookTitle": "Stanford VMLS《应用线性代数导论》",
+          "chapterTitle": "III Least squares",
+          "number": "Exercise 16.12",
+          "title": "Exercise 16.12 · 16.12 Least norm polynomial interpolation. (Cont",
+          "reason": "【极小范数插值】直连 2021 P4 亏秩最小二乘的极小 2-范数解构造",
+          "pdfPath": "materials/textbooks/stanford-vmls-boyd-vandenberghe.pdf",
+          "page": 364,
+          "totalPages": 473,
+          "clips": [
+            {
+              "page": 364,
+              "y0": 0.3229,
+              "y1": 0.397
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        }
+      ]
+    },
+    {
+      "id": "krylov-cg-gmres",
+      "code": "02",
+      "shortTitle": "Krylov 子空间与 CG/GMRES",
+      "sidebarHint": "大规模稀疏方程组主力",
+      "title": "2. Krylov 子空间、共轭梯度法（CG）、GMRES 与预条件迭代",
+      "badge": "稀疏求解 · 核心",
+      "tone": "info",
+      "summary": "面向 FEM/FDM 离散产生的大型稀疏线性系统，系统打通定常分裂（Jacobi/GS/SOR）、Arnoldi 正交化、SPD 共轭梯度 $\\sqrt{\\kappa}$ 收敛界与非对称 GMRES 极小残差多项式理论。",
+      "derivationMarkdown": "### 核心定位：求解高维离散 PDE 稀疏系统的现代引擎\n\n有限元或有限差分在二维/三维网格离散后产生数百万阶稀疏方程组 $Ax=b$，直接 LU 分解产生灾难性填充（fill-in），必须采用 Krylov 子空间迭代法。\n\n#### 1. 定常分裂迭代与三对角 Young 定理\n将矩阵分裂为 $A=M-N$，迭代 $x^{(k+1)}=M^{-1}Nx^{(k)}+M^{-1}b$ 的误差满足 $e^{(k)}=(M^{-1}N)^k e^{(0)}$，对任意初值收敛充要条件为 $\\rho(M^{-1}N)<1$。对 2022 Finals Ind P3 中的三对角非奇异阵 $A=L+D+U$，借助对角相似缩放 $S(\\lambda)=\\operatorname{diag}(1,\\lambda,\\dots,\\lambda^{n-1})$ 得出：$$\\det(\\lambda^2 L + \\lambda^2 D + U) = \\lambda^n\\det(L + \\lambda D + U) \\implies \\rho(B_{GS}) = \\rho(B_J)^2$$\n因而当两者皆收敛时，Gauss-Seidel 渐近速率恰好是 Jacobi 的两倍。\n\n#### 2. Krylov 子空间与最优多项式刻画\n从初值 $x_0$ 与残差 $r_0=b-Ax_0$ 出发，构造 $m$ 维 Krylov 子空间：$$\\mathcal{K}_m(A, r_0) = \\operatorname{span}\\{r_0, Ar_0, \\dots, A^{m-1}r_0\\}$$\n任何 $x_m\\in x_0+\\mathcal{K}_m(A,r_0)$ 的误差与残差均可写成满足 $p(0)=1$ 的 $m$ 次多项式作用：$$e_m = p_m(A)e_0, \\qquad r_m = p_m(A)r_0$$\n\n#### 3. 对称正定系统：共轭梯度法（CG）与切比雪夫上界\n当 $A$ 对称正定（SPD）时，CG 在 $x_0+\\mathcal{K}_m(A,r_0)$ 上精确极小化 $A$-能量误差 $\\|e_m\\|_A = \\min_{p(0)=1}\\|p(A)e_0\\|_A$。在谱区间 $[\\lambda_{\\min},\\lambda_{\\max}]$ 上取缩放 Chebyshev 多项式作测试多项式，立即得出著名 $\\sqrt{\\kappa}$ 收敛界：$$\\frac{\\|e_m\\|_A}{\\|e_0\\|_A} \\le 2\\left(\\frac{\\sqrt{\\kappa(A)}-1}{\\sqrt{\\kappa(A)}+1}\\right)^m$$\n对比最速下降法的 $\\frac{\\kappa-1}{\\kappa+1}$，当网格细化令 $\\kappa=\\mathcal{O}(h^{-2})$ 时，CG 迭代步数从 $\\mathcal{O}(h^{-2})$ 锐减至 $\\mathcal{O}(h^{-1})$!\n\n#### 4. 非对称系统：Arnoldi 正交化、GMRES 与预条件\n对 2026 P1 含对流项 $\\beta C$ 的非对称稀疏矩阵 $A_h = \\frac{\\alpha}{\\tau}M+\\beta C+\\gamma K$，需使用 **Arnoldi 过程**生成 $\\mathcal{K}_m(A,r_0)$ 的标准正交基 $V_m$，满足 $AV_m = V_{m+1}\\bar{H}_m$。**GMRES** 在该空间内求极小 2-范数残差：$$\\|r_m\\|_2 = \\min_{p\\in\\mathbb{P}_m,\\;p(0)=1}\\|p(A)r_0\\|_2 = \\min_{y\\in\\mathbb{R}^m}\\|\\|r_0\\|_2 e_1 - \\bar{H}_m y\\|_2$$\n（2020 P6 专门证明了极小化 $\\|p_n(A)\\|_2$ 的首一最优多项式在非零极值下唯一）。引入易于求逆的预条件子 $M\\approx A$（如不完全 LU 分解 ILU 或对称部分 $\\frac{\\alpha}{\\tau}M+\\gamma K$），可使 $M^{-1}A$ 谱高度聚集于 $1$ 附近，迭代步数实现网格无关性。\n",
+      "textbookRefs": [
+        {
+          "id": "acm-m2-saad-stat",
+          "bookTitle": "Saad《大型稀疏线性系统迭代法》2e",
+          "section": "Ch.4.1–4.2 Jacobi、Gauss-Seidel 与 SOR 收敛理论",
+          "pdfUrl": "materials/textbooks/saad-iterative-methods-sparse-2e.pdf",
+          "docFile": "saad-iterative-methods-sparse-2e.pdf",
+          "pageNum": 125,
+          "endPageNum": 146,
+          "totalPages": 567,
+          "highlightNote": "完整推导定常分裂收敛充要条件、正则分裂与相容排序 Young 定理。",
+          "previewClips": [
+            {
+              "page": 125,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 126,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        },
+        {
+          "id": "acm-m2-saad-krylov",
+          "bookTitle": "Saad《大型稀疏线性系统迭代法》2e",
+          "section": "Ch.6.3–6.11 Arnoldi、GMRES、CG 与 Chebyshev 收敛分析",
+          "pdfUrl": "materials/textbooks/saad-iterative-methods-sparse-2e.pdf",
+          "docFile": "saad-iterative-methods-sparse-2e.pdf",
+          "pageNum": 180,
+          "endPageNum": 238,
+          "totalPages": 567,
+          "highlightNote": "Krylov 迭代权威蓝本：逐行推导 Arnoldi、GMRES、CG 三项递推及 $\\sqrt{\\kappa}$ 误差界。",
+          "previewClips": [
+            {
+              "page": 180,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 181,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        },
+        {
+          "id": "acm-m2-saad-prec",
+          "bookTitle": "Saad《大型稀疏线性系统迭代法》2e",
+          "section": "Ch.9 Preconditioned Iterations 预条件迭代",
+          "pdfUrl": "materials/textbooks/saad-iterative-methods-sparse-2e.pdf",
+          "docFile": "saad-iterative-methods-sparse-2e.pdf",
+          "pageNum": 295,
+          "endPageNum": 315,
+          "totalPages": 567,
+          "highlightNote": "讲解左/右/分裂预条件 CG 与 GMRES 的实现细节与谱聚类效果。",
+          "previewClips": [
+            {
+              "page": 295,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 296,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "saad-sparse-0066",
+          "bookId": "saad-sparse",
+          "bookTitle": "Saad《大型稀疏线性系统迭代法》2e",
+          "chapterTitle": "Basic Iterative Methods",
+          "number": "Problem P-4.2",
+          "title": "Problem P-4.2 · P-4.2 Prove that the iteration matrix Gω of SSOR",
+          "reason": "【SSOR 谱分析】训练矩阵分裂迭代阵的相似变换与特征值定位",
+          "pdfPath": "materials/textbooks/saad-iterative-methods-sparse-2e.pdf",
+          "page": 150,
+          "totalPages": 567,
+          "clips": [
+            {
+              "page": 150,
+              "y0": 0.5974,
+              "y1": 0.6921
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "saad-sparse-0093",
+          "bookId": "saad-sparse",
+          "bookTitle": "Saad《大型稀疏线性系统迭代法》2e",
+          "chapterTitle": "Krylov Subspace Methods Part I",
+          "number": "Problem P-6.5",
+          "title": "Problem P-6.5 · P-6.5 Derive the basic version of GMRES by using",
+          "reason": "【GMRES 推导】从 Arnoldi 关系与最小二乘出发亲手推导 GMRES 核心迭代",
+          "pdfPath": "materials/textbooks/saad-iterative-methods-sparse-2e.pdf",
+          "page": 244,
+          "totalPages": 567,
+          "clips": [
+            {
+              "page": 244,
+              "y0": 0.2807,
+              "y1": 0.3343
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "saad-sparse-0096",
+          "bookId": "saad-sparse",
+          "bookTitle": "Saad《大型稀疏线性系统迭代法》2e",
+          "chapterTitle": "Krylov Subspace Methods Part I",
+          "number": "Problem P-6.8",
+          "title": "Problem P-6.8 · P-6.8 Show how the GMRES and FOM methods will co",
+          "reason": "【GMRES vs FOM 对比】掌握极小残差（GMRES）与 Galerkin 正交（FOM）残差的精确关系",
+          "pdfPath": "materials/textbooks/saad-iterative-methods-sparse-2e.pdf",
+          "page": 244,
+          "totalPages": 567,
+          "clips": [
+            {
+              "page": 244,
+              "y0": 0.3927,
+              "y1": 0.5216
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "saad-sparse-0144",
+          "bookId": "saad-sparse",
+          "bookTitle": "Saad《大型稀疏线性系统迭代法》2e",
+          "chapterTitle": "Preconditioned Iterations",
+          "number": "Problem P-9.6",
+          "title": "Problem P-9.6 · P-9.6 Let a matrix A and its preconditioner M be",
+          "reason": "【预条件谱分析】理解预条件矩阵 $M^{-1}A$ 的对称化与特征值聚类机制",
+          "pdfPath": "materials/textbooks/saad-iterative-methods-sparse-2e.pdf",
+          "page": 314,
+          "totalPages": 567,
+          "clips": [
+            {
+              "page": 314,
+              "y0": 0.265,
+              "y1": 0.3626
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        }
+      ]
+    },
+    {
+      "id": "stability-vna-cfl",
+      "code": "03",
+      "shortTitle": "稳定性分析：VNA / Dahlquist / CFL",
+      "sidebarHint": "ODE 与 PDE 数值分析命脉",
+      "title": "3. 稳定性分析体系：von Neumann、Dahlquist 屏障、CFL 与离散能量法",
+      "badge": "必拿满分 · 主线",
+      "tone": "warn",
+      "summary": "统一梳理 ODE 绝对稳定域（A/L-稳定与 Dahlquist 屏障）、PDE 双曲 CFL 必要条件、常系数 von Neumann 傅里叶分析、$\\ell^\\infty$ 极大值原理与变系数/有限元离散能量法。",
+      "derivationMarkdown": "### 核心定位：Lax-Richtmyer 等价定理之魂\n\n计算数学笔试超过 35% 的分值集中在“相容性 + 稳定性 $\\Rightarrow$ 收敛性”（如 2019 P2、2020 P4–P5、2021 P5、2022 P4–P5、2023 P4–P5、2024 P5–P6、2025 P5–P6、2026 P1 & P3）。根据问题类型选对稳定性工具，可确保 10 分钟内精准破题。\n\n#### 1. ODE 稳定性：Dahlquist 测试方程与 A/L-稳定性\n将单步法作用于 $y'=\\lambda y\\;(z=h\\lambda)$ 得 $y_{n+1}=R(z)y_n$，绝对稳定域 $\\mathcal{S}=\\{z\\in\\mathbb{C}:|R(z)|\\le 1\\}$：\n- **单步 $b$-方法（2026 P3）**：$R(z)=\\frac{1+(1-b)z}{1-bz}$，模方差 $|1-bz|^2-|1+(1-b)z|^2=-2\\operatorname{Re}(z)+(2b-1)|z|^2$，一步确定 A-稳定充要条件为 $b\\ge\\frac{1}{2}$；\n- **A-稳定 vs L-稳定（2025 P6）**：梯形法（$b=1/2$）满足 $R(-\\infty)=-1$，大步长出现正负交替振荡；隐式欧拉（$b=1$）与 BDF2（2020 P4）满足 $R(-\\infty)=0$，强力耗散刚性快模态；\n- **线性多步法**：零稳定要求 $\\rho(\\zeta)=0$ 根模 $\\le 1$ 且模 1 根单重；第二 Dahlquist 屏障指出 A-稳定多步法阶数不能超过 $2$。\n\n#### 2. 常系数 PDE：CFL 必要条件与 von Neumann 充要准则\n- **CFL 条件**：数值依赖域必须包含解析依赖域（例如 1D 平流 $u_t+au_x=0$ 迎风格式须 $0\\le a\\Delta t/\\Delta x\\le 1$）。但 CFL 仅是必要非充分条件（如平流 FTCS 虽满足 CFL 仍无条件不稳定，2023 Ind P4 五点格式亦严格窄于 CFL）；\n- **von Neumann 分析**：代入单傅里叶模态 $U_j^n = g(\\xi)^n e^{ij\\xi}\\;(\\xi\\in[-\\pi,\\pi])$，由 Parseval 等式，$\\ell^2$ 稳定的充要条件为存在常数 $C$ 使 $|g(\\xi)|\\le 1+C\\Delta t$ 对所有 $\\xi$ 一致成立。对热方程 FTCS 得 $g(\\xi)=1-4r\\sin^2(\\xi/2)$，要求 $r=\\frac{D\\Delta t}{(\\Delta x)^2}\\le\\frac{1}{2}$。\n\n#### 3. 离散极大值原理（$\\ell^\\infty$）与有限元能量法（$L^2$）\n当方程含变系数、非线性项或采用有限元离散（如 **2026 P1 对流扩散 P1-FEM + 隐式欧拉**）时，傅里叶变换不再适用，必须转用：\n- **$\\ell^\\infty$ 极大值原理（2023 P5 / 2025 P5）**：将格式整理为左端严格对角占优 M-矩阵、右端全非负凸组合；\n- **离散能量法（2026 P1(b) / 2024 Ind P2）**：在弱形式取 $v_h=u_h^n$，用代数恒等式 $2(u^n-u^{n-1},u^n)=\\|u^n\\|^2-\\|u^{n-1}\\|^2+\\|u^n-u^{n-1}\\|^2$，利用齐次边界消去对流项 $(\\beta\\partial_x u_h^n,u_h^n)=0$，并借助 Poincaré 不等式把扩散耗散 $\\gamma\\|\\partial_x u_h^n\\|^2$ 转化为步进几何收缩因子 $\\rho<1$，彻底免去 Gronwall 指数增长。\n",
+      "textbookRefs": [
+        {
+          "id": "acm-m3-hairer-rk",
+          "bookTitle": "Hairer–Nørsett–Wanner《常微分方程数值解》Vol.1",
+          "section": "Ch.II.1–II.3 Runge-Kutta 阶条件与收敛定理",
+          "pdfUrl": "materials/textbooks/hairer-norsett-wanner-ode-vol1.pdf",
+          "docFile": "hairer-norsett-wanner-ode-vol1.pdf",
+          "pageNum": 145,
+          "endPageNum": 175,
+          "totalPages": 539,
+          "highlightNote": "系统阐述单步法阶条件、局部截断误差与全局误差收敛证明。",
+          "previewClips": [
+            {
+              "page": 145,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 146,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        },
+        {
+          "id": "acm-m3-hairer-lmm",
+          "bookTitle": "Hairer–Nørsett–Wanner《常微分方程数值解》Vol.1",
+          "section": "Ch.III.3 零稳定性与第一 Dahlquist 屏障",
+          "pdfUrl": "materials/textbooks/hairer-norsett-wanner-ode-vol1.pdf",
+          "docFile": "hairer-norsett-wanner-ode-vol1.pdf",
+          "pageNum": 395,
+          "endPageNum": 412,
+          "totalPages": 539,
+          "highlightNote": "严格证明线性多步法根条件、零稳定性与 Dahlquist 屏障定理。",
+          "previewClips": [
+            {
+              "page": 395,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 396,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        },
+        {
+          "id": "acm-m3-leveque",
+          "bookTitle": "LeVeque《常/偏微分方程有限差分法》",
+          "section": "Ch.2.5–2.11 截断误差、2-范数与最大模稳定性",
+          "pdfUrl": "materials/textbooks/leveque-fdm-ode-pde-am585.pdf",
+          "docFile": "leveque-fdm-ode-pde-am585.pdf",
+          "pageNum": 32,
+          "endPageNum": 42,
+          "totalPages": 125,
+          "highlightNote": "以清晰有限差分范例连接相容性、$\\ell^2$/$\\ell^\\infty$ 稳定性与收敛定理。",
+          "previewClips": [
+            {
+              "page": 32,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 33,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "hairer-ode1-0094",
+          "bookId": "hairer-ode1",
+          "bookTitle": "Hairer–Nørsett–Wanner《常微分方程数值解》Vol.1",
+          "chapterTitle": "Chapter",
+          "number": "Problem 5",
+          "title": "Problem 5 · 5. Construct all methods of order 2 of the form",
+          "reason": "【二阶 RK 构造】直连 2023 P4：构造全部二阶两级显式 Runge-Kutta 格式",
+          "pdfPath": "materials/textbooks/hairer-norsett-wanner-ode-vol1.pdf",
+          "page": 155,
+          "totalPages": 539,
+          "clips": [
+            {
+              "page": 155,
+              "y0": 0.5429,
+              "y1": 0.7276
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "hairer-ode1-0101",
+          "bookId": "hairer-ode1",
+          "bookTitle": "Hairer–Nørsett–Wanner《常微分方程数值解》Vol.1",
+          "chapterTitle": "Chapter",
+          "number": "Problem 7",
+          "title": "Problem 7 · 7. Prove that a Runge-Kutta method, when applied",
+          "reason": "【RK 线性测试分析】掌握 Runge-Kutta 应用于线性测试方程的稳定函数推导",
+          "pdfPath": "materials/textbooks/hairer-norsett-wanner-ode-vol1.pdf",
+          "page": 168,
+          "totalPages": 539,
+          "clips": [
+            {
+              "page": 168,
+              "y0": 0.6768,
+              "y1": 0.9268
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "conte-deboor-0217",
+          "bookId": "conte-deboor",
+          "bookTitle": "Conte & de Boor《基础数值分析》",
+          "chapterTitle": "THE SOLUTION OF DIFFERENTIAL EQUATIONS",
+          "number": "Exercise 8.8-1",
+          "title": "Exercise 8.8-1 · 8.8-1 For the special equation y´ = Ay, y(0) = 1",
+          "reason": "【测试方程 $y'=\\lambda y$ 稳定界】直连 2025 P6 与 2026 P3 的绝对稳定步长推导",
+          "pdfPath": "materials/textbooks/conte-deboor-elementary-numerical-analysis.pdf",
+          "page": 397,
+          "totalPages": 445,
+          "clips": [
+            {
+              "page": 397,
+              "y0": 0.078,
+              "y1": 0.1854
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "conte-deboor-0218",
+          "bookId": "conte-deboor",
+          "bookTitle": "Conte & de Boor《基础数值分析》",
+          "chapterTitle": "THE SOLUTION OF DIFFERENTIAL EQUATIONS",
+          "number": "Exercise 8.8-2",
+          "title": "Exercise 8.8-2 · provided that |Ah/2| < 1. 8.8-2 For the solution",
+          "reason": "【多步法稳定阈值】训练由特征方程根模界定步长上限的标准技巧",
+          "pdfPath": "materials/textbooks/conte-deboor-elementary-numerical-analysis.pdf",
+          "page": 397,
+          "totalPages": 445,
+          "clips": [
+            {
+              "page": 397,
+              "y0": 0.1834,
+              "y1": 0.4334
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        }
+      ]
+    },
+    {
+      "id": "variational-fem-kkt",
+      "code": "04",
+      "shortTitle": "变分弱形式与凸对偶 KKT",
+      "sidebarHint": "FEM 与凸优化的统一灵魂",
+      "title": "4. 变分弱形式、有限元误差估计与凸对偶 KKT 框架",
+      "badge": "压轴高分 · 统领",
+      "tone": "success",
+      "summary": "把无限维 PDE 变分（Lax-Milgram、Céa 引理、Aubin-Nitsche 对偶）与有限/无限维凸优化（Fréchet 导数、Fenchel 共轭、次微分与 KKT 条件）纳入统一变分极值视野。",
+      "derivationMarkdown": "### 核心定位：从经典微积分到现代偏微分方程与凸优化的桥梁\n\n2026 半决赛第 1 题（对流扩散 P1-FEM）、第 2 题（$H_0^1$ 能量泛函牛顿/BFGS）与第 6 题（次微分），以及 2021 P6（四阶梁 CG(3) 有限元）、2025 Team P2（LSE 凸共轭），全部共享同一个底层思想——**用变分不等式或对偶结构刻画解的存在唯一性与最优逼近**。\n\n#### 1. 线性椭圆变分、Lax-Milgram 与 Céa 引理\n在 Hilbert 空间 $V$ 上，设双线性形式 $a:V\\times V\\to\\mathbb{R}$ 满足连续性 $|a(u,v)|\\le M\\|u\\|_V\\|v\\|_V$ 与强制性 $a(v,v)\\ge\\alpha\\|v\\|_V^2$（$\\alpha>0$），右端泛函 $\\ell\\in V'$ 连续，则：\n- **Lax-Milgram 定理**：存在唯一弱解 $u\\in V$ 满足 $a(u,v)=\\ell(v)\\;(\\forall v\\in V)$，且 $\\|u\\|_V\\le\\frac{1}{\\alpha}\\|\\ell\\|_{V'}$；\n- **对称情形等价能量极小化（2021 P6）**：$u = \\arg\\min_{w\\in V}\\left(\\frac{1}{2}a(w,w)-\\ell(w)\\right)$；\n- **Galerkin 正交性与 Céa 引理**：在有限维子空间 $V_h\\subset V$ 上，$a(u-u_h, v_h)=0\\;(\\forall v_h\\in V_h)$ 直接给出：$$\\|u-u_h\\|_V \\le \\frac{M}{\\alpha}\\inf_{v_h\\in V_h}\\|u-v_h\\|_V$$\n\n#### 2. Aubin-Nitsche 对偶论证（$L^2$ 误差提阶）\n以误差 $e=u-u_h$ 作右端源项求解伴随问题 $a(v,\\varphi)=(e,v)$，利用 Galerkin 正交减去插值 $\\pi_h\\varphi\\in V_h$：$$\\|e\\|_{L^2}^2 = a(e,\\varphi) = a(e,\\varphi-\\pi_h\\varphi) \\le M\\|e\\|_V\\|\\varphi-\\pi_h\\varphi\\|_V$$\n结合椭圆正则性 $\\|\\varphi\\|_{H^2}\\le C\\|e\\|_{L^2}$（或四阶梁 $\\|\\varphi^{(4)}\\|_{L^2}=\\|e\\|_{L^2}$），即可在 P1 元赢得 $\\mathcal{O}(h^2)$，在 CG(3) 梁元赢得 $\\mathcal{O}(h^4)$!\n\n#### 3. 凸优化对偶、KKT 与次微分/近端算子\n对标准凸优化 $\\min f_0(x)\\;\\text{s.t.}\\;f_i(x)\\le 0,\\;h_j(x)=0$：\n- **Slater 条件 $\\Rightarrow$ 强对偶 + KKT 充要**：原始可行、$\\lambda_i\\ge 0$、$\\lambda_i f_i(x^*)=0$、$0\\in\\partial f_0(x^*)+\\sum\\lambda_i\\partial f_i(x^*)+\\sum\\nu_j\\nabla h_j(x^*)$；\n- **闭凸集投影变分不等式（2019 P3）**：$y=\\Pi_K(z)\\iff (z-y)^T(d-y)\\le 0\\;(\\forall d\\in K)$，正是约束优化的一阶必要/充分最优性条件；\n- **Fenchel-Legendre 共轭与次微分（2025 Team P2 / 2026 P6）**：对非光滑点用次微分 $\\partial f(x)$ 代替梯度，如 $\\partial(\\max_i x_i)(0)=\\Delta_{n-1}$、$\\partial\\delta_{\\mathbb{R}_+^n}(0)=-\\mathbb{R}_+^n$；对闭真凸函数 $f^*(y)=\\sup_x(\\langle y,x\\rangle-f(x))$ 满足 $f^{**}=f$ 与 $y\\in\\partial f(x)\\iff x\\in\\partial f^*(y)$。\n",
+      "textbookRefs": [
+        {
+          "id": "acm-m4-bs-var",
+          "bookTitle": "Brenner & Scott《有限元数学理论》",
+          "section": "Ch.0 对偶论证 & Ch.2.5–2.7 Lax-Milgram 与 Céa 引理",
+          "pdfUrl": "materials/textbooks/brenner-scott-fem-2008.pdf",
+          "docFile": "brenner-scott-fem-2008.pdf",
+          "pageNum": 63,
+          "endPageNum": 81,
+          "totalPages": 404,
+          "highlightNote": "有限元数学理论标准证明：完整涵盖 Lax-Milgram、非对称变分与 Aubin-Nitsche 技巧。",
+          "previewClips": [
+            {
+              "page": 63,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 64,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        },
+        {
+          "id": "acm-m4-eth-fem",
+          "bookTitle": "ETH Hiptmair《偏微分方程数值方法》2025",
+          "section": "Ch.1.8–1.9 椭圆变分边界条件与 Ch.2.3 一维 P1 组装",
+          "pdfUrl": "materials/textbooks/eth-hiptmair-numpde-2025.pdf",
+          "docFile": "eth-hiptmair-numpde-2025.pdf",
+          "pageNum": 115,
+          "endPageNum": 152,
+          "totalPages": 1018,
+          "highlightNote": "手把手展示本质/自然边界分类、一维 P1 刚度/质量矩阵组装与收敛阶分析。",
+          "previewClips": [
+            {
+              "page": 115,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 116,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        },
+        {
+          "id": "acm-m4-boyd-kkt",
+          "bookTitle": "Boyd & Vandenberghe《凸优化》",
+          "section": "Ch.3.3 共轭函数 & Ch.5.1–5.5 Lagrange 对偶与 KKT",
+          "pdfUrl": "materials/textbooks/boyd-vandenberghe-convex-optimization.pdf",
+          "docFile": "boyd-vandenberghe-convex-optimization.pdf",
+          "pageNum": 229,
+          "endPageNum": 266,
+          "totalPages": 714,
+          "highlightNote": "现代凸优化经典权威章节，覆盖强对偶、Slater 条件、KKT 与灵敏度分析。",
+          "previewClips": [
+            {
+              "page": 229,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 230,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "brenner-scott-0002",
+          "bookId": "brenner-scott",
+          "bookTitle": "Brenner & Scott《有限元数学理论》",
+          "chapterTitle": "fulltext.pdf",
+          "number": "Exercise 0.x.2",
+          "title": "Exercise 0.x.2 · 0.x.2 Give weak formulations of modifications of",
+          "reason": "【弱形式与边界条件】训练分部积分区分本质边界与自然边界（直连 2021 P6 与 2026 P1）",
+          "pdfPath": "materials/textbooks/brenner-scott-fem-2008.pdf",
+          "page": 34,
+          "totalPages": 404,
+          "clips": [
+            {
+              "page": 34,
+              "y0": 0.8577,
+              "y1": 0.95
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "brenner-scott-0066",
+          "bookId": "brenner-scott",
+          "bookTitle": "Brenner & Scott《有限元数学理论》",
+          "chapterTitle": "fulltext_3.pdf",
+          "number": "Exercise 2.x.9",
+          "title": "Exercise 2.x.9 · 2.x.9 Prove that the solution u guaranteed by th",
+          "reason": "【Lax-Milgram 唯一解性质】巩固非对称/对称双线性形式连续性与强制性证明",
+          "pdfPath": "materials/textbooks/brenner-scott-fem-2008.pdf",
+          "page": 81,
+          "totalPages": 404,
+          "clips": [
+            {
+              "page": 81,
+              "y0": 0.1967,
+              "y1": 0.2908
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "boyd-cvx-0136",
+          "bookId": "boyd-cvx",
+          "bookTitle": "Boyd & Vandenberghe《凸优化》",
+          "chapterTitle": "I Theory",
+          "number": "Exercise 5.3",
+          "title": "Exercise 5.3 · p ∞. 5.3 Problems with one inequality constraint",
+          "reason": "【对偶函数与强对偶】训练构造 Lagrange 对偶问题并检验 Slater 严格可行性",
+          "pdfPath": "materials/textbooks/boyd-vandenberghe-convex-optimization.pdf",
+          "page": 287,
+          "totalPages": 714,
+          "clips": [
+            {
+              "page": 287,
+              "y0": 0.5613,
+              "y1": 0.6914
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "boyd-cvx-0159",
+          "bookId": "boyd-cvx",
+          "bookTitle": "Boyd & Vandenberghe《凸优化》",
+          "chapterTitle": "I Theory",
+          "number": "Exercise 5.31",
+          "title": "Exercise 5.31 · 5.31 Supporting hyperplane interpretation of KKT",
+          "reason": "【KKT 几何支撑超平面】建立 KKT 互补松弛、法锥与变分不等式的统一几何直觉",
+          "pdfPath": "materials/textbooks/boyd-vandenberghe-convex-optimization.pdf",
+          "page": 297,
+          "totalPages": 714,
+          "clips": [
+            {
+              "page": 297,
+              "y0": 0.2893,
+              "y1": 0.5498
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        }
+      ]
+    }
+  ]
+}

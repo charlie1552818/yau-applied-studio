@@ -68,44 +68,44 @@ const RAW = {
   },
   "examSprintTip": "冲刺建议：每套半决赛笔试严格限时 2 小时全英文独立演算，重点打磨矩阵分解（SVD/QR）、Krylov/CG、ODE 刚性 A/L-稳定、PDE von Neumann / FEM 能量估计与凸对偶 KKT 五大主线。",
   "eyebrowBadge": "丘成桐大学生数学竞赛 · 应用与计算数学方向（林家翘奖）备考工作台",
-  "heroLead": "严格对照官方《Syllabus on Computational and Applied Mathematics》6 大模块，全本上线 134 份权威教材、10 部博士与研究级前沿专著、MIT/Stanford/ETH 深度讲义与官方真题，以及 2019–2026 全 22 套真题卷与 6 套博士资格考超纲卷。",
-  "heroDetails": "汇集 134 份官方真题、经典教材与博士研究专著，总计 290.03 MB：包含 Nemirovski 内点法、Peyré–Cuturi 计算最优传输、Tropp 矩阵集中、Bubeck 凸优化复杂度、Martinsson–Tropp 与 Halko 随机数值线代、Arnold–Falk–Winther 有限元外微积分 FEEC、鄂维南机器学习数学理论、Wright 坐标下降与 Trefethen AAA 有理逼近等 10 部研究级专著，以及 34 套精排试卷共 200 题和 1,486 道名著课后习题。",
-  "heroUsageTip": "页面集成 7 张纯矢量思维导图、6 模块官方考纲蓝图、KaTeX 公式速查表与 134 份站内阅读资料；按 Ctrl/⌘ K 可检索全部 2,715 条经典教材、博士研究专著与真题正文。",
+  "heroLead": "严格对照官方《Syllabus on Computational and Applied Mathematics》6 大模块，全本上线 162 份权威教材、10 部博士研究专著、28 份剑桥 Part III、MIT 18.335、ETH NumCSE、CU Boulder、UIowa 与 UMD 官方考卷，以及 2019–2026 全 22 套真题与引理拆解专卷。",
+  "heroDetails": "汇集 162 份官方真题、名校博资考原卷与博士研究专著，总计 298.36 MB：含 28 份剑桥 Part III 2023–2024、MIT 18.335、ETH、CU Boulder 含解答与 UIowa/UMD 博资考原卷、10 部研究级专著，以及 41 套精排试卷共 264 题（含 120 道自动判分与 40 道大题引理拆解小题）和 1,486 道课后习题。",
+  "heroUsageTip": "页面集成 7 张纯矢量思维导图、6 模块官方考纲蓝图、KaTeX 公式速查表与 162 份站内阅读资料；按 Ctrl/⌘ K 可检索全部 2,872 条经典教材、博士专著与名校博资考正文。",
   "printHeaderTitle": "丘成桐大学生数学竞赛 · 应用与计算数学 6 大模块核心公式速查纸（A4 双栏打印版）",
   "printHeaderSub": "Interpolation & FFT · Nonlinear · Num Linear Algebra · Stiff ODEs · FDM & FEM · Optimization & MC · 丘赛应用计算工作台",
-  "kpiQuizVal": "200",
-  "kpiQuizLabel": "题库总题 · 90 自动判分",
+  "kpiQuizVal": "264",
+  "kpiQuizLabel": "题库总题 · 120 自动判分",
   "moduleBadges": {
     "knowledge": "18 卡 · 6 模块",
     "problems": "18 道精讲 · 含 6 博士旗舰",
-    "mockbank": "34 卷 · 200 题",
-    "reader": "2,715 单元"
+    "mockbank": "41 卷 · 264 题",
+    "reader": "2,872 单元"
   },
   "moduleDescs": {
     "knowledge": "官方 6 模块双语考纲提炼、经典教材真实页码锚点与批注打卡",
     "problems": "2021–2026 真题大题 12 道与博士资格考研究前沿旗舰精讲 6 道，配 6 套交互实验台",
-    "mockbank": "2019–2026 全 22 套真题、6 套博士研究超纲卷共 48 题，另含 8 部名著习题 1,486 题",
-    "reader": "检索真题、Saad、Hairer、Brenner & Scott、Boyd、10 部博士研究专著与 MIT/ETH 讲义"
+    "mockbank": "丘赛 22 套真题 · 剑桥/MIT/ETH/CU 博资考 24 题 · 引理拆解 40 题 · 习题 1,486 题",
+    "reader": "检索真题、Saad、Hairer、Brenner & Scott、Boyd、10 部博士专著与 28 份名校博资考卷"
   },
   "navTooltips": {
-    "framework": "7 张矢量导图、6 模块蓝图与 134 份教材、博士专著、名校讲义和真题资料中心",
+    "framework": "7 张矢量导图、6 模块蓝图与 162 份教材、博士专著、名校博资考和真题资料中心",
     "knowledge": "18 张 6 大模块中英考纲精读卡与批注打卡",
     "problems": "18 道 2021–2026 真题与博士研究前沿旗舰大题精讲",
-    "mockbank": "34 套卷共 200 题，含 48 道博士研究级超纲题，另含 1,486 道经典教材习题",
-    "reader": "跨 2,715 条专业教材、10 部博士研究专著、名校讲义与历年真题全文检索"
+    "mockbank": "41 套卷共 264 题，含 24 道名校博资考真题与 40 道核心引理拆解题",
+    "reader": "跨 2,872 条专业教材、博士专著、名校博资考与历年真题全文检索"
   },
   "problemsPageSub": "精选 18 道代表性大题，含 2021–2026 丘赛应用与计算数学半决赛及清华总决赛真题 12 道，以及对标博士资格考与研究前沿的旗舰精讲 6 道，每模块各 3 道，配双语审题、KaTeX 推导、博士专著页码与 6 套交互数值实验台。",
-  "readerPageSub": "跨 13 部经典教材正文 1,226 节、官方大纲与 MIT/Stanford/ETH 讲义 1,070 页、历年真题与 10 部博士研究专著 419 页全文检索。",
+  "readerPageSub": "跨 13 部经典教材正文 1,226 节、官方大纲与 MIT/Stanford/ETH 讲义 1,070 页、历年真题、博士专著与 28 份名校博资考原卷 576 页全文检索。",
   "readerUsageTip": "支持中英双语计算数学术语与常见缩写互搜：svd 对应奇异值与 eckart-young，cg 对应共轭梯度与 krylov，fem 对应有限元与 feec，kkt 对应凸对偶与次微分，ot 对应最优传输与 sinkhorn；按 Ctrl/⌘ K 全局直达。",
   "problemSearchPlaceholder": "搜真题（Chebyshev、P1-FEM、带位移 QR、BFGS、BDF2、Log-Sum-Exp、次微分）…",
   "readerSearchPlaceholder": "输入中英文概念或教材名（如 SVD、GMRES、Lax-Milgram、A-stability、KKT、QMC、2026）…",
-  "paletteCorpusHint": "跨 2,715 条提取正文 · Golub · Trefethen · Saad · Hairer · Brenner · Boyd · 10 部博士研究专著 · MIT/ETH",
+  "paletteCorpusHint": "跨 2,872 条提取正文 · Golub · Trefethen · Saad · Hairer · Brenner · Boyd · 10 部博士专著 · 28 份剑桥/MIT/ETH/CU 博资考",
   "readerTabLabels": {
     "textbook": "13 部权威经典教材正文",
     "ppt": "官方考纲与 MIT/Stanford/ETH 讲义",
     "notesPdf": "历年笔试与总决赛真题全文"
   },
-  "materialsSub": "收录 134 份资料共 290.03 MB，含 10 部博士与研究级前沿专著、16 部经典教材全本、37 份 MIT/Stanford/ETH 讲义以及 2010–2026 官方真题，均支持站内高清翻页与下载。",
+  "materialsSub": "收录 162 份资料共 298.36 MB，含 28 份剑桥 Part III/MIT 18.335/ETH/CU Boulder/UIowa/UMD 考卷、10 部博士与研究级前沿专著、经典教材与 2010–2026 官方真题，均支持站内高清翻页与下载。",
   "cheatSheetTitle": "丘赛应用与计算数学 6 大模块核心公式与指定教材对照表",
   "cheatSheetSub": "汇总官方考纲 6 大模块指定书目、站内开源名著、核心方程与高频考题（支持 A4 双栏打印）。",
   "mindMaps": [
@@ -168,11 +168,18 @@ const RAW = {
       "meta": "6 题全英文 · P1-FEM / BFGS / 带位移 QR / 次微分"
     },
     {
-      "paperId": 5,
-      "badge": "含官方解答",
+      "paperId": 35,
+      "badge": "名校博资考",
+      "tone": "accent",
+      "title": "剑桥 Part III 计算与应用数学真题卷 · 2024",
+      "meta": "6 题原卷精解 · 逼近论 / 凸优化 / 微分方程数值解"
+    },
+    {
+      "paperId": 39,
+      "badge": "引理拆解单选",
       "tone": "success",
-      "title": "2022 第 13 届半决赛 + 官方 7 页解答",
-      "meta": "含正交基 / SSP-RK2 / 三阶 Lax-Wendroff / DP"
+      "title": "大题核心引理与步骤拆解 · 客观精练 I",
+      "meta": "15 题即时判分 · 一键直达所属压轴大题"
     },
     {
       "paperId": 29,
@@ -180,13 +187,6 @@ const RAW = {
       "tone": "warning",
       "title": "博士资格考与研究前沿超纲卷 I",
       "meta": "6 题多问深度推导 · 随机数值线代 / 矩阵集中 / 谱逼近"
-    },
-    {
-      "paperId": 32,
-      "badge": "超纲自动判分",
-      "tone": "success",
-      "title": "博士资格考超纲客观精测 I",
-      "meta": "10 题即时判分 · 随机线代 / 伪谱 / 高精度逼近"
     }
   ],
   "quickResources": [
@@ -365,7 +365,14 @@ const RAW = {
     "Randomized SVD",
     "Matrix Bernstein",
     "Interior Point",
-    "AAA"
+    "AAA",
+    "Cambridge Part III",
+    "MIT 18.335",
+    "ETH NumCSE",
+    "CU Boulder Prelim",
+    "UIowa Qual",
+    "Moreau",
+    "Strang Splitting"
   ],
   "synonymMap": {
     "svd": [
@@ -524,6 +531,8 @@ const RAW = {
   "paperGroupOrder": [
     "半决赛笔试原卷 · 2019–2026",
     "清华总决赛面试原卷 · Individual / Overall / Team",
+    "名校博士资格考与 Part III 真题卷",
+    "大题核心引理与关键步骤拆解 · 客观与短证",
     "博士资格考与研究前沿超纲卷",
     "博士资格考超纲客观精测 · 自动判分",
     "6 大模块概念公式速测 · 自动判分"
@@ -608,6 +617,50 @@ const RAW = {
     {
       "id": 34,
       "title": "博士资格考超纲客观精测 III · 一阶优化下界、内点法、Sinkhorn 与高维逼近"
+    },
+    {
+      "id": 23,
+      "title": "模块 3 专项速测 · 数值线性代数与特征值（10题自动判分）"
+    },
+    {
+      "id": 24,
+      "title": "模块 4 专项速测 · 常微分方程数值解与刚性系统（10题自动判分）"
+    },
+    {
+      "id": 25,
+      "title": "模块 5 专项速测 · 偏微分方程数值解 FDM/FEM（10题自动判分）"
+    },
+    {
+      "id": 26,
+      "title": "模块 6 专项速测 · 最优化、应用建模与蒙特卡洛（10题自动判分）"
+    },
+    {
+      "id": 35,
+      "title": "剑桥 Part III 计算与应用数学真题卷 · 2024（原卷精解）"
+    },
+    {
+      "id": 36,
+      "title": "MIT 18.335 数值方法 & ETH NumCSE 研究生真题卷（含官方解答精排）"
+    },
+    {
+      "id": 37,
+      "title": "CU Boulder 数值分析博士初试真题卷 · 2024（含官方解答精排）"
+    },
+    {
+      "id": 38,
+      "title": "UIowa 2025–2026 & UMD 数值分析博士资格考真题卷（原卷精解）"
+    },
+    {
+      "id": 39,
+      "title": "大题核心引理与关键步骤拆解 · 客观精练 I（15 题自动判分）"
+    },
+    {
+      "id": 40,
+      "title": "大题核心引理与关键步骤拆解 · 客观精练 II（15 题自动判分）"
+    },
+    {
+      "id": 41,
+      "title": "大题核心引理独立证明专练（10 题短证拆解）"
     }
   ],
   "pptPdfMap": {
@@ -1249,6 +1302,12 @@ export const SITE_CONFIG: SiteConfig = {
     status: RAW.examSchedule.status as 'projected' | 'official',
   },
   classifyPaperGroup(p: MockPaper) {
+    if (p.title.includes('大题核心引理') || p.title.includes('引理独立证明') || p.title.includes('步骤拆解')) {
+      return '大题核心引理与关键步骤拆解 · 客观与短证';
+    }
+    if (/(MIT|剑桥 Part III|UC 伯克利|哈佛数学系|CU Boulder|UIowa)/.test(p.title)) {
+      return '名校博士资格考与 Part III 真题卷';
+    }
     if (p.title.includes('超纲客观精测')) {
       return '博士资格考超纲客观精测 · 自动判分';
     }

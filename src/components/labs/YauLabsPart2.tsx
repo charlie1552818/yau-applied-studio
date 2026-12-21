@@ -727,7 +727,7 @@ function AcmKktCvxLab({ onJumpToExam }: LabWidgetProps) {
   return (
     <LabShell
       labId="acm-kkt-cvx"
-      title="凸优化 KKT 条件、Lagrange 对偶与梯度下降步长探针"
+      title="凸优化 KKT 条件、Lagrange 对偶与梯度下降步长实验台"
       subtitle="在二次强凸目标 $f(x,y)=\\frac{1}{2}(x^2 + L y^2)$ 上实时检验强对偶 $p^*=d^*$、KKT 法锥平衡与 $\\alpha < 2/L$ 步长阈值"
       moduleTag="模块 6 · 凸优化与 KKT"
       examProblemId="acm-p-11"

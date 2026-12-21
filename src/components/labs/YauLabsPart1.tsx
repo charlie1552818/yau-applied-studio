@@ -192,7 +192,7 @@ function AcmRungeLab({ onJumpToExam }: LabWidgetProps) {
   return (
     <LabShell
       labId="acm-runge"
-      title="Runge 现象、Chebyshev 节点与多项式插值误差探针"
+      title="Runge 现象、Chebyshev 节点与多项式插值误差实验台"
       subtitle="对照 2021 半决赛 P1，实时对比等距节点与 Chebyshev 极值/零点节点的插值曲线、勒贝格常数 $\\Lambda_n$ 与一致误差"
       moduleTag="模块 1 · 插值与逼近"
       examProblemId="acm-p-1"
@@ -734,7 +734,7 @@ function AcmSvdCgLab({ onJumpToExam }: LabWidgetProps) {
   return (
     <LabShell
       labId="acm-svd-cg"
-      title="矩阵条件数 $\\kappa(A)$、SVD 低秩逼近与共轭梯度收敛探针"
+      title="矩阵条件数 $\\kappa(A)$、SVD 低秩逼近与共轭梯度收敛实验台"
       subtitle="左侧展示 $A\\mathbb{S}^1$ 椭球畸变与 Eckart-Young 奇异值能量占比；右侧实算 20 维 SPD 系统的最速下降 vs 共轭梯度"
       moduleTag="模块 3 · 数值线代与 Krylov"
       examProblemId="acm-p-5"

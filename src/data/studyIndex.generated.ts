@@ -350,6 +350,54 @@ export const STUDY_INDEX: StudyIndex = {
       "sourceBadge": "2025 总决赛 · Team P2",
       "typeLabel": "凸对偶·LSE 与 Softmax",
       "searchText": "2025 总决赛团体第 2 题：Log-Sum-Exp 凸性、Fenchel-Legendre 负熵共轭与 Softmax 变分原理 2025 总决赛 · Team P2 凸对偶·LSE 与 Softmax"
+    },
+    {
+      "id": "acm-phd-ch1",
+      "chapterId": "ch1",
+      "title": "博士资格考精讲 CH1：Bernstein 椭圆解析收敛率与第二类重心 Chebyshev 插值稳定性",
+      "sourceBadge": "博士资格考精讲 · CH1（关联卷 29 第 3 题）",
+      "typeLabel": "谱逼近·Bernstein椭圆",
+      "searchText": "博士资格考精讲 CH1：Bernstein 椭圆解析收敛率与第二类重心 Chebyshev 插值稳定性 博士资格考精讲 · CH1（关联卷 29 第 3 题） 谱逼近·Bernstein椭圆"
+    },
+    {
+      "id": "acm-phd-ch2",
+      "chapterId": "ch2",
+      "title": "研究级超纲精讲 CH2：自协调障碍函数、牛顿减量二次收缩与路径跟踪内点法复杂度",
+      "sourceBadge": "研究级超纲精讲 · CH2（关联卷 31 第 3 题）",
+      "typeLabel": "自协调·内点法复杂度",
+      "searchText": "研究级超纲精讲 CH2：自协调障碍函数、牛顿减量二次收缩与路径跟踪内点法复杂度 研究级超纲精讲 · CH2（关联卷 31 第 3 题） 自协调·内点法复杂度"
+    },
+    {
+      "id": "acm-phd-ch3",
+      "chapterId": "ch3",
+      "title": "研究级超纲精讲 CH3：Halko–Martinsson–Tropp 随机 SVD 误差界与 Lieb 矩阵 Bernstein 不等式",
+      "sourceBadge": "研究级超纲精讲 · CH3（关联卷 29 第 1–2 题）",
+      "typeLabel": "随机NLA·矩阵集中",
+      "searchText": "研究级超纲精讲 CH3：Halko–Martinsson–Tropp 随机 SVD 误差界与 Lieb 矩阵 Bernstein 不等式 研究级超纲精讲 · CH3（关联卷 29 第 1–2 题） 随机NLA·矩阵集中"
+    },
+    {
+      "id": "acm-phd-ch4",
+      "chapterId": "ch4",
+      "title": "博士资格考精讲 CH4：辛 Störmer–Verlet 后向误差分析与修正哈密顿量指数级长时守恒",
+      "sourceBadge": "博士资格考精讲 · CH4（关联卷 30 第 1 题）",
+      "typeLabel": "辛积分·后向误差分析",
+      "searchText": "博士资格考精讲 CH4：辛 Störmer–Verlet 后向误差分析与修正哈密顿量指数级长时守恒 博士资格考精讲 · CH4（关联卷 30 第 1 题） 辛积分·后向误差分析"
+    },
+    {
+      "id": "acm-phd-ch5",
+      "chapterId": "ch5",
+      "title": "研究级超纲精讲 CH5：有限元外微积分 FEEC、离散 de Rham 复形与 Babuška–Brezzi 稳定性",
+      "sourceBadge": "研究级超纲精讲 · CH5（关联卷 30 第 2–3 题）",
+      "typeLabel": "FEEC·混合元inf-sup",
+      "searchText": "研究级超纲精讲 CH5：有限元外微积分 FEEC、离散 de Rham 复形与 Babuška–Brezzi 稳定性 研究级超纲精讲 · CH5（关联卷 30 第 2–3 题） FEEC·混合元inf-sup"
+    },
+    {
+      "id": "acm-phd-ch6",
+      "chapterId": "ch6",
+      "title": "研究级超纲精讲 CH6：熵正则最优传输 Sinkhorn 射影收缩与 Nesterov 加速 Lyapunov 证明",
+      "sourceBadge": "研究级超纲精讲 · CH6（关联卷 31 第 1 & 4 题）",
+      "typeLabel": "计算OT·Nesterov加速",
+      "searchText": "研究级超纲精讲 CH6：熵正则最优传输 Sinkhorn 射影收缩与 Nesterov 加速 Lyapunov 证明 研究级超纲精讲 · CH6（关联卷 31 第 1 & 4 题） 计算OT·Nesterov加速"
     }
   ]
 };

@@ -68,44 +68,44 @@ const RAW = {
   },
   "examSprintTip": "冲刺建议：每套半决赛笔试严格限时 2 小时全英文独立演算，重点打磨矩阵分解（SVD/QR）、Krylov/CG、ODE 刚性 A/L-稳定、PDE von Neumann / FEM 能量估计与凸对偶 KKT 五大主线。",
   "eyebrowBadge": "丘成桐大学生数学竞赛 · 应用与计算数学方向（林家翘奖）备考工作台",
-  "heroLead": "严格对照官方《Syllabus on Computational and Applied Mathematics》6 大模块，全本上线本地 124 份权威经典教材、MIT/Stanford/ETH 深度讲义与官方真题（Conte & de Boor / Golub & Van Loan / Trefethen & Bau / Saad / Hairer / LeVeque / Brenner & Scott / ETH Hiptmair / Boyd & Vandenberghe / Art Owen / Bender & Orszag）以及 2019–2026 全部 20 套半决赛与总决赛真题。",
-  "heroDetails": "一站汇聚本地 124 份官方真题与核心计算数学名著讲义（237.11 MB）：包含 16 部经典教材全本、37 份 MIT 10.34 / 18.335 / 6.231、Stanford Convex、ETH 讲义与资格考题（全部支持站内 PDF.js 高清翻页与精确起止页跳转），以及 2019–2026 全部 9 套半决赛笔试（含 2020–2022 官方标准解答）与 11 套清华总决赛原卷。",
-  "heroUsageTip": "本页集成 7 张纯矢量思维导图、6 模块官方考纲蓝图、KaTeX 公式速查表与 124 份站内可阅读 PDF；按 Ctrl/⌘ K 可秒搜全部 2,447 条教材、讲义与真题正文。",
+  "heroLead": "严格对照官方《Syllabus on Computational and Applied Mathematics》6 大模块，全本上线 134 份权威教材、10 部博士与研究级前沿专著、MIT/Stanford/ETH 深度讲义与官方真题，以及 2019–2026 全 22 套真题卷与 6 套博士资格考超纲卷。",
+  "heroDetails": "汇集 134 份官方真题、经典教材与博士研究专著，总计 290.03 MB：包含 Nemirovski 内点法、Peyré–Cuturi 计算最优传输、Tropp 矩阵集中、Bubeck 凸优化复杂度、Martinsson–Tropp 与 Halko 随机数值线代、Arnold–Falk–Winther 有限元外微积分 FEEC、鄂维南机器学习数学理论、Wright 坐标下降与 Trefethen AAA 有理逼近等 10 部研究级专著，以及 34 套精排试卷共 200 题和 1,486 道名著课后习题。",
+  "heroUsageTip": "页面集成 7 张纯矢量思维导图、6 模块官方考纲蓝图、KaTeX 公式速查表与 134 份站内阅读资料；按 Ctrl/⌘ K 可检索全部 2,715 条经典教材、博士研究专著与真题正文。",
   "printHeaderTitle": "丘成桐大学生数学竞赛 · 应用与计算数学 6 大模块核心公式速查纸（A4 双栏打印版）",
   "printHeaderSub": "Interpolation & FFT · Nonlinear · Num Linear Algebra · Stiff ODEs · FDM & FEM · Optimization & MC · 丘赛应用计算工作台",
-  "kpiQuizVal": "142",
-  "kpiQuizLabel": "题库总题（60 自动判分）",
+  "kpiQuizVal": "200",
+  "kpiQuizLabel": "题库总题 · 90 自动判分",
   "moduleBadges": {
     "knowledge": "18 卡 · 6 模块",
-    "problems": "12 道真题精讲",
-    "mockbank": "26 卷 · 142 题",
-    "reader": "2,447 单元"
+    "problems": "18 道精讲 · 含 6 博士旗舰",
+    "mockbank": "34 卷 · 200 题",
+    "reader": "2,715 单元"
   },
   "moduleDescs": {
     "knowledge": "官方 6 模块双语考纲提炼、经典教材真实页码锚点与批注打卡",
-    "problems": "2021–2026 半决赛与总决赛 12 道代表性大题分步推导 + 6 套交互实验台",
-    "mockbank": "2019–2026 全部 20 套真题 + 8 部经典教材课后习题共 1,486 题",
-    "reader": "秒搜真题、Conte & de Boor、Saad、Hairer、LeVeque、Brenner & Scott、Boyd 与 MIT/ETH 讲义"
+    "problems": "2021–2026 真题大题 12 道与博士资格考研究前沿旗舰精讲 6 道，配 6 套交互实验台",
+    "mockbank": "2019–2026 全 22 套真题、6 套博士研究超纲卷共 48 题，另含 8 部名著习题 1,486 题",
+    "reader": "检索真题、Saad、Hairer、Brenner & Scott、Boyd、10 部博士研究专著与 MIT/ETH 讲义"
   },
   "navTooltips": {
-    "framework": "7 张矢量导图、6 模块蓝图与 124 份教材/讲义/真题资料中心",
+    "framework": "7 张矢量导图、6 模块蓝图与 134 份教材、博士专著、名校讲义和真题资料中心",
     "knowledge": "18 张 6 大模块中英考纲精读卡与批注打卡",
-    "problems": "12 道 2021–2026 丘赛应用与计算数学代表真题深度精讲",
-    "mockbank": "26 套卷共 142 题 + 8 部经典教材课后习题共 1,486 题",
-    "reader": "跨 2,447 条专业教材、名校讲义与历年真题全文检索"
+    "problems": "18 道 2021–2026 真题与博士研究前沿旗舰大题精讲",
+    "mockbank": "34 套卷共 200 题，含 48 道博士研究级超纲题，另含 1,486 道经典教材习题",
+    "reader": "跨 2,715 条专业教材、10 部博士研究专著、名校讲义与历年真题全文检索"
   },
-  "problemsPageSub": "精选 2021–2026 丘赛应用与计算数学半决赛与清华总决赛代表性题目共 12 道（每模块 2 道），含双语审题触发器、严谨 KaTeX 推导、教材页码锚点与 6 套交互式数值实验台。",
-  "readerPageSub": "跨 13 部经典教材正文（1,226 节）、官方大纲与 MIT/Stanford/ETH 讲义（1,070 页）、历年真题卷全文（151 页）智能检索。",
-  "readerUsageTip": "支持中英双语计算数学术语与常见缩写互搜（svd→奇异值/eckart-young、cg→共轭梯度/krylov、fem→有限元/lax-milgram、cfl→von neumann/迎风、kkt→对偶/次微分/boyd、bdf→刚性/dahlquist）；按 Ctrl/⌘ K 全局直达。",
+  "problemsPageSub": "精选 18 道代表性大题，含 2021–2026 丘赛应用与计算数学半决赛及清华总决赛真题 12 道，以及对标博士资格考与研究前沿的旗舰精讲 6 道，每模块各 3 道，配双语审题、KaTeX 推导、博士专著页码与 6 套交互数值实验台。",
+  "readerPageSub": "跨 13 部经典教材正文 1,226 节、官方大纲与 MIT/Stanford/ETH 讲义 1,070 页、历年真题与 10 部博士研究专著 419 页全文检索。",
+  "readerUsageTip": "支持中英双语计算数学术语与常见缩写互搜：svd 对应奇异值与 eckart-young，cg 对应共轭梯度与 krylov，fem 对应有限元与 feec，kkt 对应凸对偶与次微分，ot 对应最优传输与 sinkhorn；按 Ctrl/⌘ K 全局直达。",
   "problemSearchPlaceholder": "搜真题（Chebyshev、P1-FEM、带位移 QR、BFGS、BDF2、Log-Sum-Exp、次微分）…",
   "readerSearchPlaceholder": "输入中英文概念或教材名（如 SVD、GMRES、Lax-Milgram、A-stability、KKT、QMC、2026）…",
-  "paletteCorpusHint": "跨 2,447 条提取正文（Conte & de Boor · Golub · Trefethen · Saad · Hairer · LeVeque · Brenner & Scott · ETH Hiptmair · Boyd · Art Owen）",
+  "paletteCorpusHint": "跨 2,715 条提取正文 · Golub · Trefethen · Saad · Hairer · Brenner · Boyd · 10 部博士研究专著 · MIT/ETH",
   "readerTabLabels": {
     "textbook": "13 部权威经典教材正文",
     "ppt": "官方考纲与 MIT/Stanford/ETH 讲义",
     "notesPdf": "历年笔试与总决赛真题全文"
   },
-  "materialsSub": "本地全部 124 份核心教材、名校深度讲义（MIT 10.34/18.335/6.231、Stanford Convex、ETH NumPDE）与 2010–2026 官方真题均支持站内高清翻页与下载。",
+  "materialsSub": "收录 134 份资料共 290.03 MB，含 10 部博士与研究级前沿专著、16 部经典教材全本、37 份 MIT/Stanford/ETH 讲义以及 2010–2026 官方真题，均支持站内高清翻页与下载。",
   "cheatSheetTitle": "丘赛应用与计算数学 6 大模块核心公式与指定教材对照表",
   "cheatSheetSub": "汇总官方考纲 6 大模块指定书目、站内开源名著、核心方程与高频考题（支持 A4 双栏打印）。",
   "mindMaps": [
@@ -164,29 +164,29 @@ const RAW = {
       "paperId": 1,
       "badge": "2026 最新",
       "tone": "accent",
-      "title": "2026（第17届）半决赛笔试原卷",
+      "title": "2026 第 17 届半决赛笔试原卷",
       "meta": "6 题全英文 · P1-FEM / BFGS / 带位移 QR / 次微分"
     },
     {
       "paperId": 5,
       "badge": "含官方解答",
       "tone": "success",
-      "title": "2022（第13届）半决赛 + 官方 7 页解答",
+      "title": "2022 第 13 届半决赛 + 官方 7 页解答",
       "meta": "含正交基 / SSP-RK2 / 三阶 Lax-Wendroff / DP"
     },
     {
-      "paperId": 10,
-      "badge": "清华总决赛",
-      "tone": "accent",
-      "title": "2025 总决赛 · 个人单项（Individual）",
-      "meta": "逆 Schrödinger / 守恒律通量 / 等周 / ℓ₄ 球截圆"
+      "paperId": 29,
+      "badge": "博士研究超纲",
+      "tone": "warning",
+      "title": "博士资格考与研究前沿超纲卷 I",
+      "meta": "6 题多问深度推导 · 随机数值线代 / 矩阵集中 / 谱逼近"
     },
     {
-      "paperId": 25,
-      "badge": "自动判分",
+      "paperId": 32,
+      "badge": "超纲自动判分",
       "tone": "success",
-      "title": "模块 5 PDE 有限差分与有限元速测",
-      "meta": "10 题即时判分 · CFL / von Neumann / Céa"
+      "title": "博士资格考超纲客观精测 I",
+      "meta": "10 题即时判分 · 随机线代 / 伪谱 / 高精度逼近"
     }
   ],
   "quickResources": [
@@ -359,7 +359,13 @@ const RAW = {
     "KKT",
     "BFGS",
     "Proximal",
-    "2026"
+    "2026",
+    "FEEC",
+    "Sinkhorn",
+    "Randomized SVD",
+    "Matrix Bernstein",
+    "Interior Point",
+    "AAA"
   ],
   "synonymMap": {
     "svd": [
@@ -516,9 +522,11 @@ const RAW = {
     ]
   },
   "paperGroupOrder": [
-    "半决赛笔试原卷（2019–2026）",
-    "清华总决赛面试原卷（Individual / Overall / Team）",
-    "6 大模块概念公式速测（自动判分）"
+    "半决赛笔试原卷 · 2019–2026",
+    "清华总决赛面试原卷 · Individual / Overall / Team",
+    "博士资格考与研究前沿超纲卷",
+    "博士资格考超纲客观精测 · 自动判分",
+    "6 大模块概念公式速测 · 自动判分"
   ],
   "staticPaperShortcuts": [
     {
@@ -568,6 +576,38 @@ const RAW = {
     {
       "id": 12,
       "title": "2023 总决赛 · 应用与计算数学个人单项赛（Individual）"
+    },
+    {
+      "id": 27,
+      "title": "2021 年第十二届丘赛 · 应用计算总决赛个人与全能赛（原卷补全精解）"
+    },
+    {
+      "id": 28,
+      "title": "2019 年第十届丘赛 · 应用计算总决赛个人与团体赛（原卷补全精解）"
+    },
+    {
+      "id": 29,
+      "title": "博士资格考与研究前沿超纲卷 I · 随机数值线代、矩阵集中与谱逼近"
+    },
+    {
+      "id": 30,
+      "title": "博士资格考与研究前沿超纲卷 II · 几何辛积分、有限元外微积分与多尺度均匀化"
+    },
+    {
+      "id": 31,
+      "title": "博士资格考与研究前沿超纲卷 III · 凸优化复杂度、计算最优传输与高维学习"
+    },
+    {
+      "id": 32,
+      "title": "博士资格考超纲客观精测 I · 随机线代、伪谱与高精度逼近"
+    },
+    {
+      "id": 33,
+      "title": "博士资格考超纲客观精测 II · 辛几何积分、FEEC 混合元与多尺度渐近"
+    },
+    {
+      "id": 34,
+      "title": "博士资格考超纲客观精测 III · 一阶优化下界、内点法、Sinkhorn 与高维逼近"
     }
   ],
   "pptPdfMap": {
@@ -1209,12 +1249,18 @@ export const SITE_CONFIG: SiteConfig = {
     status: RAW.examSchedule.status as 'projected' | 'official',
   },
   classifyPaperGroup(p: MockPaper) {
+    if (p.title.includes('超纲客观精测')) {
+      return '博士资格考超纲客观精测 · 自动判分';
+    }
+    if (p.title.includes('博士资格考与研究前沿') || p.title.includes('研究前沿超纲')) {
+      return '博士资格考与研究前沿超纲卷';
+    }
     if (p.title.includes('专项速测') || p.title.includes('自动判分')) {
-      return '6 大模块概念公式速测（自动判分）';
+      return '6 大模块概念公式速测 · 自动判分';
     }
     if (p.title.includes('总决赛')) {
-      return '清华总决赛面试原卷（Individual / Overall / Team）';
+      return '清华总决赛面试原卷 · Individual / Overall / Team';
     }
-    return '半决赛笔试原卷（2019–2026）';
+    return '半决赛笔试原卷 · 2019–2026';
   },
 };

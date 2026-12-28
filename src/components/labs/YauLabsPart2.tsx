@@ -24,6 +24,13 @@ function fmt(val: number, digits = 3): string {
   return rounded.toFixed(digits);
 }
 
+function fmtSci(val: number): string {
+  if (!Number.isFinite(val)) return '∞';
+  if (val === 0) return '0';
+  if (Math.abs(val) >= 1e-3 && Math.abs(val) < 1e4) return val.toFixed(4);
+  return val.toExponential(2);
+}
+
 function clamp(val: number, lo: number, hi: number): number {
   return Math.max(lo, Math.min(hi, val));
 }
@@ -185,7 +192,7 @@ function AcmStiffOdeLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="acm-stiff-ode"
       title="刚性 ODE 绝对稳定域、显/隐式欧拉与 RK4/BDF 对比"
-      subtitle="复现 2025 P6 与 2026 P3：在系统 $y_1'=-\\lambda y_1+(\\lambda-1)y_2,\\;y_2'=-y_2$ 中实时检验五种积分器的复平面稳定域与大步长行为"
+      subtitle={'复现 2025 P6 与 2026 P3：在系统 $y_1\'=-\\lambda y_1+(\\lambda-1)y_2,\\;y_2\'=-y_2$ 中实时检验五种积分器的复平面稳定域与大步长行为'}
       moduleTag="模块 4 · 刚性 ODE"
       examProblemId="acm-p-7"
       examLinkLabel="直达 2026 P3 / 2025 P6"
@@ -510,7 +517,7 @@ function AcmCflPdeLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="acm-cfl-pde"
       title="偏微分方程 CFL 稳定性、von Neumann 放大因子与热方程/迎风格式"
-      subtitle="左侧实时绘制 $|g(\\xi)|$ 与单位稳定红线；右侧在 40 节点周期网格上真算第 $n$ 步空间数值波包"
+      subtitle={'左侧实时绘制 $|g(\\xi)|$ 与单位稳定红线；右侧在 40 节点周期网格上真算第 $n$ 步空间数值波包'}
       moduleTag="模块 5 · PDE 数值稳定"
       examProblemId="acm-p-9"
       examLinkLabel="直达 2026 P1 / 2025 P5"
@@ -728,7 +735,7 @@ function AcmKktCvxLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="acm-kkt-cvx"
       title="凸优化 KKT 条件、Lagrange 对偶与梯度下降步长实验台"
-      subtitle="在二次强凸目标 $f(x,y)=\\frac{1}{2}(x^2 + L y^2)$ 上实时检验强对偶 $p^*=d^*$、KKT 法锥平衡与 $\\alpha < 2/L$ 步长阈值"
+      subtitle={'在二次强凸目标 $f(x,y)=\\frac{1}{2}(x^2 + L y^2)$ 上实时检验强对偶 $p^*=d^*$、KKT 法锥平衡与 $\\alpha < 2/L$ 步长阈值'}
       moduleTag="模块 6 · 凸优化与 KKT"
       examProblemId="acm-p-11"
       examLinkLabel="直达 2026 P2 / 2025 Team P2"
@@ -753,7 +760,7 @@ function AcmKktCvxLab({ onJumpToExam }: LabWidgetProps) {
       experimentPrompt="先把步长比 α/(2/L) 拖过 1.00 观察锯齿爆破，再调回 0.85 并拖动约束紧度 c 从正值降到 0 以下，亲眼看到等高线切点离开边界、乘子 λ* 随互补松弛精确归零。"
       stateSummary={
         mode === 'kkt-constrained'
-          ? `p* = d* = ${fmt(sim.fStar, 3)}（强对偶零间隙）· λ* = ${fmt(sim.lamStar, 3)} · 步长 α = ${fmt(sim.alpha, 3)} ${sim.converges ? '< 2/L (收敛)' : '> 2/L (发散!)'}`
+          ? `p* = d* = ${fmt(sim.fStar, 3)}（强对偶无间隙）· λ* = ${fmt(sim.lamStar, 3)} · 步长 α = ${fmt(sim.alpha, 3)} ${sim.converges ? '< 2/L (收敛)' : '> 2/L (发散!)'}`
           : `无约束 GD · 收缩率 ρ = ${fmt(sim.rate, 3)} · 步长 α = ${fmt(sim.alpha, 3)} ${sim.converges ? '< 2/L (收敛)' : '> 2/L (发散!)'}`
       }
       equations={[
@@ -920,8 +927,1019 @@ function AcmKktCvxLab({ onJumpToExam }: LabWidgetProps) {
   );
 }
 
+// ============================================================================
+// LAB 4B: acm-symplectic-ode — Long-Time Hamiltonian Energy Drift
+// ============================================================================
+
+function pendH(q: number, p: number): number {
+  return 0.5 * p * p + (1 - Math.cos(q));
+}
+
+function pendModH2(q: number, p: number, h: number): number {
+  // Velocity Verlet modified Hamiltonian: H_tilde = H + h^2*(1/12 p^2 V''(q) - 1/24 (V'(q))^2)
+  // For V(q) = 1 - cos(q): V'(q) = sin(q), V''(q) = cos(q)
+  const h2 = (1 / 12) * p * p * Math.cos(q) - (1 / 24) * Math.sin(q) * Math.sin(q);
+  return pendH(q, p) + h * h * h2;
+}
+
+function AcmSymplecticOdeLab({ onJumpToExam }: LabWidgetProps) {
+  const [stepH, setStepH] = useState(0.35);
+  const [periods, setPeriods] = useState(12);
+  const [showFe, setShowFe] = useState(true);
+
+  const sim = useMemo(() => {
+    const q0 = 1.6;
+    const p0 = 0.0;
+    const h0 = pendH(q0, p0);
+    const modH0 = pendModH2(q0, p0, stepH);
+    const periodT = 7.4163; // Exact nonlinear pendulum period for amplitude 1.6 rad
+    const totalSteps = Math.min(1800, Math.max(20, Math.round((periods * periodT) / stepH)));
+
+    // Exact phase contour points
+    const exactContour: Array<[number, number]> = [];
+    for (let i = 0; i <= 120; i++) {
+      const th = (2 * Math.PI * i) / 120;
+      const q = q0 * Math.cos(th);
+      const val = Math.max(0, 2 * (h0 - (1 - Math.cos(q))));
+      const p = (th <= Math.PI ? -1 : 1) * Math.sqrt(val);
+      exactContour.push([q, p]);
+    }
+
+    const fePhase: Array<[number, number]> = [[q0, p0]];
+    const rk4Phase: Array<[number, number]> = [[q0, p0]];
+    const svPhase: Array<[number, number]> = [[q0, p0]];
+
+    const tPeriods: number[] = [0];
+    const feDrift: number[] = [0];
+    const rk4Drift: number[] = [0];
+    const svDrift: number[] = [0];
+
+    let qFe = q0;
+    let pFe = p0;
+    let qRk = q0;
+    let pRk = p0;
+    let qSv = q0;
+    let pSv = p0;
+
+    let maxSvDrift = 0;
+    let maxSvModDrift = 0;
+    let maxRk4Drift = 0;
+    let maxFeDrift = 0;
+
+    const stride = Math.max(1, Math.floor(totalSteps / 260));
+
+    for (let n = 1; n <= totalSteps; n++) {
+      // 1. Explicit Euler (clamped if blown far away)
+      if (Math.abs(pFe) < 18 && Math.abs(qFe) < 18) {
+        const nq = qFe + stepH * pFe;
+        const np = pFe - stepH * Math.sin(qFe);
+        qFe = nq;
+        pFe = np;
+      }
+
+      // 2. Classic 4th-order RK4
+      const k1q = pRk;
+      const k1p = -Math.sin(qRk);
+      const k2q = pRk + 0.5 * stepH * k1p;
+      const k2p = -Math.sin(qRk + 0.5 * stepH * k1q);
+      const k3q = pRk + 0.5 * stepH * k2p;
+      const k3p = -Math.sin(qRk + 0.5 * stepH * k2q);
+      const k4q = pRk + stepH * k3p;
+      const k4p = -Math.sin(qRk + stepH * k3q);
+      qRk += (stepH / 6) * (k1q + 2 * k2q + 2 * k3q + k4q);
+      pRk += (stepH / 6) * (k1p + 2 * k2p + 2 * k3p + k4p);
+
+      // 3. Symplectic Velocity Stormer-Verlet
+      const pHalf = pSv - 0.5 * stepH * Math.sin(qSv);
+      qSv += stepH * pHalf;
+      pSv = pHalf - 0.5 * stepH * Math.sin(qSv);
+
+      const dFe = pendH(qFe, pFe) - h0;
+      const dRk = pendH(qRk, pRk) - h0;
+      const dSv = pendH(qSv, pSv) - h0;
+      const dSvMod = Math.abs(pendModH2(qSv, pSv, stepH) - modH0);
+
+      maxFeDrift = Math.max(maxFeDrift, Math.abs(dFe));
+      maxRk4Drift = Math.max(maxRk4Drift, Math.abs(dRk));
+      maxSvDrift = Math.max(maxSvDrift, Math.abs(dSv));
+      maxSvModDrift = Math.max(maxSvModDrift, dSvMod);
+
+      if (n % stride === 0 || n === totalSteps) {
+        tPeriods.push((n * stepH) / periodT);
+        feDrift.push(dFe);
+        rk4Drift.push(dRk);
+        svDrift.push(dSv);
+        fePhase.push([qFe, pFe]);
+        rk4Phase.push([qRk, pRk]);
+        svPhase.push([qSv, pSv]);
+      }
+    }
+
+    const finalRk4Drift = pendH(qRk, pRk) - h0;
+    const finalSvDrift = pendH(qSv, pSv) - h0;
+    const driftRange = showFe
+      ? Math.max(0.08, Math.min(1.5, Math.max(maxSvDrift * 2.5, maxRk4Drift * 1.4, 0.25)))
+      : Math.max(0.015, Math.max(maxSvDrift, maxRk4Drift) * 1.25);
+
+    return {
+      totalSteps,
+      exactContour,
+      fePhase,
+      rk4Phase,
+      svPhase,
+      tPeriods,
+      feDrift,
+      rk4Drift,
+      svDrift,
+      maxFeDrift,
+      maxRk4Drift,
+      maxSvDrift,
+      maxSvModDrift,
+      finalRk4Drift,
+      finalSvDrift,
+      driftRange,
+    };
+  }, [stepH, periods, showFe]);
+
+  // Left Panel: phase portrait q in [-2.6, 2.6], p in [-2.4, 2.4]
+  const L = { x0: 44, x1: 320, y0: 34, y1: 274 };
+  const mapQ = (q: number) => L.x0 + ((clamp(q, -2.6, 2.6) + 2.6) / 5.2) * (L.x1 - L.x0);
+  const mapP = (p: number) => L.y1 - ((clamp(p, -2.4, 2.4) + 2.4) / 4.8) * (L.y1 - L.y0);
+
+  const exactPhasePath = pointsToPath(sim.exactContour.map(([q, p]) => [mapQ(q), mapP(p)] as const));
+  const fePhasePath = pointsToPath(sim.fePhase.filter(([q, p]) => Math.abs(q) < 2.6 && Math.abs(p) < 2.4).map(([q, p]) => [mapQ(q), mapP(p)] as const));
+  const rk4PhasePath = pointsToPath(sim.rk4Phase.map(([q, p]) => [mapQ(q), mapP(p)] as const));
+  const svPhasePath = pointsToPath(sim.svPhase.map(([q, p]) => [mapQ(q), mapP(p)] as const));
+
+  // Right Panel: energy error delta H(t) vs period
+  const R = { x0: 396, x1: 656, y0: 34, y1: 274 };
+  const mapT = (tp: number) => R.x0 + (tp / Math.max(1, periods)) * (R.x1 - R.x0);
+  const mapDH = (d: number) => {
+    const r = sim.driftRange;
+    return R.y1 - ((clamp(d, -r, r) + r) / (2 * r)) * (R.y1 - R.y0);
+  };
+
+  const feDriftPath = pointsToPath(sim.tPeriods.map((t, i) => [mapT(t), mapDH(sim.feDrift[i])] as const));
+  const rk4DriftPath = pointsToPath(sim.tPeriods.map((t, i) => [mapT(t), mapDH(sim.rk4Drift[i])] as const));
+  const svDriftPath = pointsToPath(sim.tPeriods.map((t, i) => [mapT(t), mapDH(sim.svDrift[i])] as const));
+
+  return (
+    <LabShell
+      labId="acm-symplectic-ode"
+      title="哈密顿长时能量漂移：显式欧拉、RK4 与辛 Störmer–Verlet 实验台"
+      subtitle={'在非线性单摆 $H(q,p)=\\frac{1}{2}p^2+1-\\cos q$ 上对比显式欧拉相轨外旋、RK4 单调耗散与辛 Verlet 的影子哈密顿有界振荡'}
+      moduleTag="模块 4 · 几何辛积分"
+      examProblemId="acm-phd-ch4"
+      examLinkLabel="直达辛积分精讲"
+      onJumpToExam={onJumpToExam}
+      onReset={() => {
+        setStepH(0.35);
+        setPeriods(12);
+        setShowFe(true);
+      }}
+      prediction={{
+        question: '以固定步长 $h=0.4$ 对非线性单摆 $H(q,p)=\\frac{1}{2}p^2+1-\\cos q$ 积分 $20$ 个周期，二阶辛 Störmer–Verlet 与四阶经典 RK4 的能量误差 $H(q_n,p_n)-H_0$ 表现如何？',
+        options: [
+          '四阶 RK4 单步精度更高，在全部时刻的能量误差都小于二阶 Verlet',
+          '二阶辛 Verlet 能量误差长期维持在 $O(h^2)$ 范围内振荡且无单调漂移，而四阶 RK4 出现持续累积的能量耗散漂移',
+          '辛 Verlet 在每个离散步长上都精确守恒原能量 $H(q_n,p_n)\\equiv H_0$',
+          '两者在长时积分下都会像显式欧拉一样迅速外旋发散',
+        ],
+        correctIndex: 1,
+        explanation: '后向误差分析表明，辛 Verlet 在指数级长时间内精确追踪修正哈密顿量 $\\tilde{H}=H+h^2 H_2+O(h^4)$，因此原能量 $H$ 仅作有界 $O(h^2)$ 振荡；非辛 RK4 破坏相空间辛结构，长期产生单调耗散漂移。',
+      }}
+      experimentPrompt="将步长 h 调至 0.45 并拉长积分周期数至 20，再一键关闭显式欧拉聚焦观察 RK4 的单调下行漂移与 Verlet 的水平对称振荡。"
+      stateSummary={`步长 h=${fmt(stepH, 2)} · ${periods} 周期（${sim.totalSteps} 步）· max|ΔH|：Verlet ${fmtSci(sim.maxSvDrift)} · RK4 ${fmtSci(sim.maxRk4Drift)} · 修正能量误差 ${fmtSci(sim.maxSvModDrift)}`}
+      equations={[
+        `能量误差对比：$\\max|\\Delta H_{\\mathrm{Verlet}}| = ${fmtSci(sim.maxSvDrift)}\\;(\\text{无漂移}),\\qquad \\Delta H_{\\mathrm{RK4}}(T) = ${fmt(sim.finalRk4Drift, 4)}\\;(\\text{单调耗散})$`,
+        `修正哈密顿量 $\\tilde{H}_2 = H + h^2\\!\\left(\\frac{1}{12}p^2\\cos q - \\frac{1}{24}\\sin^2 q\\right)$：$\\max|\\Delta\\tilde{H}_2| = ${fmtSci(sim.maxSvModDrift)}\\;\\sim O(h^4)$`,
+      ]}
+      controls={
+        <>
+          <label className="lab-slider">
+            <div className="lab-slider__top">
+              <span>固定时间步长 h</span>
+              <span className="lab-slider__val">h = {fmt(stepH, 2)}</span>
+            </div>
+            <input type="range" min={0.1} max={0.55} step={0.05} value={stepH} onChange={(e) => setStepH(Number(e.target.value))} />
+          </label>
+          <label className="lab-slider">
+            <div className="lab-slider__top">
+              <span>总积分周期数 M</span>
+              <span className="lab-slider__val">{periods} 周期</span>
+            </div>
+            <input type="range" min={3} max={24} step={1} value={periods} onChange={(e) => setPeriods(Number(e.target.value))} />
+          </label>
+          <div className="btn-group" style={{ alignItems: 'center' }}>
+            <button
+              type="button"
+              className={`btn btn--xs ${showFe ? 'btn--primary' : 'btn--secondary'}`}
+              onClick={() => setShowFe(true)}
+            >
+              三法同屏对比
+            </button>
+            <button
+              type="button"
+              className={`btn btn--xs ${!showFe ? 'btn--primary' : 'btn--secondary'}`}
+              onClick={() => setShowFe(false)}
+            >
+              聚焦 RK4 vs Verlet
+            </button>
+          </div>
+        </>
+      }
+    >
+      <svg viewBox="0 0 680 310" width="680" height="310" role="img" aria-label="哈密顿系统相轨与长时能量误差对比图">
+        <rect x="0" y="0" width="680" height="310" fill={PALETTE.bg} />
+        {/* Left Panel: Phase Portrait */}
+        <rect x="12" y="12" width="322" height="286" fill={PALETTE.panel} stroke={PALETTE.border} strokeWidth="1" />
+        <text x="24" y="27" fontSize="11.5" fontWeight="700" fill={PALETTE.ink}>
+          相平面轨道 (q, p)（虚线为精确等能线）
+        </text>
+        <line x1={L.x0} y1={mapP(0)} x2={L.x1} y2={mapP(0)} stroke={PALETTE.grid} />
+        <line x1={mapQ(0)} y1={L.y0} x2={mapQ(0)} y2={L.y1} stroke={PALETTE.grid} />
+        <line x1={L.x0} y1={L.y0} x2={L.x0} y2={L.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        <line x1={L.x0} y1={L.y1} x2={L.x1} y2={L.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        {[-2, -1, 0, 1, 2].map((v) => (
+          <text key={v} x={mapQ(v)} y={L.y1 + 13} textAnchor="middle" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+            {v}
+          </text>
+        ))}
+        {[-2, 0, 2].map((v) => (
+          <text key={v} x={L.x0 - 6} y={mapP(v) + 3} textAnchor="end" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+            {v}
+          </text>
+        ))}
+        <path d={exactPhasePath} fill="none" stroke={PALETTE.ink} strokeWidth="1.2" strokeDasharray="4 3" />
+        {showFe && <path d={fePhasePath} fill="none" stroke={PALETTE.red} strokeWidth="1.5" strokeOpacity="0.8" />}
+        <path d={rk4PhasePath} fill="none" stroke={PALETTE.amber} strokeWidth="1.8" />
+        <path d={svPhasePath} fill="none" stroke={PALETTE.blue} strokeWidth="2.0" />
+
+        {/* Right Panel: Energy Drift */}
+        <rect x="346" y="12" width="322" height="286" fill={PALETTE.panel} stroke={PALETTE.border} strokeWidth="1" />
+        <text x="358" y="27" fontSize="11.5" fontWeight="700" fill={PALETTE.ink}>
+          能量误差 ΔH(t) = H(q_n, p_n) − H₀
+        </text>
+        <line x1={R.x0} y1={mapDH(0)} x2={R.x1} y2={mapDH(0)} stroke={PALETTE.ink} strokeDasharray="4 3" strokeWidth="1.1" />
+        <line x1={R.x0} y1={R.y0} x2={R.x0} y2={R.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        <line x1={R.x0} y1={R.y1} x2={R.x1} y2={R.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        {[-sim.driftRange, 0, sim.driftRange].map((v, idx) => (
+          <text key={idx} x={R.x0 - 5} y={mapDH(v) + 3} textAnchor="end" fontSize="8.8" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+            {idx === 1 ? '0' : v.toFixed(2)}
+          </text>
+        ))}
+        {[0, Math.round(periods / 2), periods].map((tp) => (
+          <text key={tp} x={mapT(tp)} y={R.y1 + 13} textAnchor="middle" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+            {tp}T
+          </text>
+        ))}
+        {showFe && <path d={feDriftPath} fill="none" stroke={PALETTE.red} strokeWidth="1.8" />}
+        <path d={rk4DriftPath} fill="none" stroke={PALETTE.amber} strokeWidth="2.2" />
+        <path d={svDriftPath} fill="none" stroke={PALETTE.blue} strokeWidth="2.2" />
+        {showFe && (
+          <text x={R.x1 - 4} y={R.y0 + 13} textAnchor="end" fontSize="9.5" fontWeight="700" fill={PALETTE.red}>
+            — 显式欧拉（能量暴增）
+          </text>
+        )}
+        <text x={R.x1 - 4} y={R.y0 + (showFe ? 26 : 13)} textAnchor="end" fontSize="9.5" fontWeight="700" fill={PALETTE.amber}>
+          — 经典 RK4（单调耗散）
+        </text>
+        <text x={R.x1 - 4} y={R.y0 + (showFe ? 39 : 26)} textAnchor="end" fontSize="9.5" fontWeight="700" fill={PALETTE.blue}>
+          — 辛 Verlet（有界振荡）
+        </text>
+      </svg>
+    </LabShell>
+  );
+}
+
+// ============================================================================
+// LAB 5B: acm-fem-galerkin — 1D P1 FEM Hat Basis, Orthogonality & L2/H1 Order
+// ============================================================================
+
+type FemExactKind = 'harmonic' | 'asym';
+
+function evalFemExact(x: number, kind: FemExactKind): { u: number; du: number; f: number } {
+  if (kind === 'harmonic') {
+    const pi = Math.PI;
+    return {
+      u: Math.sin(pi * x) + 0.35 * Math.sin(3 * pi * x),
+      du: pi * Math.cos(pi * x) + 1.05 * pi * Math.cos(3 * pi * x),
+      f: pi * pi * Math.sin(pi * x) + 0.35 * 9 * pi * pi * Math.sin(3 * pi * x),
+    };
+  }
+  const ex = Math.exp(2 * x);
+  return {
+    u: x * (1 - x) * ex,
+    du: (1 - 2 * x * x) * ex,
+    f: (4 * x * x + 4 * x - 2) * ex,
+  };
+}
+
+// 4-point Gauss-Legendre rule on [0, 1]
+const GL4_PTS = [0.06943184420297371, 0.33000947820757187, 0.6699905217924281, 0.9305681557970262];
+const GL4_WTS = [0.1739274225687269, 0.3260725774312731, 0.3260725774312731, 0.1739274225687269];
+
+function solveP1Fem1D(nCells: number, kind: FemExactKind): {
+  nodes: number[];
+  uh: number[];
+  l2Err: number;
+  h1Err: number;
+  galerkinOrth: number;
+  uEnergySq: number;
+  uhEnergySq: number;
+} {
+  const h = 1 / nCells;
+  const nInt = nCells - 1;
+  const nodes = Array.from({ length: nCells + 1 }, (_, i) => i * h);
+  const load = new Array<number>(nInt).fill(0);
+
+  // Assemble load vector F_i = integral f(x) phi_i(x) dx on each element [x_e, x_{e+1}]
+  for (let e = 0; e < nCells; e++) {
+    const xl = nodes[e];
+    for (let g = 0; g < 4; g++) {
+      const xi = GL4_PTS[g];
+      const w = GL4_WTS[g] * h;
+      const fv = evalFemExact(xl + xi * h, kind).f;
+      if (e > 0) load[e - 1] += w * fv * (1 - xi);
+      if (e < nCells - 1) load[e] += w * fv * xi;
+    }
+  }
+
+  // Solve tridiagonal K U = load where K = (1/h) tridiag(-1, 2, -1)
+  const cPrime = new Array<number>(nInt).fill(0);
+  const dPrime = new Array<number>(nInt).fill(0);
+  const diag = 2 / h;
+  const off = -1 / h;
+  cPrime[0] = off / diag;
+  dPrime[0] = load[0] / diag;
+  for (let i = 1; i < nInt; i++) {
+    const denom = diag - off * cPrime[i - 1];
+    cPrime[i] = i < nInt - 1 ? off / denom : 0;
+    dPrime[i] = (load[i] - off * dPrime[i - 1]) / denom;
+  }
+  const solInt = new Array<number>(nInt).fill(0);
+  solInt[nInt - 1] = dPrime[nInt - 1];
+  for (let i = nInt - 2; i >= 0; i--) {
+    solInt[i] = dPrime[i] - cPrime[i] * solInt[i + 1];
+  }
+  const uh = [0, ...solInt, 0];
+
+  // Exact element quadrature for L2 error, H1 seminorm error, and Galerkin orthogonality a(u-uh, uh)
+  let l2Sq = 0;
+  let h1Sq = 0;
+  let orth = 0;
+  let uEnSq = 0;
+  let uhEnSq = 0;
+  for (let e = 0; e < nCells; e++) {
+    const xl = nodes[e];
+    const ul = uh[e];
+    const ur = uh[e + 1];
+    const duh = (ur - ul) / h;
+    for (let g = 0; g < 4; g++) {
+      const xi = GL4_PTS[g];
+      const w = GL4_WTS[g] * h;
+      const x = xl + xi * h;
+      const ex = evalFemExact(x, kind);
+      const uhVal = ul * (1 - xi) + ur * xi;
+      const eVal = ex.u - uhVal;
+      const deVal = ex.du - duh;
+      l2Sq += w * eVal * eVal;
+      h1Sq += w * deVal * deVal;
+      orth += w * deVal * duh;
+      uEnSq += w * ex.du * ex.du;
+      uhEnSq += w * duh * duh;
+    }
+  }
+
+  return {
+    nodes,
+    uh,
+    l2Err: Math.sqrt(Math.max(0, l2Sq)),
+    h1Err: Math.sqrt(Math.max(0, h1Sq)),
+    galerkinOrth: Math.abs(orth),
+    uEnergySq: uEnSq,
+    uhEnergySq: uhEnSq,
+  };
+}
+
+function AcmFemGalerkinLab({ onJumpToExam }: LabWidgetProps) {
+  const [nCells, setNCells] = useState(6);
+  const [exactKind, setExactKind] = useState<FemExactKind>('harmonic');
+  const [showHats, setShowHats] = useState(true);
+
+  const sim = useMemo(() => {
+    const cur = solveP1Fem1D(nCells, exactKind);
+    const fineX: number[] = [];
+    const fineU: number[] = [];
+    for (let i = 0; i <= 160; i++) {
+      const x = i / 160;
+      fineX.push(x);
+      fineU.push(evalFemExact(x, exactKind).u);
+    }
+
+    const meshList = [4, 6, 8, 12, 16, 24, 32];
+    const hs: number[] = [];
+    const l2s: number[] = [];
+    const h1s: number[] = [];
+    for (const m of meshList) {
+      const res = solveP1Fem1D(m, exactKind);
+      hs.push(1 / m);
+      l2s.push(Math.max(res.l2Err, 1e-12));
+      h1s.push(Math.max(res.h1Err, 1e-12));
+    }
+
+    const lastIdx = meshList.length - 1;
+    const slopeL2 = Math.log(l2s[lastIdx] / l2s[lastIdx - 1]) / Math.log(hs[lastIdx] / hs[lastIdx - 1]);
+    const slopeH1 = Math.log(h1s[lastIdx] / h1s[lastIdx - 1]) / Math.log(hs[lastIdx] / hs[lastIdx - 1]);
+
+    return { cur, fineX, fineU, meshList, hs, l2s, h1s, slopeL2, slopeH1 };
+  }, [nCells, exactKind]);
+
+  // Left Panel: u(x) & u_h(x) on [0, 1]
+  const L = { x0: 44, x1: 320, y0: 34, y1: 274 };
+  const yMax = exactKind === 'harmonic' ? 1.45 : 1.0;
+  const mapX = (x: number) => L.x0 + x * (L.x1 - L.x0);
+  const mapU = (u: number) => L.y1 - ((clamp(u, -0.15, yMax) + 0.15) / (yMax + 0.15)) * (L.y1 - L.y0);
+
+  const exactPath = pointsToPath(sim.fineX.map((x, i) => [mapX(x), mapU(sim.fineU[i])] as const));
+  const femPath = pointsToPath(sim.cur.nodes.map((x, i) => [mapX(x), mapU(sim.cur.uh[i])] as const));
+
+  // Right Panel: log10(err) vs log10(h), h from 1/32 to 1/4
+  const R = { x0: 394, x1: 656, y0: 34, y1: 274 };
+  const logHMin = Math.log10(1 / 36);
+  const logHMax = Math.log10(1 / 3.5);
+  const mapLogH = (h: number) => R.x0 + ((Math.log10(h) - logHMin) / (logHMax - logHMin)) * (R.x1 - R.x0);
+  const mapLogE = (e: number) => {
+    const lg = clamp(Math.log10(Math.max(e, 1e-5)), -4.5, 0.6);
+    return R.y1 - ((lg + 4.5) / 5.1) * (R.y1 - R.y0);
+  };
+  const l2Path = pointsToPath(sim.hs.map((h, i) => [mapLogH(h), mapLogE(sim.l2s[i])] as const));
+  const h1Path = pointsToPath(sim.hs.map((h, i) => [mapLogH(h), mapLogE(sim.h1s[i])] as const));
+
+  return (
+    <LabShell
+      labId="acm-fem-galerkin"
+      title="一维 P1 有限元帽函数、Galerkin 正交性与 L²/H¹ 收敛阶实验台"
+      subtitle={'在边值问题 $-u\'\'=f$（$u(0)=u(1)=0$）上调节网格单元数 $N$，实算三对角刚度矩阵解 $u_h$、帽函数分解与双对数斜率'}
+      moduleTag="模块 5 · 有限元与变分逼近"
+      examProblemId="acm-p-9"
+      examLinkLabel="直达 2026 P1 精讲"
+      onJumpToExam={onJumpToExam}
+      onReset={() => {
+        setNCells(6);
+        setExactKind('harmonic');
+        setShowHats(true);
+      }}
+      prediction={{
+        question: '用均匀步长 $h=1/N$ 的分片线性 P1 有限元求解光滑解的一维椭圆问题 $-u\'\'=f$（齐次 Dirichlet 边界），当网格加密一倍（$h\\to h/2$）时，能量误差 $|u-u_h|_{H^1}$ 与 $L^2$ 误差 $\\|u-u_h\\|_{L^2}$ 分别大约缩小为原来的几倍？',
+        options: [
+          '两者均缩小为原来的 $1/2$',
+          '能量误差 $|u-u_h|_{H^1}$ 缩小为原来的 $1/2$（$O(h)$），而 $L^2$ 误差缩小为原来的 $1/4$（$O(h^2)$）',
+          '能量误差缩小为原来的 $1/4$，而 $L^2$ 误差缩小为原来的 $1/2$',
+          '两者均缩小为原来的 $1/8$',
+        ],
+        correctIndex: 1,
+        explanation: '由 Céa 引理与分片线性导数插值误差可得 $|u-u_h|_{H^1}=O(h)$；借助 Aubin–Nitsche 对偶论证与 Galerkin 正交性 $a(u-u_h,v_h)=0$，可将 $L^2$ 误差提升一阶至 $\\|u-u_h\\|_{L^2}=O(h^2)$。',
+      }}
+      experimentPrompt="将网格单元数 N 从 4 逐步加密至 32，观察左侧加权帽函数之和逐步贴合精确解，并对照右侧双对数图上 H¹ 斜率 1.00 与 L² 斜率 2.00。"
+      stateSummary={`网格 N=${nCells} (h=${fmt(1 / nCells, 3)}) · ‖u−u_h‖_L² = ${fmtSci(sim.cur.l2Err)} (斜率 ${fmt(sim.slopeL2, 2)}) · |u−u_h|_H¹ = ${fmtSci(sim.cur.h1Err)} (斜率 ${fmt(sim.slopeH1, 2)})`}
+      equations={[
+        `Galerkin 正交性与勾股关系：$|a(u-u_h, u_h)| = ${fmtSci(sim.cur.galerkinOrth)},\\qquad |u|_{H^1}^2 = ${fmt(sim.cur.uEnergySq, 4)} = |u_h|_{H^1}^2 + |u-u_h|_{H^1}^2$`,
+        `实测双对数斜率：$p_{L^2} = ${fmt(sim.slopeL2, 2)}\\;(\\text{理论 } 2),\\qquad p_{H^1} = ${fmt(sim.slopeH1, 2)}\\;(\\text{理论 } 1),\\qquad h = \\frac{1}{${nCells}}$`,
+      ]}
+      controls={
+        <>
+          <label className="lab-slider">
+            <div className="lab-slider__top">
+              <span>有限元网格单元数 N</span>
+              <span className="lab-slider__val">N = {nCells}</span>
+            </div>
+            <input type="range" min={4} max={32} step={2} value={nCells} onChange={(e) => setNCells(Number(e.target.value))} />
+          </label>
+          <div className="btn-group" style={{ alignItems: 'center', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className={`btn btn--xs ${showHats ? 'btn--primary' : 'btn--secondary'}`}
+              onClick={() => setShowHats((s) => !s)}
+            >
+              {showHats ? '隐藏加权帽基 U_iφ_i' : '显示加权帽基 U_iφ_i'}
+            </button>
+            <button
+              type="button"
+              className={`btn btn--xs ${exactKind === 'harmonic' ? 'btn--secondary' : 'btn--ghost'}`}
+              onClick={() => setExactKind((k) => (k === 'harmonic' ? 'asym' : 'harmonic'))}
+            >
+              切换真解：{exactKind === 'harmonic' ? '双谐波 sin' : 'x(1−x)e^{2x}'}
+            </button>
+          </div>
+        </>
+      }
+    >
+      <svg viewBox="0 0 680 310" width="680" height="310" role="img" aria-label="一维 P1 有限元帽函数与双对数收敛阶图">
+        <rect x="0" y="0" width="680" height="310" fill={PALETTE.bg} />
+        {/* Left Panel: Exact u vs P1 FEM u_h + Hat Basis */}
+        <rect x="12" y="12" width="322" height="286" fill={PALETTE.panel} stroke={PALETTE.border} strokeWidth="1" />
+        <text x="24" y="27" fontSize="11.5" fontWeight="700" fill={PALETTE.ink}>
+          精确解 u(x)（蓝）与 P1 有限元解 u_h(x)（红）
+        </text>
+        <line x1={L.x0} y1={mapU(0)} x2={L.x1} y2={mapU(0)} stroke={PALETTE.border} strokeDasharray="3 3" />
+        <line x1={L.x0} y1={L.y0} x2={L.x0} y2={L.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        <line x1={L.x0} y1={L.y1} x2={L.x1} y2={L.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        {[0, 0.5, 1].map((v) => (
+          <text key={v} x={mapX(v)} y={L.y1 + 13} textAnchor="middle" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+            {v}
+          </text>
+        ))}
+        {[0, 0.5, 1.0].map((v) => (
+          <text key={v} x={L.x0 - 6} y={mapU(v) + 3} textAnchor="end" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+            {v.toFixed(1)}
+          </text>
+        ))}
+
+        {/* Weighted hat basis triangles U_i phi_i(x) */}
+        {showHats &&
+          sim.cur.nodes.slice(1, -1).map((xi, idx) => {
+            const i = idx + 1;
+            const xl = sim.cur.nodes[i - 1];
+            const xr = sim.cur.nodes[i + 1];
+            const ui = sim.cur.uh[i];
+            const tri = `M ${mapX(xl).toFixed(1)} ${mapU(0).toFixed(1)} L ${mapX(xi).toFixed(1)} ${mapU(ui).toFixed(1)} L ${mapX(xr).toFixed(1)} ${mapU(0).toFixed(1)} Z`;
+            return (
+              <path
+                key={i}
+                d={tri}
+                fill={idx % 2 === 0 ? PALETTE.green : PALETTE.amber}
+                fillOpacity="0.14"
+                stroke={idx % 2 === 0 ? PALETTE.green : PALETTE.amber}
+                strokeWidth="0.9"
+                strokeDasharray="2 2"
+              />
+            );
+          })}
+
+        <path d={exactPath} fill="none" stroke={PALETTE.blue} strokeWidth="2.3" />
+        <path d={femPath} fill="none" stroke={PALETTE.red} strokeWidth="2.1" />
+        {sim.cur.nodes.map((x, i) => (
+          <circle key={i} cx={mapX(x)} cy={mapU(sim.cur.uh[i])} r={nCells <= 16 ? 3 : 2.1} fill={PALETTE.ink} stroke={PALETTE.bg} strokeWidth="0.8" />
+        ))}
+
+        {/* Right Panel: Log-Log Convergence */}
+        <rect x="346" y="12" width="322" height="286" fill={PALETTE.panel} stroke={PALETTE.border} strokeWidth="1" />
+        <text x="358" y="27" fontSize="11.5" fontWeight="700" fill={PALETTE.ink}>
+          双对数收敛图：log₁₀(误差) vs log₁₀(h)
+        </text>
+        {[0, -1, -2, -3, -4].map((lv) => {
+          const y = mapLogE(Math.pow(10, lv));
+          return (
+            <g key={lv}>
+              <line x1={R.x0} y1={y} x2={R.x1} y2={y} stroke={PALETTE.grid} />
+              <text x={R.x0 - 6} y={y + 3} textAnchor="end" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                10^{lv}
+              </text>
+            </g>
+          );
+        })}
+        <line x1={R.x0} y1={R.y0} x2={R.x0} y2={R.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        <line x1={R.x0} y1={R.y1} x2={R.x1} y2={R.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        {[32, 16, 8, 4].map((m) => (
+          <text key={m} x={mapLogH(1 / m)} y={R.y1 + 13} textAnchor="middle" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+            1/{m}
+          </text>
+        ))}
+        <line x1={mapLogH(1 / nCells)} y1={R.y0} x2={mapLogH(1 / nCells)} y2={R.y1} stroke={PALETTE.amber} strokeDasharray="3 3" strokeWidth="1.4" />
+        <path d={h1Path} fill="none" stroke={PALETTE.red} strokeWidth="2.3" />
+        <path d={l2Path} fill="none" stroke={PALETTE.blue} strokeWidth="2.3" />
+        {sim.hs.map((h, i) => (
+          <g key={i}>
+            <circle cx={mapLogH(h)} cy={mapLogE(sim.h1s[i])} r="3" fill={PALETTE.red} />
+            <circle cx={mapLogH(h)} cy={mapLogE(sim.l2s[i])} r="3" fill={PALETTE.blue} />
+          </g>
+        ))}
+        <text x={R.x0 + 8} y={R.y0 + 14} fontSize="9.5" fontWeight="700" fill={PALETTE.red}>
+          ● |u−u_h|_H¹ 斜率 ≈ {fmt(sim.slopeH1, 2)} (O(h))
+        </text>
+        <text x={R.x0 + 8} y={R.y0 + 28} fontSize="9.5" fontWeight="700" fill={PALETTE.blue}>
+          ● ‖u−u_h‖_L² 斜率 ≈ {fmt(sim.slopeL2, 2)} (O(h²))
+        </text>
+      </svg>
+    </LabShell>
+  );
+}
+
+// ============================================================================
+// LAB 6B: acm-asymptotic-mc — Boundary Layer Matched Asymptotics & Control MC
+// ============================================================================
+
+type AsymMcMode = 'bl' | 'mc';
+
+function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const MC_NS = [16, 32, 64, 128, 256, 512, 1024, 2048] as const;
+
+function AcmAsymptoticMcLab({ onJumpToExam }: LabWidgetProps) {
+  const [mode, setMode] = useState<AsymMcMode>('bl');
+  const [eps, setEps] = useState(0.04);
+  const [mcLevel, setMcLevel] = useState(4); // N = 256
+  const [ctrlC, setCtrlC] = useState(1.7);
+
+  const sim = useMemo(() => {
+    // 1. Boundary Layer: eps y'' + y' + y = 0, y(0)=0, y(1)=1
+    const disc = Math.sqrt(Math.max(1e-12, 1 - 4 * eps));
+    const r1 = (-1 + disc) / (2 * eps);
+    const r2 = (-1 - disc) / (2 * eps);
+    const denom = Math.exp(r1) - Math.exp(r2);
+    const evalExact = (x: number) => (Math.exp(r1 * x) - Math.exp(r2 * x)) / denom;
+    const evalOuter = (x: number) => Math.exp(1 - x);
+    const evalUnif = (x: number) => Math.exp(1 - x) - Math.exp(1 - x / eps);
+
+    const xs: number[] = [];
+    const yExact: number[] = [];
+    const yOuter: number[] = [];
+    const yUnif: number[] = [];
+    let maxUnifErr = 0;
+    for (let i = 0; i <= 220; i++) {
+      // Cluster extra points inside [0, 5*eps] for sharp boundary layer resolution
+      const s = i / 220;
+      const x = s < 0.35 ? (s / 0.35) * Math.min(0.4, 5 * eps) : Math.min(0.4, 5 * eps) + ((s - 0.35) / 0.65) * (1 - Math.min(0.4, 5 * eps));
+      const ex = evalExact(x);
+      const ou = evalOuter(x);
+      const un = evalUnif(x);
+      xs.push(x);
+      yExact.push(ex);
+      yOuter.push(ou);
+      yUnif.push(un);
+      maxUnifErr = Math.max(maxUnifErr, Math.abs(ex - un));
+    }
+
+    // Stretched inner coordinate X = x / eps in [0, 6]
+    const innerX: number[] = [];
+    const innerExact: number[] = [];
+    const innerLead: number[] = [];
+    for (let i = 0; i <= 120; i++) {
+      const X = (6 * i) / 120;
+      innerX.push(X);
+      innerExact.push(evalExact(Math.min(1, X * eps)));
+      innerLead.push(Math.E * (1 - Math.exp(-X)));
+    }
+
+    // 2. Control-Variate Monte Carlo for I = int_0^1 e^x dx = e - 1, control h(U) = U - 0.5
+    const exactInt = Math.E - 1;
+    const varCrude = (Math.E * Math.E - 1) / 2 - exactInt * exactInt;
+    const covFH = (3 - Math.E) / 2;
+    const varH = 1 / 12;
+    const optC = covFH / varH; // 6*(3 - e) ≈ 1.6903
+    const varCvTheory = Math.max(1e-9, varCrude - 2 * ctrlC * covFH + ctrlC * ctrlC * varH);
+    const vrfTheory = varCrude / varCvTheory;
+
+    const trials = 24;
+    const crudeRmse: number[] = [];
+    const cvRmse: number[] = [];
+    let curCrudeTrials: number[] = [];
+    let curCvTrials: number[] = [];
+
+    for (let li = 0; li < MC_NS.length; li++) {
+      const nSamp = MC_NS[li];
+      const rng = mulberry32(202604 + li * 97);
+      let sqCrude = 0;
+      let sqCv = 0;
+      const cEsts: number[] = [];
+      const cvEsts: number[] = [];
+      for (let tr = 0; tr < trials; tr++) {
+        let sumF = 0;
+        let sumH = 0;
+        for (let i = 0; i < nSamp; i++) {
+          const u = rng();
+          sumF += Math.exp(u);
+          sumH += u - 0.5;
+        }
+        const mCrude = sumF / nSamp;
+        const mCv = (sumF - ctrlC * sumH) / nSamp;
+        cEsts.push(mCrude);
+        cvEsts.push(mCv);
+        sqCrude += (mCrude - exactInt) ** 2;
+        sqCv += (mCv - exactInt) ** 2;
+      }
+      crudeRmse.push(Math.sqrt(sqCrude / trials));
+      cvRmse.push(Math.sqrt(sqCv / trials));
+      if (li === mcLevel) {
+        curCrudeTrials = cEsts;
+        curCvTrials = cvEsts;
+      }
+    }
+
+    const curN = MC_NS[mcLevel];
+    return {
+      xs,
+      yExact,
+      yOuter,
+      yUnif,
+      maxUnifErr,
+      innerX,
+      innerExact,
+      innerLead,
+      exactInt,
+      optC,
+      vrfTheory,
+      curN,
+      crudeRmse,
+      cvRmse,
+      curCrudeTrials,
+      curCvTrials,
+    };
+  }, [eps, mcLevel, ctrlC]);
+
+  // Left Panel bounds
+  const L = { x0: 46, x1: 320, y0: 34, y1: 274 };
+  const mapX = (x: number) => L.x0 + x * (L.x1 - L.x0);
+  const mapY = (y: number) => L.y1 - (clamp(y, 0, 2.95) / 2.95) * (L.y1 - L.y0);
+
+  // Right Panel bounds
+  const R = { x0: 392, x1: 656, y0: 34, y1: 274 };
+  const mapInnerX = (X: number) => R.x0 + (X / 6) * (R.x1 - R.x0);
+  const mapInnerY = (y: number) => R.y1 - (clamp(y, 0, 2.95) / 2.95) * (R.y1 - R.y0);
+
+  // MC Panel mappers
+  const mapMcVal = (v: number) => L.y1 - ((clamp(v, 1.54, 1.90) - 1.54) / 0.36) * (L.y1 - L.y0);
+  const mapLogN = (n: number) => R.x0 + ((Math.log10(n) - Math.log10(16)) / (Math.log10(2048) - Math.log10(16))) * (R.x1 - R.x0);
+  const mapLogRmse = (e: number) => {
+    const lg = clamp(Math.log10(Math.max(e, 1e-4)), -3.5, -0.5);
+    return R.y1 - ((lg + 3.5) / 3.0) * (R.y1 - R.y0);
+  };
+
+  const exactPath = pointsToPath(sim.xs.map((x, i) => [mapX(x), mapY(sim.yExact[i])] as const));
+  const outerPath = pointsToPath(sim.xs.map((x, i) => [mapX(x), mapY(sim.yOuter[i])] as const));
+  const unifPath = pointsToPath(sim.xs.map((x, i) => [mapX(x), mapY(sim.yUnif[i])] as const));
+  const innerExPath = pointsToPath(sim.innerX.map((X, i) => [mapInnerX(X), mapInnerY(sim.innerExact[i])] as const));
+  const innerLeadPath = pointsToPath(sim.innerX.map((X, i) => [mapInnerX(X), mapInnerY(sim.innerLead[i])] as const));
+
+  const crudeRmsePath = pointsToPath(MC_NS.map((n, i) => [mapLogN(n), mapLogRmse(sim.crudeRmse[i])] as const));
+  const cvRmsePath = pointsToPath(MC_NS.map((n, i) => [mapLogN(n), mapLogRmse(sim.cvRmse[i])] as const));
+  const refHalfPath = pointsToPath(MC_NS.map((n) => [mapLogN(n), mapLogRmse(0.49 / Math.sqrt(n))] as const));
+
+  return (
+    <LabShell
+      labId="acm-asymptotic-mc"
+      title="奇异摄动边界层匹配渐近与控制变量蒙特卡洛减方差实验台"
+      subtitle={'在边界层方程 $\\varepsilon y\'\' + y\' + y = 0$ 上调节 $\\varepsilon$ 对比外解与一致匹配解，并切换对比控制变量 MC 的 $O(N^{-1/2})$ 减方差效应'}
+      moduleTag="模块 6 · 渐近与蒙特卡洛"
+      examProblemId="acm-phd-ch6"
+      examLinkLabel="直达模块 6 精讲"
+      onJumpToExam={onJumpToExam}
+      onReset={() => {
+        setMode('bl');
+        setEps(0.04);
+        setMcLevel(4);
+        setCtrlC(1.7);
+      }}
+      prediction={{
+        question: '对奇异摄动边值问题 $\\varepsilon y\'\' + y\' + y = 0$（$y(0)=0,\\;y(1)=1,\\;0<\\varepsilon\\ll 1$），当 $\\varepsilon\\to 0^+$ 时边界层出现在哪一端，厚度为哪个量级？',
+        options: [
+          '位于右端 $x=1$，厚度为 $O(\\sqrt{\\varepsilon})$',
+          '位于左端 $x=0$，厚度为 $O(\\varepsilon)$',
+          '位于中点 $x=1/2$，厚度为 $O(\\varepsilon^2)$',
+          '不存在边界层，外解 $e^{1-x}$ 在 $[0,1]$ 上一致逼近精确解',
+        ],
+        correctIndex: 1,
+        explanation: '因一阶导数系数 $a(x)=+1>0$，由主平衡 $\\varepsilon y\'\'\\sim y\'$ 得拉伸变量 $X=x/\\varepsilon$；衰减模式 $e^{-x/\\varepsilon}$ 仅在左端 $x=0$ 附近成立，因此厚度 $O(\\varepsilon)$ 的边界层位于左端。',
+      }}
+      experimentPrompt="在边界层模式下把 ε 从 0.14 压低至 0.005 观察左端 O(ε) 急剧跃升与一致近似收敛，再切至「控制变量 MC」拖动权重 c 观察在 c*≈1.69 处方差缩减 62 倍。"
+      stateSummary={
+        mode === 'bl'
+          ? `摄动参数 ε=${fmt(eps, 3)} · 边界层厚 O(ε) · 一致复合近似最大误差 ‖y−y_unif‖_∞ = ${fmt(sim.maxUnifErr, 4)}`
+          : `样本量 N=${sim.curN} · 控制权重 c=${fmt(ctrlC, 1)} (最优 c*≈1.69) · 理论方差缩减 ${fmt(sim.vrfTheory, 1)}× · 实测 RMSE：MC ${fmt(sim.crudeRmse[mcLevel], 4)} vs CV ${fmt(sim.cvRmse[mcLevel], 4)}`
+      }
+      equations={
+        mode === 'bl'
+          ? [
+              `一致匹配近似：$y_{\\mathrm{out}}(x)=e^{1-x},\\quad Y_0(X)=e(1-e^{-X}),\\quad y_{\\mathrm{unif}}(x)=e^{1-x}-e^{1-x/\\varepsilon}$`,
+              `误差定量校验：$\\varepsilon=${fmt(eps, 3)},\\qquad \\|y_{\\mathrm{exact}}-y_{\\mathrm{unif}}\\|_\\infty = ${fmt(sim.maxUnifErr, 4)} = O(\\varepsilon)$`,
+            ]
+          : [
+              `控制变量估计：$\\hat{I}_{\\mathrm{CV}}(c)=\\frac{1}{N}\\sum_{i=1}^N\\!\\left[e^{U_i}-c\\!\\left(U_i-\\frac{1}{2}\\right)\\right],\\qquad c^*=\\frac{\\operatorname{Cov}(e^U,U)}{\\operatorname{Var}(U)}=6(3-e)\\approx ${fmt(sim.optC, 3)}$`,
+              `理论方差缩减比：$\\frac{\\operatorname{Var}(\\hat{I}_{\\mathrm{MC}})}{\\operatorname{Var}(\\hat{I}_{\\mathrm{CV}})} = ${fmt(sim.vrfTheory, 1)}\\times,\\qquad \\text{RMSE}_{\\mathrm{MC}}=${fmt(sim.crudeRmse[mcLevel], 4)},\\quad \\text{RMSE}_{\\mathrm{CV}}=${fmt(sim.cvRmse[mcLevel], 4)}$`,
+            ]
+      }
+      controls={
+        <>
+          {mode === 'bl' ? (
+            <label className="lab-slider">
+              <div className="lab-slider__top">
+                <span>奇异摄动小参数 ε</span>
+                <span className="lab-slider__val">ε = {fmt(eps, 3)}</span>
+              </div>
+              <input type="range" min={0.005} max={0.15} step={0.005} value={eps} onChange={(e) => setEps(Number(e.target.value))} />
+            </label>
+          ) : (
+            <>
+              <label className="lab-slider">
+                <div className="lab-slider__top">
+                  <span>蒙特卡洛样本量 N</span>
+                  <span className="lab-slider__val">N = {sim.curN}</span>
+                </div>
+                <input type="range" min={0} max={MC_NS.length - 1} step={1} value={mcLevel} onChange={(e) => setMcLevel(Number(e.target.value))} />
+              </label>
+              <label className="lab-slider">
+                <div className="lab-slider__top">
+                  <span>控制变量权重 c（最优 1.69）</span>
+                  <span className="lab-slider__val">c = {fmt(ctrlC, 1)}</span>
+                </div>
+                <input type="range" min={0} max={3.0} step={0.1} value={ctrlC} onChange={(e) => setCtrlC(Number(e.target.value))} />
+              </label>
+            </>
+          )}
+          <div className="btn-group" style={{ alignItems: 'center' }}>
+            <button
+              type="button"
+              className={`btn btn--xs ${mode === 'bl' ? 'btn--primary' : 'btn--secondary'}`}
+              onClick={() => setMode('bl')}
+            >
+              边界层匹配渐近
+            </button>
+            <button
+              type="button"
+              className={`btn btn--xs ${mode === 'mc' ? 'btn--primary' : 'btn--secondary'}`}
+              onClick={() => setMode('mc')}
+            >
+              控制变量 MC 减方差
+            </button>
+          </div>
+        </>
+      }
+    >
+      <svg viewBox="0 0 680 310" width="680" height="310" role="img" aria-label="边界层匹配渐近与控制变量蒙特卡洛对比图">
+        <rect x="0" y="0" width="680" height="310" fill={PALETTE.bg} />
+        {/* Left Panel */}
+        <rect x="12" y="12" width="322" height="286" fill={PALETTE.panel} stroke={PALETTE.border} strokeWidth="1" />
+        <line x1={L.x0} y1={L.y0} x2={L.x0} y2={L.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        <line x1={L.x0} y1={L.y1} x2={L.x1} y2={L.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        {mode === 'bl' ? (
+          <>
+            <text x="24" y="27" fontSize="11.5" fontWeight="700" fill={PALETTE.ink}>
+              精确解（蓝）、一致解（红）与外解（绿虚）
+            </text>
+            {/* Shaded O(eps) boundary layer band [0, 3*eps] */}
+            <rect
+              x={mapX(0)}
+              y={L.y0}
+              width={Math.max(4, mapX(Math.min(1, 3 * eps)) - mapX(0))}
+              height={L.y1 - L.y0}
+              fill={PALETTE.amber}
+              fillOpacity="0.16"
+            />
+            {[0, 0.5, 1].map((v) => (
+              <text key={v} x={mapX(v)} y={L.y1 + 13} textAnchor="middle" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                {v}
+              </text>
+            ))}
+            {[0, 1, 2, 2.72].map((v) => (
+              <text key={v} x={L.x0 - 5} y={mapY(v) + 3} textAnchor="end" fontSize="9.2" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                {v > 2.5 ? 'e' : v}
+              </text>
+            ))}
+            <path d={outerPath} fill="none" stroke={PALETTE.green} strokeWidth="1.9" strokeDasharray="5 3" />
+            <path d={exactPath} fill="none" stroke={PALETTE.blue} strokeWidth="2.4" />
+            <path d={unifPath} fill="none" stroke={PALETTE.red} strokeWidth="2.0" strokeDasharray="6 2.5" />
+            <text x={L.x1 - 4} y={L.y0 + 14} textAnchor="end" fontSize="9.2" fontWeight="700" fill={PALETTE.amber}>
+              阴影区宽度 = 3ε
+            </text>
+          </>
+        ) : (
+          <>
+            <text x="24" y="27" fontSize="11.5" fontWeight="700" fill={PALETTE.ink}>
+              24 次独立抽样估计分布（N={sim.curN}，真值 e−1）
+            </text>
+            <line x1={L.x0} y1={mapMcVal(sim.exactInt)} x2={L.x1} y2={mapMcVal(sim.exactInt)} stroke={PALETTE.green} strokeDasharray="5 3" strokeWidth="1.6" />
+            {[1.6, 1.72, 1.85].map((v) => (
+              <text key={v} x={L.x0 - 4} y={mapMcVal(v) + 3} textAnchor="end" fontSize="9" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                {v.toFixed(2)}
+              </text>
+            ))}
+            {/* Crude MC column */}
+            {sim.curCrudeTrials.map((est, i) => {
+              const cx = 112 + ((i % 6) - 2.5) * 9;
+              return <circle key={`c-${i}`} cx={cx} cy={mapMcVal(est)} r="2.7" fill={PALETTE.red} fillOpacity="0.72" />;
+            })}
+            {/* Error bar +/- 1 RMSE for Crude MC */}
+            <line
+              x1="154"
+              y1={mapMcVal(sim.exactInt + sim.crudeRmse[mcLevel])}
+              x2="154"
+              y2={mapMcVal(sim.exactInt - sim.crudeRmse[mcLevel])}
+              stroke={PALETTE.red}
+              strokeWidth="2.4"
+            />
+            <line x1="147" y1={mapMcVal(sim.exactInt + sim.crudeRmse[mcLevel])} x2="161" y2={mapMcVal(sim.exactInt + sim.crudeRmse[mcLevel])} stroke={PALETTE.red} strokeWidth="2" />
+            <line x1="147" y1={mapMcVal(sim.exactInt - sim.crudeRmse[mcLevel])} x2="161" y2={mapMcVal(sim.exactInt - sim.crudeRmse[mcLevel])} stroke={PALETTE.red} strokeWidth="2" />
+
+            {/* Control Variate MC column */}
+            {sim.curCvTrials.map((est, i) => {
+              const cx = 236 + ((i % 6) - 2.5) * 9;
+              return <circle key={`v-${i}`} cx={cx} cy={mapMcVal(est)} r="2.7" fill={PALETTE.blue} fillOpacity="0.82" />;
+            })}
+            <line
+              x1="278"
+              y1={mapMcVal(sim.exactInt + sim.cvRmse[mcLevel])}
+              x2="278"
+              y2={mapMcVal(sim.exactInt - sim.cvRmse[mcLevel])}
+              stroke={PALETTE.blue}
+              strokeWidth="2.4"
+            />
+            <line x1="271" y1={mapMcVal(sim.exactInt + sim.cvRmse[mcLevel])} x2="285" y2={mapMcVal(sim.exactInt + sim.cvRmse[mcLevel])} stroke={PALETTE.blue} strokeWidth="2" />
+            <line x1="271" y1={mapMcVal(sim.exactInt - sim.cvRmse[mcLevel])} x2="285" y2={mapMcVal(sim.exactInt - sim.cvRmse[mcLevel])} stroke={PALETTE.blue} strokeWidth="2" />
+
+            <text x="122" y={L.y1 + 14} textAnchor="middle" fontSize="9.8" fontWeight="700" fill={PALETTE.red}>
+              普通 MC
+            </text>
+            <text x="246" y={L.y1 + 14} textAnchor="middle" fontSize="9.8" fontWeight="700" fill={PALETTE.blue}>
+              控制变量 CV
+            </text>
+          </>
+        )}
+
+        {/* Right Panel */}
+        <rect x="346" y="12" width="322" height="286" fill={PALETTE.panel} stroke={PALETTE.border} strokeWidth="1" />
+        <line x1={R.x0} y1={R.y0} x2={R.x0} y2={R.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        <line x1={R.x0} y1={R.y1} x2={R.x1} y2={R.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        {mode === 'bl' ? (
+          <>
+            <text x="358" y="27" fontSize="11.5" fontWeight="700" fill={PALETTE.ink}>
+              内层拉伸坐标 X = x/ε ∈ [0, 6] 放大视图
+            </text>
+            <line x1={R.x0} y1={mapInnerY(Math.E)} x2={R.x1} y2={mapInnerY(Math.E)} stroke={PALETTE.green} strokeDasharray="4 3" strokeWidth="1.4" />
+            {[0, 2, 4, 6].map((X) => (
+              <text key={X} x={mapInnerX(X)} y={R.y1 + 13} textAnchor="middle" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                X={X}
+              </text>
+            ))}
+            {[0, 1, 2, 2.72].map((v) => (
+              <text key={v} x={R.x0 - 5} y={mapInnerY(v) + 3} textAnchor="end" fontSize="9.2" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                {v > 2.5 ? 'e' : v}
+              </text>
+            ))}
+            <path d={innerExPath} fill="none" stroke={PALETTE.blue} strokeWidth="2.4" />
+            <path d={innerLeadPath} fill="none" stroke={PALETTE.red} strokeWidth="2.0" strokeDasharray="5 3" />
+            <text x={R.x1 - 4} y={R.y1 - 24} textAnchor="end" fontSize="9.5" fontWeight="700" fill={PALETTE.blue}>
+              — 精确解 y(εX)
+            </text>
+            <text x={R.x1 - 4} y={R.y1 - 10} textAnchor="end" fontSize="9.5" fontWeight="700" fill={PALETTE.red}>
+              -- 首阶内解 e(1−e⁻ˣ)
+            </text>
+          </>
+        ) : (
+          <>
+            <text x="358" y="27" fontSize="11.5" fontWeight="700" fill={PALETTE.ink}>
+              双对数 RMSE 随样本量 N 衰减（斜率 −1/2）
+            </text>
+            {[-1, -2, -3].map((lv) => {
+              const y = mapLogRmse(Math.pow(10, lv));
+              return (
+                <g key={lv}>
+                  <line x1={R.x0} y1={y} x2={R.x1} y2={y} stroke={PALETTE.grid} />
+                  <text x={R.x0 - 6} y={y + 3} textAnchor="end" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                    10^{lv}
+                  </text>
+                </g>
+              );
+            })}
+            {[16, 128, 1024].map((n) => (
+              <text key={n} x={mapLogN(n)} y={R.y1 + 13} textAnchor="middle" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                {n}
+              </text>
+            ))}
+            <line x1={mapLogN(sim.curN)} y1={R.y0} x2={mapLogN(sim.curN)} y2={R.y1} stroke={PALETTE.amber} strokeDasharray="3 3" strokeWidth="1.4" />
+            <path d={refHalfPath} fill="none" stroke={PALETTE.amber} strokeWidth="1.5" strokeDasharray="4 3" />
+            <path d={crudeRmsePath} fill="none" stroke={PALETTE.red} strokeWidth="2.3" />
+            <path d={cvRmsePath} fill="none" stroke={PALETTE.blue} strokeWidth="2.4" />
+            <text x={R.x1 - 4} y={R.y0 + 13} textAnchor="end" fontSize="9.5" fontWeight="700" fill={PALETTE.red}>
+              — 普通 MC
+            </text>
+            <text x={R.x1 - 4} y={R.y0 + 26} textAnchor="end" fontSize="9.5" fontWeight="700" fill={PALETTE.blue}>
+              — 控制变量 CV
+            </text>
+            <text x={R.x1 - 4} y={R.y0 + 39} textAnchor="end" fontSize="9.5" fontWeight="700" fill={PALETTE.amber}>
+              -- 参考斜率 N⁻¹/²
+            </text>
+          </>
+        )}
+      </svg>
+    </LabShell>
+  );
+}
+
 export const YAU_LABS_PART2: Record<string, ComponentType<LabWidgetProps>> = {
   'acm-stiff-ode': AcmStiffOdeLab,
+  'acm-symplectic-ode': AcmSymplecticOdeLab,
   'acm-cfl-pde': AcmCflPdeLab,
+  'acm-fem-galerkin': AcmFemGalerkinLab,
   'acm-kkt-cvx': AcmKktCvxLab,
+  'acm-asymptotic-mc': AcmAsymptoticMcLab,
 };

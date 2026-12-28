@@ -214,7 +214,7 @@
         "acm-p-2",
         "acm-phd-ch1"
       ],
-      "diagramType": "acm-runge"
+      "diagramType": "acm-fft-aliasing"
     },
     {
       "id": "kc-ch2-1",
@@ -322,7 +322,7 @@
         "acm-p-11",
         "acm-phd-ch2"
       ],
-      "diagramType": "acm-newton"
+      "diagramType": "acm-bfgs-steepest"
     },
     {
       "id": "kc-ch3-1",
@@ -420,7 +420,7 @@
       "linkedProblems": [
         "acm-p-5"
       ],
-      "diagramType": "acm-svd-cg"
+      "diagramType": "acm-qr-householder"
     },
     {
       "id": "kc-ch3-3",
@@ -542,7 +542,7 @@
         "acm-p-7",
         "acm-p-8"
       ],
-      "diagramType": "acm-stiff-ode"
+      "diagramType": "acm-symplectic-ode"
     },
     {
       "id": "kc-ch4-3",
@@ -663,7 +663,7 @@
       "linkedProblems": [
         "acm-p-9"
       ],
-      "diagramType": "acm-cfl-pde"
+      "diagramType": "acm-fem-galerkin"
     },
     {
       "id": "kc-ch5-3",
@@ -713,7 +713,7 @@
         "acm-p-9",
         "acm-phd-ch5"
       ],
-      "diagramType": "acm-cfl-pde"
+      "diagramType": "acm-fem-galerkin"
     },
     {
       "id": "kc-ch6-1",
@@ -758,7 +758,7 @@
       "pptPriority": {
         "source": "09_subgradients_slides.pdf",
         "points": [
-          "Log-Sum-Exp $\\operatorname{lse}(z)=\\log\\sum e^{z_i}$ 的共轭为单纯形负熵 $\\sum y_i\\log y_i$，双共轭 $\\operatorname{lse}^{**}=\\operatorname{lse}$ 立即导出 Softmax 变分原理（2025 Team P2）",
+          "Log-Sum-Exp $\\operatorname{lse}(z)=\\log\\sum e^{z_i}$ 的共轭为单纯形负熵 $\\sum y_i\\log y_i$，双共轭 $\\operatorname{lse}^{\\ast\\ast}=\\operatorname{lse}$ 立即导出 Softmax 变分原理（2025 Team P2）",
           "次微分运算法则（2026 P6）：$f(x)=\\max_i x_i$ 在原点次微分为概率单纯形 $\\Delta_{n-1}$；示性函数 $\\delta_{\\mathbb{R}_+^n}$ 在原点次微分为法锥 $-\\mathbb{R}_+^n$，相加得 $\\partial g(0)=\\Delta_{n-1}-\\mathbb{R}_+^n$",
           "近端算子 $\\operatorname{prox}_{\\alpha\\|\\cdot\\|_1}$ 为逐分量软阈值，$\\operatorname{prox}_{\\alpha\\|\\cdot\\|_2}$ 为向量块软阈值，且满足神奇复合恒等式 $\\operatorname{prox}_{f+g}=\\operatorname{prox}_g\\circ\\operatorname{prox}_f$（2025 Overall P1）"
         ],
@@ -848,7 +848,7 @@
         "acm-p-12",
         "acm-phd-ch6"
       ],
-      "diagramType": "acm-kkt-cvx"
+      "diagramType": "acm-asymptotic-mc"
     }
   ],
   "problems": [
@@ -902,7 +902,7 @@
           "title": "Step 1 · 归纳证明 $T_n(x)$ 的次数、首项系数与极值点",
           "citations": [],
           "teacherWalkthrough": "令 $\\theta=\\arccos x\\in[0,\\pi]$，有 $T_0(x)=1, T_1(x)=x$。由和差化积得三项递推 $T_{n+1}(x)=2xT_n(x)-T_{n-1}(x)$。归纳立得 $\\deg T_n=n$ 且 $n\\ge 1$ 时首项系数为 $2^{n-1}$。在 $x_k=\\cos(k\\pi/n)$ 处，$T_n(x_k)=\\cos(k\\pi)=(-1)^k$，而 $|T_n(x)|\\le 1$，故 $x_0,\\dots,x_n$ 为全部极值点。",
-          "marginNote": "注意 $n=0$ 首项系数为 $1$，归纳起点应从 $n=1$ 核验。"
+          "marginNote": "注意 $n=0$ 首项系数为 $1$，归纳起点应从 $n=1$ 验证。"
         },
         {
           "kind": "derivation",
@@ -1114,9 +1114,9 @@
         },
         {
           "kind": "derivation",
-          "title": "Step 3 · 逐阶消元锁定 $\\alpha=1, \\beta=\\frac{1}{2}$ 并核验最高阶为 3",
+          "title": "Step 3 · 逐阶消元锁定 $\\alpha=1, \\beta=\\frac{1}{2}$ 并验证最高阶为 3",
           "citations": [],
-          "teacherWalkthrough": "计算比值 $f(x_k)/f'(\\xi+\\delta_k)$ 乘以 $\\alpha$ 并代入 $e_{k+1}=e_k-\\alpha\\frac{f}{f'}$：$$e_{k+1} = (1-\\alpha)e_k + \\alpha(2-2\\beta-1)c_2 e_k^2 + \\mathcal{O}(e_k^3)$$要消去一阶项必取 $\\alpha=1$；要对一般函数（任意 $c_2\\ne 0$）消去二阶项 $c_2(1-2\\beta)e_k^2$ 必取 $\\beta=\\frac{1}{2}$。代回 $\\alpha=1,\\beta=\\frac{1}{2}$ 核验三阶项系数：$$e_{k+1} = \\left(c_2^2 - \\frac{1}{4}c_3\\right)e_k^3 + \\mathcal{O}(e_k^4)$$对一般光滑函数 $c_2^2-\\frac{1}{4}c_3\\not\\equiv 0$，故最高收敛阶为 **3 阶**（中点牛顿法）。",
+          "teacherWalkthrough": "计算比值 $f(x_k)/f'(\\xi+\\delta_k)$ 乘以 $\\alpha$ 并代入 $e_{k+1}=e_k-\\alpha\\frac{f}{f'}$：$$e_{k+1} = (1-\\alpha)e_k + \\alpha(2-2\\beta-1)c_2 e_k^2 + \\mathcal{O}(e_k^3)$$要消去一阶项必取 $\\alpha=1$；要对一般函数（任意 $c_2\\ne 0$）消去二阶项 $c_2(1-2\\beta)e_k^2$ 必取 $\\beta=\\frac{1}{2}$。代回 $\\alpha=1,\\beta=\\frac{1}{2}$ 验证三阶项系数：$$e_{k+1} = \\left(c_2^2 - \\frac{1}{4}c_3\\right)e_k^3 + \\mathcal{O}(e_k^4)$$对一般光滑函数 $c_2^2-\\frac{1}{4}c_3\\not\\equiv 0$，故最高收敛阶为 **3 阶**（中点牛顿法）。",
           "marginNote": "几何意义：在区间 $[x_k, x_k^{\text{Newton}}]$ 中点处求切线斜率，对应隐式中点积分的思想！"
         }
       ],
@@ -1191,7 +1191,7 @@
           "title": "Step 1 · 验证同一不动点",
           "citations": [],
           "teacherWalkthrough": "由原不动点关系 $x_\\infty=f(x_\\infty,y_\\infty)$ 与 $y_\\infty=g(x_\\infty,y_\\infty)$，代入新映射 $\\tilde{H}(x,y)=(f(x,y),g(f(x,y),y))^T$ 得 $g(f(x_\\infty,y_\\infty),y_\\infty)=g(x_\\infty,y_\\infty)=y_\\infty$，故 $(x_\\infty,y_\\infty)$ 仍为新迭代的不动点。",
-          "marginNote": "先核验不动点相同，避免遗漏题目第一问要求。"
+          "marginNote": "先检验不动点相同，避免遗漏题目第一问要求。"
         },
         {
           "kind": "derivation",
@@ -1252,7 +1252,7 @@
       "type": "comprehensive",
       "typeLabel": "特征值·带位移 QR 迭代",
       "pptRef": "05_Fall_18.335_Lecture11.pdf",
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "title": "2026 半决赛第 4 题：带位移 QR 迭代的唯一性、相似不变性、精确位移一步降阶与幂乘积分解",
       "stem": "设 $A\\in\\mathbb{R}^{N\\times N}$ 可逆，带位移 QR 迭代定义为 $A_0=A$，$A_n-\\sigma_n I_N = Q_n R_n$，$A_{n+1}=R_n Q_n + \\sigma_n I_N$（$Q_n$ 正交，$R_n$ 上三角且对角元全正）。(a) 证明若无任何 $\\sigma_n$ 是 $A$ 的特征值，则序列唯一存在且 $A_{n+1}=Q_n^T A_n Q_n = R_n A_n R_n^{-1}$；(b) 对特征值为 $\\lambda_1,\\lambda_2$ 的实对称 $2\\times 2$ 矩阵取 $\\sigma_0=\\lambda_1$，求 $A_1$；(c) 记 $\\hat{Q}_n=Q_0\\cdots Q_{n-1},\\;\\hat{R}_n=R_{n-1}\\cdots R_0$，证明 $\\hat{Q}_{k+1}\\hat{R}_{k+1}=\\prod_{i=0}^k(A-\\sigma_i I_N)$。",
       "triggers": [
@@ -1663,7 +1663,7 @@
       "type": "comprehensive",
       "typeLabel": "PDE·P1-FEM 全离散",
       "pptRef": "06_chap3.pdf",
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "title": "2026 半决赛第 1 题：对流扩散方程 P1 有限元 + 隐式欧拉全离散格式、一致 $L^2$ 稳定与线性系统",
       "stem": "考虑一维对流扩散方程 $\\alpha\\partial_t u + \\beta\\partial_x u - \\gamma\\partial_{xx}u = f(x)$，$(t,x)\\in(0,T)\\times(0,1)$，初值 $u(0,x)=0$，齐次 Dirichlet 边界 $u(t,0)=u(t,1)=0$（$\\alpha,\\gamma>0,\\;\\beta\\in\\mathbb{R},\\;f\\in L^2(0,1)$）。在均匀网格 $h=1/(N+1)$ 上：(a) 写出 P1 Lagrange 有限元 + 隐式欧拉全离散变分格式；(b) 证明存在与 $h,\\tau,n$ 无关的常数 $C>0$ 使 $\\|u_h^n\\|_{L^2}\\le C\\|f\\|_{L^2}$；(c) 写出节点向量 $U^i=(U_1^i,\\dots,U_N^i)^T$ 满足的显式代数线性方程组。",
       "triggers": [
@@ -1720,7 +1720,7 @@
           "title": "Step 3 · 组装三对角质量、刚度与对流矩阵",
           "citations": [],
           "teacherWalkthrough": "对内部帽函数 $\\varphi_i$（支撑 $[x_{i-1},x_{i+1}]$），直接逐单元积分得三个 $N\\times N$ 三对角矩阵：质量阵 $M_{ij}=(\\varphi_j,\\varphi_i)$ 为 $\\frac{h}{6}\\operatorname{tridiag}(1,4,1)$；刚度阵 $K_{ij}=(\\varphi_j',\\varphi_i')$ 为 $\\frac{1}{h}\\operatorname{tridiag}(-1,2,-1)$；对流阵 $C_{ij}=(\\varphi_j',\\varphi_i)$ 为 $\\frac{1}{2}\\operatorname{tridiag}(-1,0,1)$（注意 $C^T=-C$ 反对称！）；右端向量 $F_i=\\int_{x_{i-1}}^{x_{i+1}}f(x)\\varphi_i(x)\\,\\mathrm{d}x$。于是代数方程组为：$$\\left(\\frac{\\alpha}{\\tau}M + \\beta C + \\gamma K\\right)U^i = \\frac{\\alpha}{\\tau}M U^{i-1} + F, \\qquad U^0 = 0$$",
-          "marginNote": "核验对流阵符号：$C_{i,i+1}=\\int_{x_i}^{x_{i+1}}(+1/h)\\varphi_i\\,\\mathrm{d}x = +\\frac{1}{2}$，$C_{i,i-1}=-\\frac{1}{2}$，故 $C=\\frac{1}{2}\\operatorname{tridiag}(-1,0,1)$。"
+          "marginNote": "验证对流阵符号：$C_{i,i+1}=\\int_{x_i}^{x_{i+1}}(+1/h)\\varphi_i\\,\\mathrm{d}x = +\\frac{1}{2}$，$C_{i,i-1}=-\\frac{1}{2}$，故 $C=\\frac{1}{2}\\operatorname{tridiag}(-1,0,1)$。"
         }
       ],
       "annotationBundle": [
@@ -1871,7 +1871,7 @@
       "type": "comprehensive",
       "typeLabel": "变分优化·Fréchet 牛顿与 BFGS",
       "pptRef": "09_bv_cvxslides.pdf",
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-bfgs-steepest",
       "title": "2026 半决赛第 2 题：Sobolev 空间非线性泛函的 Fréchet 导数、牛顿二次收敛与 BFGS 良定性",
       "stem": "设 $\\Omega\\subset\\mathbb{R}^d\\;(d\\le 3)$ 为有界区域，$J(u)=\\int_\\Omega\\left(\\frac{1}{2}|\\nabla u|^2+\\frac{1}{4}u^4-fu\\right)\\mathrm{d}x$ 定义在 $H_0^1(\\Omega)$ 上（$f\\in L^2(\\Omega)$）。(a) 计算一阶与二阶 Fréchet 导数并证 $J$ 严格凸；(b) 写出求极小点 $u^*$ 的牛顿法并证明局部二次收敛 $\\|u_{k+1}-u^*\\|_{H^1}\\le C\\|u_k-u^*\\|_{H^1}^2$；(c) 假定 $B_k$ 正定，证明函数空间 BFGS 拟牛顿更新良定且保持正定。",
       "triggers": [
@@ -1928,7 +1928,7 @@
           "title": "Step 3 · 证明 BFGS 更新良定且保持严格正定",
           "citations": [],
           "teacherWalkthrough": "设 $s_k=u_{k+1}-u_k\\ne 0$，$y_k=\\nabla J(u_{k+1})-\\nabla J(u_k)$。因 $B_k$ 正定，首分母 $\\langle B_k s_k, s_k\\rangle > 0$。由 $J$ 强凸（或微积分基本定理）：$$\\langle y_k, s_k\\rangle = \\int_0^1 \\langle\\nabla^2 J(u_k+t s_k)s_k, s_k\\rangle\\,\\mathrm{d}t \\ge \\alpha\\|s_k\\|_{H^1}^2 > 0$$故两项分母均严格正，更新算子 $B_{k+1}$ 良定!进一步验正定性：对任意 $v\\ne 0$，$$\\langle B_{k+1}v, v\\rangle = \\underbrace{\\langle B_k v, v\\rangle - \\frac{\\langle B_k s_k, v\\rangle^2}{\\langle B_k s_k, s_k\\rangle}}_{\\ge 0\\text{（关于 }B_k\\text{-内积的 Cauchy-Schwarz）}} + \\frac{\\langle y_k, v\\rangle^2}{\\langle y_k, s_k\\rangle} \\ge 0$$若取等，必同时有 $v=\\lambda s_k$（Cauchy-Schwarz 取等）与 $\\langle y_k, v\\rangle = \\lambda\\langle y_k,s_k\\rangle=0$，因 $\\langle y_k,s_k\\rangle>0$ 迫使 $\\lambda=0\\Rightarrow v=0$，故 $B_{k+1}$ 严格正定！",
-          "marginNote": "把保正定性也一并证出，使整个 BFGS 迭代递归良定性形成逻辑闭环。"
+          "marginNote": "把保正定性也一并证出，使整个 BFGS 迭代递归良定性形成完整递归证明。"
         }
       ],
       "annotationBundle": [
@@ -1986,7 +1986,7 @@
       "pptRef": "09_bv_cvxslides.pdf",
       "diagramType": "acm-kkt-cvx",
       "title": "2025 总决赛团体第 2 题：Log-Sum-Exp 凸性、Fenchel-Legendre 负熵共轭与 Softmax 变分原理",
-      "stem": "对 $z\\in\\mathbb{R}^K$ 定义 $\\operatorname{lse}(z)=\\log\\sum_{i=1}^K e^{z_i}$ 与概率单纯形 $S^{K-1}=\\{p\\in\\mathbb{R}^K:p_i\\ge 0,\\;\\sum_i p_i=1\\}$。(a) 证明 $\\operatorname{lse}(z)$ 是凸函数；(b) 求其 Fenchel-Legendre 共轭 $\\operatorname{lse}^*(y)$ 为 $S^{K-1}$ 上的负熵 $\\sum y_i\\log y_i$（外部 $+\\infty$）；(c) 导出双共轭 $\\operatorname{lse}^{**}=\\operatorname{lse}$；(d) 证明 $\\operatorname{softmax}(z)=\\arg\\max_{p\\in S^{K-1}}(z\\cdot p - p\\cdot\\log p)$。",
+      "stem": "对 $z\\in\\mathbb{R}^K$ 定义 $\\operatorname{lse}(z)=\\log\\sum_{i=1}^K e^{z_i}$ 与概率单纯形 $S^{K-1}=\\{p\\in\\mathbb{R}^K:p_i\\ge 0,\\;\\sum_i p_i=1\\}$。(a) 证明 $\\operatorname{lse}(z)$ 是凸函数；(b) 求其 Fenchel-Legendre 共轭 $\\operatorname{lse}^*(y)$ 为 $S^{K-1}$ 上的负熵 $\\sum y_i\\log y_i$（外部 $+\\infty$）；(c) 导出双共轭 $\\operatorname{lse}^{\\ast\\ast}=\\operatorname{lse}$；(d) 证明 $\\operatorname{softmax}(z)=\\arg\\max_{p\\in S^{K-1}}(z\\cdot p - p\\cdot\\log p)$。",
       "triggers": [
         {
           "stemClause": "prove lse(z) is convex & compute Fenchel-Legendre conjugate lse*(y)",
@@ -2022,9 +2022,9 @@
         },
         {
           "kind": "derivation",
-          "title": "Step 3 · 直接验证双共轭 $\\operatorname{lse}^{**}=\\operatorname{lse}$ 与 Softmax 变分刻画",
+          "title": "Step 3 · 直接验证双共轭 $\\operatorname{lse}^{\\ast\\ast}=\\operatorname{lse}$ 与 Softmax 变分刻画",
           "citations": [],
-          "teacherWalkthrough": "计算双共轭：$$\\operatorname{lse}^{**}(z) = \\sup_{p\\in S^{K-1}}\\left(z\\cdot p - \\sum_{i=1}^K p_i\\log p_i\\right)$$引入相对熵（KL 散度）与 $q=\\operatorname{softmax}(z)$：$$z\\cdot p - \\sum_{i=1}^K p_i\\log p_i = \\sum_{i=1}^K p_i\\log\\frac{e^{z_i}}{p_i} = \\log\\sum_{j=1}^K e^{z_j} - \\sum_{i=1}^K p_i\\log\\frac{p_i}{q_i} = \\operatorname{lse}(z) - D_{\\text{KL}}(p\\|q)$$由 Gibbs 不等式 $D_{\\text{KL}}(p\\|q)\\ge 0$ 且当且仅当 $p=q=\\operatorname{softmax}(z)$ 时取等，同时一口气证完 (c) $\\operatorname{lse}^{**}(z)=\\operatorname{lse}(z)$ 与 (d) $\\operatorname{softmax}(z)=\\arg\\max_{p\\in S^{K-1}}(z\\cdot p - p\\cdot\\log p)$！",
+          "teacherWalkthrough": "计算双共轭：$$\\operatorname{lse}^{\\ast\\ast}(z) = \\sup_{p\\in S^{K-1}}\\left(z\\cdot p - \\sum_{i=1}^K p_i\\log p_i\\right)$$引入相对熵（KL 散度）与 $q=\\operatorname{softmax}(z)$：$$z\\cdot p - \\sum_{i=1}^K p_i\\log p_i = \\sum_{i=1}^K p_i\\log\\frac{e^{z_i}}{p_i} = \\log\\sum_{j=1}^K e^{z_j} - \\sum_{i=1}^K p_i\\log\\frac{p_i}{q_i} = \\operatorname{lse}(z) - D_{\\text{KL}}(p\\|q)$$由 Gibbs 不等式 $D_{\\text{KL}}(p\\|q)\\ge 0$ 且当且仅当 $p=q=\\operatorname{softmax}(z)$ 时取等，同时一口气证完 (c) $\\operatorname{lse}^{\\ast\\ast}(z)=\\operatorname{lse}(z)$ 与 (d) $\\operatorname{softmax}(z)=\\arg\\max_{p\\in S^{K-1}}(z\\cdot p - p\\cdot\\log p)$！",
           "marginNote": "用 KL 散度恒等式一步同时证明 (c) 和 (d)，简洁优雅且无任何求导边界漏洞。"
         }
       ],
@@ -2035,10 +2035,10 @@
           "locationLabel": "CH6 核心破题点",
           "corpusId": "tb-0012",
           "searchPrefix": "3.3 The conjugate function 91 f(x) (0, −f ∗(y))",
-          "note": "恒等式 $z\\cdot p - p\\cdot\\log p = \\operatorname{lse}(z) - D_{\\text{KL}}(p\\|\\operatorname{softmax}(z))$ 一步打通共轭与 Softmax 变分原理。"
+          "note": "恒等式 $z\\cdot p - p\\cdot\\log p = \\operatorname{lse}(z) - D_{\\text{KL}}(p\\|\\operatorname{softmax}(z))$ 一步连通共轭与 Softmax 变分原理。"
         }
       ],
-      "examReadyAnswer": "口试四步走：① $\\nabla^2\\operatorname{lse}=\\operatorname{diag}(p)-pp^T$ 是随机变量方差阵故半正定；② 分类讨论 $y_j<0$、$\\sum y_i\\ne 1$ 与 $y\\in S^{K-1}$（含 $y_i=0$ 边界）得负熵共轭；③ 用 $z\\cdot p - p\\cdot\\log p = \\operatorname{lse}(z)-D_{\\text{KL}}(p\\|q)$ 同步证出 $\\operatorname{lse}^{**}=\\operatorname{lse}$ 与唯一极大点 $q=\\operatorname{softmax}(z)$。",
+      "examReadyAnswer": "口试四步走：① $\\nabla^2\\operatorname{lse}=\\operatorname{diag}(p)-pp^T$ 是随机变量方差阵故半正定；② 分类讨论 $y_j<0$、$\\sum y_i\\ne 1$ 与 $y\\in S^{K-1}$（含 $y_i=0$ 边界）得负熵共轭；③ 用 $z\\cdot p - p\\cdot\\log p = \\operatorname{lse}(z)-D_{\\text{KL}}(p\\|q)$ 同步证出 $\\operatorname{lse}^{\\ast\\ast}=\\operatorname{lse}$ 与唯一极大点 $q=\\operatorname{softmax}(z)$。",
       "textbookRefs": [
         {
           "bookTitle": "Boyd & Vandenberghe《凸优化》",
@@ -2072,7 +2072,7 @@
       "type": "comprehensive",
       "typeLabel": "谱逼近·Bernstein椭圆",
       "pptRef": "03_notes.pdf",
-      "diagramType": "acm-runge",
+      "diagramType": "acm-fft-aliasing",
       "title": "博士资格考精讲 CH1：Bernstein 椭圆解析收敛率与第二类重心 Chebyshev 插值稳定性",
       "stem": "(a) 设 $f$ 在 $[-1,1]$ 上解析且可解析延拓至焦点为 $\\pm 1$、半轴之和为 $\\rho>1$ 的开 Bernstein 椭圆 $E_\\rho$ 内并满足 $|f(w)|\\le M$，借 Joukowsky 映射 $w=\\frac{1}{2}(z+z^{-1})$ 与 Cauchy 围道移位证明 Chebyshev 系数衰减 $|a_k|\\le 2M\\rho^{-k}$（$k\\ge 1$），进而导出 Chebyshev–Lobatto 插值一致误差上界 $\\|f-p_n\\|_\\infty \\le \\frac{4M\\rho^{-n}}{\\rho-1}$；(b) 导出 Chebyshev–Lobatto 节点 $x_j=\\cos(j\\pi/n)$ 的第二类重心插值简化权重 $w_j=(-1)^j\\delta_j$，并说明其在双精度浮点下高次稳定求值的机理（Higham 2004）。",
       "triggers": [
@@ -2200,7 +2200,7 @@
       "type": "comprehensive",
       "typeLabel": "自协调·内点法复杂度",
       "pptRef": "04_MIT10_34F15_Lec01.pdf",
-      "diagramType": "acm-newton",
+      "diagramType": "acm-bfgs-steepest",
       "title": "研究级超纲精讲 CH2：自协调障碍函数、牛顿减量二次收缩与路径跟踪内点法复杂度",
       "stem": "设 $F:\\operatorname{int}(Q)\\to\\mathbb{R}$ 为标准 $\\nu$-自协调障碍函数，满足 $|D^3 F(x)[h,h,h]|\\le 2(D^2 F(x)[h,h])^{3/2}$ 与 $\\|\\nabla F(x)\\|_x^*\\le\\sqrt{\\nu}$。(a) 证明自协调性与牛顿减量 $\\lambda(f,x)=(\\nabla f(x)^T\\nabla^2 f(x)^{-1}\\nabla f(x))^{1/2}$ 的仿射不变性，并导出单位开 Dikin 椭球 $W_1(x)\\subset\\operatorname{int}(Q)$ 上的 Hessian 夹逼不等式 $(1-r)^2\\nabla^2 f(x)\\preceq\\nabla^2 f(y)\\preceq (1-r)^{-2}\\nabla^2 f(x)$；(b) 证明当 $\\lambda(f,x)<1$ 时纯牛顿步 $x_+$ 保持可行且满足二次收缩 $\\lambda(f,x_+)\\le\\frac{\\lambda^2}{(1-\\lambda)^2}$；(c) 对中心路径 $f_t(x)=tc^Tx+F(x)$ 证明对偶间隙界 $c^Tx^*(t)-c^Tx^*\\le\\nu/t$ 与短步路径跟踪多项式复杂度 $O(\\sqrt{\\nu}\\ln(\\nu/\\varepsilon))$。",
       "triggers": [
@@ -2456,7 +2456,7 @@
       "type": "comprehensive",
       "typeLabel": "辛积分·后向误差分析",
       "pptRef": "06_chap2.pdf",
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-symplectic-ode",
       "title": "博士资格考精讲 CH4：辛 Störmer–Verlet 后向误差分析与修正哈密顿量指数级长时守恒",
       "stem": "考虑可分哈密顿系统 $H(q,p)=T(p)+V(q)$，满足 $\\dot{z}=J^{-1}\\nabla H(z)$。\n(a) 证明 $s$-级 Runge–Kutta 方法保辛（$\\Phi_h'^T J\\Phi_h'=J$）的代数判据 $M_{ij}=b_i a_{ij}+b_j a_{ji}-b_i b_j=0$，并说明任何显式 RK 均无法对一般哈密顿系统保辛；(b) 将速度 Störmer–Verlet 写作对称 Strang 分裂 $\\Phi_h=\\varphi_{h/2}^V\\circ\\varphi_h^T\\circ\\varphi_{h/2}^V$，证明其保辛、时间反演对称与二阶精度；(c) 用对称 BCH 公式算出修正哈密顿量 $\\tilde{H}=H+h^2 H_2+O(h^4)$ 中的领头修正项 $H_2$，并解释为何解析系统的真实能量在指数级长时域 $t_n\\le e^{c/(2h)}$ 内仅作 $O(h^2)$ 有界振荡且无长期漂移。",
       "triggers": [
@@ -2512,7 +2512,7 @@
           "kind": "derivation",
           "title": "Step 3 · 对称 BCH 公式计算修正哈密顿量 $H_2$",
           "citations": [],
-          "teacherWalkthrough": "用 Lie 导数 $D_F g=\\{g, F\\}$ 与换位关系 $[D_A, D_B]=D_{\\{B, A\\}}$，对 $g\\circ\\Phi_h = e^{\\frac{h}{2}D_V}e^{h D_T}e^{\\frac{h}{2}D_V}g$ 应用对称 BCH 展开：\n\n$$e^{\\frac{h}{2}X}e^{hY}e^{\\frac{h}{2}X}=\\exp\\!\\left(h(X+Y)+h^3\\left(-\\frac{1}{24}[X,[X,Y]]+\\frac{1}{12}[Y,[Y,X]]\\right)+O(h^5)\\right)$$\n\n代入 $X=D_V, Y=D_T$ 得 $\\tilde{H}=H + h^2\\left(\\frac{1}{12}\\{T,\\{T,V\\}\\}-\\frac{1}{24}\\{\\{T,V\\},V\\}\\right)+O(h^4)$。对 $T=\\frac{1}{2}\\|p\\|^2$ 显式算得 $H_2=-\\frac{1}{12}p^T\\nabla^2 V(q)p-\\frac{1}{24}\\|\\nabla V(q)\\|^2$。",
+          "teacherWalkthrough": "用 Lie 导数 $D_F g=\\{g, F\\}$ 与换位关系 $[D_A, D_B]=D_{\\{B, A\\}}$，对 $g\\circ\\Phi_h = e^{\\frac{h}{2}D_V}e^{h D_T}e^{\\frac{h}{2}D_V}g$ 应用对称 BCH 展开：\n\n$$e^{\\frac{h}{2}X}e^{hY}e^{\\frac{h}{2}X}=\\exp\\!\\left(h(X+Y)+h^3\\left(-\\frac{1}{24}[X,[X,Y]]+\\frac{1}{12}[Y,[Y,X]]\\right)+O(h^5)\\right)$$\n\n代入 $X=D_V, Y=D_T$ 得 $\\tilde{H}=H + h^2\\left(\\frac{1}{12}\\{T,\\{T,V\\}\\}-\\frac{1}{24}\\{\\{T,V\\},V\\}\\right)+O(h^4)$。对 $T=\\frac{1}{2}\\|p\\|^2$ 显式算得 $H_2=\\frac{1}{12}p^T\\nabla^2 V(q)p-\\frac{1}{24}\\|\\nabla V(q)\\|^2$。",
           "marginNote": "因为所有修正项都是原 $T,V$ 的嵌套 Poisson 括号，修正系统自身仍是严格哈密顿系统！"
         },
         {
@@ -2584,7 +2584,7 @@
       "type": "comprehensive",
       "typeLabel": "FEEC·混合元inf-sup",
       "pptRef": "06_chap3.pdf",
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "title": "研究级超纲精讲 CH5：有限元外微积分 FEEC、离散 de Rham 复形与 Babuška–Brezzi 稳定性",
       "stem": "(a) 在闭值域 Hilbert 复形 $V^0\\xrightarrow{\\mathrm{d}^0}V^1\\xrightarrow{\\mathrm{d}^1}V^2\\xrightarrow{\\mathrm{d}^2}V^3$ 上建立 Hodge 分解 $W^k=\\mathfrak{B}^k\\oplus^\\perp\\mathfrak{H}^k\\oplus^\\perp\\mathfrak{Z}^{k\\perp}$，证明若离散子复形 $V_h^k\\subset V^k$ 拥有一致有界交换上链投影 $\\pi_h^{k+1}\\mathrm{d}^k=\\mathrm{d}^k\\pi_h^k$，则精确保持核/像/上同调且离散 Poincaré 常数一致有界 $c_{P,h}\\le\\|\\pi_h^k\\|c_P$；(b) 给出三维削减多项式族 $\\mathcal{P}_r^-\\Lambda^k$ 对应的 Lagrange–Nédélec–Raviart–Thomas–DG 离散复形，说明其如何消除 Maxwell 伪特征值；(c) 联系 Stokes 混合元 Babuška–Brezzi 离散 inf-sup 条件与 Fortin 算子判据，对比 $Q_1$–$P_0$ 棋盘失稳与 Taylor–Hood $P_2$–$P_1$ 稳定机制。",
       "triggers": [

@@ -48,7 +48,7 @@ function pointsToPath(pts: ReadonlyArray<readonly [number, number]>): string {
 }
 
 // ============================================================================
-// LAB 1: acm-runge — Runge Phenomenon, Chebyshev Nodes & Quadrature Probe
+// LAB 1: acm-runge — Runge Phenomenon, Chebyshev Nodes & Quadrature Lab
 // ============================================================================
 
 type NodeScheme = 'equispaced' | 'cheb-extrema' | 'cheb-roots';
@@ -193,7 +193,7 @@ function AcmRungeLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="acm-runge"
       title="Runge 现象、Chebyshev 节点与多项式插值误差实验台"
-      subtitle="对照 2021 半决赛 P1，实时对比等距节点与 Chebyshev 极值/零点节点的插值曲线、勒贝格常数 $\\Lambda_n$ 与一致误差"
+      subtitle={'对照 2021 半决赛 P1，实时对比等距节点与 Chebyshev 极值/零点节点的插值曲线、勒贝格常数 $\\Lambda_n$ 与一致误差'}
       moduleTag="模块 1 · 插值与逼近"
       examProblemId="acm-p-1"
       examLinkLabel="直达 2021 P1 精讲"
@@ -734,8 +734,8 @@ function AcmSvdCgLab({ onJumpToExam }: LabWidgetProps) {
   return (
     <LabShell
       labId="acm-svd-cg"
-      title="矩阵条件数 $\\kappa(A)$、SVD 低秩逼近与共轭梯度收敛实验台"
-      subtitle="左侧展示 $A\\mathbb{S}^1$ 椭球畸变与 Eckart-Young 奇异值能量占比；右侧实算 20 维 SPD 系统的最速下降 vs 共轭梯度"
+      title={'矩阵条件数 $\\kappa(A)$、SVD 低秩逼近与共轭梯度收敛实验台'}
+      subtitle={'左侧展示 $A\\mathbb{S}^1$ 椭球畸变与 Eckart–Young 奇异值能量占比；右侧实算 20 维 SPD 系统的最速下降与共轭梯度收敛对比'}
       moduleTag="模块 3 · 数值线代与 Krylov"
       examProblemId="acm-p-5"
       examLinkLabel="直达 2026 P4 / 2025 P4"
@@ -879,8 +879,1285 @@ function AcmSvdCgLab({ onJumpToExam }: LabWidgetProps) {
   );
 }
 
+// ============================================================================
+// LAB 1B: acm-fft-aliasing — DFT/FFT Aliasing & Analytic vs Algebraic Decay
+// ============================================================================
+
+type FftMode = 'aliasing' | 'decay';
+type DecayTarget = 'analytic' | 'piecewise';
+
+interface ComplexVal {
+  re: number;
+  im: number;
+}
+
+function evalDecayFn(x: number, kind: DecayTarget): number {
+  return kind === 'analytic' ? Math.exp(Math.cos(x)) : Math.abs(x);
+}
+
+function computePeriodicDft(xs: number[], ys: number[]): Map<number, ComplexVal> {
+  const n = xs.length;
+  const half = Math.floor(n / 2);
+  const coeffs = new Map<number, ComplexVal>();
+  for (let k = -half + 1; k <= half; k++) {
+    let re = 0;
+    let im = 0;
+    for (let j = 0; j < n; j++) {
+      const ang = -k * xs[j];
+      re += ys[j] * Math.cos(ang);
+      im += ys[j] * Math.sin(ang);
+    }
+    coeffs.set(k, { re: re / n, im: im / n });
+  }
+  return coeffs;
+}
+
+function evalTrigInterp(x: number, n: number, coeffs: Map<number, ComplexVal>): number {
+  const half = Math.floor(n / 2);
+  let sum = 0;
+  for (let k = -half + 1; k < half; k++) {
+    const c = coeffs.get(k);
+    if (!c) continue;
+    const ang = k * x;
+    sum += c.re * Math.cos(ang) - c.im * Math.sin(ang);
+  }
+  const cHalf = coeffs.get(half);
+  if (cHalf) {
+    sum += cHalf.re * Math.cos(half * x);
+  }
+  return sum;
+}
+
+function AcmFftAliasingLab({ onJumpToExam }: LabWidgetProps) {
+  const [mode, setMode] = useState<FftMode>('aliasing');
+  const [sampleN, setSampleN] = useState(16);
+  const [freqF0, setFreqF0] = useState(13);
+  const [decayTarget, setDecayTarget] = useState<DecayTarget>('analytic');
+
+  const sim = useMemo(() => {
+    const half = Math.floor(sampleN / 2);
+    const phase = 0.35;
+
+    // Aliasing calculation on [0, 2pi)
+    const aliasXs = Array.from({ length: sampleN }, (_, j) => (2 * Math.PI * j) / sampleN);
+    const aliasYs = aliasXs.map((x) => Math.cos(freqF0 * x + phase));
+    const aliasCoeffs = computePeriodicDft(aliasXs, aliasYs);
+
+    const modF = ((freqF0 % sampleN) + sampleN) % sampleN;
+    const aliasFreq = modF <= half ? modF : sampleN - modF;
+    const isAliased = freqF0 > half;
+
+    const aliasGridX: number[] = [];
+    const aliasTrueY: number[] = [];
+    const aliasRecY: number[] = [];
+    for (let i = 0; i <= 240; i++) {
+      const x = (2 * Math.PI * i) / 240;
+      aliasGridX.push(x);
+      aliasTrueY.push(Math.cos(freqF0 * x + phase));
+      aliasRecY.push(evalTrigInterp(x, sampleN, aliasCoeffs));
+    }
+
+    const aliasAmps: number[] = [];
+    for (let k = 0; k <= half; k++) {
+      const c = aliasCoeffs.get(k) ?? { re: 0, im: 0 };
+      const mag = Math.hypot(c.re, c.im);
+      aliasAmps.push(k === 0 || k === half ? mag : 2 * mag);
+    }
+
+    // Spectrum decay calculation on [-pi, pi)
+    const decayXs = Array.from({ length: sampleN }, (_, j) => -Math.PI + (2 * Math.PI * j) / sampleN);
+    const analyticYs = decayXs.map((x) => evalDecayFn(x, 'analytic'));
+    const pieceYs = decayXs.map((x) => evalDecayFn(x, 'piecewise'));
+    const analyticCoeffs = computePeriodicDft(decayXs, analyticYs);
+    const pieceCoeffs = computePeriodicDft(decayXs, pieceYs);
+
+    const activeCoeffs = decayTarget === 'analytic' ? analyticCoeffs : pieceCoeffs;
+    const activeYs = decayTarget === 'analytic' ? analyticYs : pieceYs;
+
+    const decayGridX: number[] = [];
+    const decayTrueY: number[] = [];
+    const decayRecY: number[] = [];
+    let maxInterpErr = 0;
+    for (let i = 0; i <= 200; i++) {
+      const x = -Math.PI + (2 * Math.PI * i) / 200;
+      const tv = evalDecayFn(x, decayTarget);
+      const rv = evalTrigInterp(x, sampleN, activeCoeffs);
+      decayGridX.push(x);
+      decayTrueY.push(tv);
+      decayRecY.push(rv);
+      maxInterpErr = Math.max(maxInterpErr, Math.abs(tv - rv));
+    }
+
+    const analyticSpec: Array<[number, number]> = [];
+    const pieceSpecOdd: Array<[number, number]> = [];
+    const algRef: Array<[number, number]> = [];
+    for (let k = 1; k <= half; k++) {
+      const ca = analyticCoeffs.get(k) ?? { re: 0, im: 0 };
+      analyticSpec.push([k, Math.max(Math.hypot(ca.re, ca.im), 1e-16)]);
+      algRef.push([k, 2 / (Math.PI * k * k)]);
+      if (k % 2 === 1) {
+        const cp = pieceCoeffs.get(k) ?? { re: 0, im: 0 };
+        pieceSpecOdd.push([k, Math.max(Math.hypot(cp.re, cp.im), 1e-16)]);
+      }
+    }
+
+    const tailAnalytic = analyticSpec[analyticSpec.length - 1]?.[1] ?? 1e-16;
+    const tailPiece = pieceSpecOdd[pieceSpecOdd.length - 1]?.[1] ?? 1e-4;
+
+    return {
+      half,
+      aliasXs,
+      aliasYs,
+      aliasFreq,
+      isAliased,
+      aliasGridX,
+      aliasTrueY,
+      aliasRecY,
+      aliasAmps,
+      decayXs,
+      activeYs,
+      decayGridX,
+      decayTrueY,
+      decayRecY,
+      maxInterpErr,
+      analyticSpec,
+      pieceSpecOdd,
+      algRef,
+      tailAnalytic,
+      tailPiece,
+    };
+  }, [sampleN, freqF0, decayTarget]);
+
+  // Left Panel bounds
+  const L = { x0: 46, x1: 320, y0: 34, y1: 274 };
+  const mapAliasX = (x: number) => L.x0 + (x / (2 * Math.PI)) * (L.x1 - L.x0);
+  const mapAliasY = (y: number) => L.y1 - ((clamp(y, -1.35, 1.35) + 1.35) / 2.7) * (L.y1 - L.y0);
+  const mapDecayX = (x: number) => L.x0 + ((x + Math.PI) / (2 * Math.PI)) * (L.x1 - L.x0);
+  const mapDecayY = (y: number) => L.y1 - ((clamp(y, -0.2, 3.35) + 0.2) / 3.55) * (L.y1 - L.y0);
+
+  // Right Panel bounds
+  const R = { x0: 392, x1: 656, y0: 34, y1: 274 };
+  const mapFreqK = (k: number) => R.x0 + (k / Math.max(1, sim.half)) * (R.x1 - R.x0);
+  const mapAmp = (a: number) => R.y1 - (clamp(a, 0, 1.2) / 1.2) * (R.y1 - R.y0);
+  const mapLogSpec = (v: number) => {
+    const lg = clamp(Math.log10(Math.max(v, 1e-16)), -16, 0.5);
+    return R.y1 - ((lg + 16) / 16.5) * (R.y1 - R.y0);
+  };
+
+  const aliasTruePath = pointsToPath(sim.aliasGridX.map((x, i) => [mapAliasX(x), mapAliasY(sim.aliasTrueY[i])] as const));
+  const aliasRecPath = pointsToPath(sim.aliasGridX.map((x, i) => [mapAliasX(x), mapAliasY(sim.aliasRecY[i])] as const));
+  const decayTruePath = pointsToPath(sim.decayGridX.map((x, i) => [mapDecayX(x), mapDecayY(sim.decayTrueY[i])] as const));
+  const decayRecPath = pointsToPath(sim.decayGridX.map((x, i) => [mapDecayX(x), mapDecayY(sim.decayRecY[i])] as const));
+  const analyticSpecPath = pointsToPath(sim.analyticSpec.map(([k, v]) => [mapFreqK(k), mapLogSpec(v)] as const));
+  const pieceSpecPath = pointsToPath(sim.pieceSpecOdd.map(([k, v]) => [mapFreqK(k), mapLogSpec(v)] as const));
+  const algRefPath = pointsToPath(sim.algRef.map(([k, v]) => [mapFreqK(k), mapLogSpec(v)] as const));
+
+  return (
+    <LabShell
+      labId="acm-fft-aliasing"
+      title="DFT/FFT 采样混叠与解析/分段光滑谱衰减实验台"
+      subtitle={'调节采样点数 $N$ 与信号频率 $f_0$ 观察 Nyquist 频率折叠，并对比解析函数 $e^{\\cos x}$ 与分段光滑 $|x|$ 的 Fourier 谱衰减'}
+      moduleTag="模块 1 · FFT 与谱逼近"
+      examProblemId="acm-phd-ch1"
+      examLinkLabel="直达谱收敛精讲"
+      onJumpToExam={onJumpToExam}
+      onReset={() => {
+        setMode('aliasing');
+        setSampleN(16);
+        setFreqF0(13);
+        setDecayTarget('analytic');
+      }}
+      prediction={{
+        question: '在 $[0,2\\pi)$ 上用 $N=16$ 个等距节点采样高频余弦信号 $\\cos(13x+0.35)$，离散傅里叶变换得到的重建频率 $f_{\\mathrm{alias}}$ 等于多少？',
+        options: [
+          '$13$，因为采样点数 $N=16$ 大于 $13$',
+          '$3$，因为 $13$ 超过 Nyquist 频率 $N/2=8$，按 $N-13=3$ 折叠混叠',
+          '$8$，所有超频信号均停在 Nyquist 频率处',
+          '$0$，高频分量在等距采样下完全抵消',
+        ],
+        correctIndex: 1,
+        explanation: '均匀网格 $x_j=2\\pi j/N$ 上满足 $e^{i(k+mN)x_j}=e^{ikx_j}$，因此 $f_0=13$ 与 $f_{\\mathrm{alias}}=16-13=3$ 在全部采样点上取值完全重合，重建三角多项式表现为低频伪信号。',
+      }}
+      experimentPrompt="在混叠模式下将信号频率 f₀ 从 4 拖过 Nyquist 阈值 N/2 观察低频折叠，再切换至「解析 vs 分段光滑谱衰减」对比 e^{cos x} 与 |x| 的系数衰减速度。"
+      stateSummary={
+        mode === 'aliasing'
+          ? `采样点 N=${sampleN} · Nyquist 阈值 N/2=${sim.half} · 原频 f₀=${freqF0} · 重建频 f_alias=${sim.aliasFreq} · ${sim.isAliased ? '发生 Nyquist 折叠混叠' : '满足采样定理，重建一致'}`
+          : `采样点 N=${sampleN} · 函数 ${decayTarget === 'analytic' ? 'e^{cos x}' : '|x|'} · 插值最大误差 ${fmtSci(sim.maxInterpErr)} · 尾部谱幅值 ${fmtSci(decayTarget === 'analytic' ? sim.tailAnalytic : sim.tailPiece)}`
+      }
+      equations={
+        mode === 'aliasing'
+          ? [
+              `Nyquist 频率折叠：$f_{\\mathrm{Nyq}} = \\frac{N}{2} = ${sim.half},\\qquad f_0 = ${freqF0},\\qquad f_{\\mathrm{alias}} = \\min(f_0\\bmod N,\\; N - (f_0\\bmod N)) = ${sim.aliasFreq}$`,
+              `离散混叠恒等式：$e^{i f_0 x_j} = e^{i (f_0 - m N) x_j}\\quad (x_j = \\frac{2\\pi j}{N}),\\qquad \\text{状态：}${sim.isAliased ? '\\text{超频混叠}' : '\\text{精确重建}'}$`,
+            ]
+          : [
+              `谱衰减对比（$k=${sim.half}$ 处）：解析 $e^{\\cos x}$ 系数 $|\\hat{f}_k|=${fmtSci(sim.tailAnalytic)}$（指数衰减），分段光滑 $|x|$ 奇数模 $|\\hat{f}_k|=${fmtSci(sim.tailPiece)}\\approx \\frac{2}{\\pi k^2}$`,
+              `当前三角插值一致误差：$\\|f - I_{${sampleN}} f\\|_\\infty = ${fmtSci(sim.maxInterpErr)}$（${decayTarget === 'analytic' ? '指数级逼近机器精度' : '受导数跳变限制呈代数收敛'}）`,
+            ]
+      }
+      controls={
+        <>
+          <label className="lab-slider">
+            <div className="lab-slider__top">
+              <span>采样点数 N</span>
+              <span className="lab-slider__val">N = {sampleN}</span>
+            </div>
+            <input type="range" min={8} max={64} step={4} value={sampleN} onChange={(e) => setSampleN(Number(e.target.value))} />
+          </label>
+          {mode === 'aliasing' && (
+            <label className="lab-slider">
+              <div className="lab-slider__top">
+                <span>原信号频率 f₀</span>
+                <span className="lab-slider__val">f₀ = {freqF0}</span>
+              </div>
+              <input type="range" min={1} max={30} step={1} value={freqF0} onChange={(e) => setFreqF0(Number(e.target.value))} />
+            </label>
+          )}
+          <div className="btn-group" style={{ alignItems: 'center', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className={`btn btn--xs ${mode === 'aliasing' ? 'btn--primary' : 'btn--secondary'}`}
+              onClick={() => setMode('aliasing')}
+            >
+              Nyquist 采样混叠
+            </button>
+            <button
+              type="button"
+              className={`btn btn--xs ${mode === 'decay' ? 'btn--primary' : 'btn--secondary'}`}
+              onClick={() => setMode('decay')}
+            >
+              解析 vs 分段光滑谱衰减
+            </button>
+            {mode === 'decay' && (
+              <button
+                type="button"
+                className="btn btn--xs btn--ghost"
+                onClick={() => setDecayTarget((d) => (d === 'analytic' ? 'piecewise' : 'analytic'))}
+              >
+                切换左图函数：{decayTarget === 'analytic' ? 'e^{cos x}' : '|x|'}
+              </button>
+            )}
+          </div>
+        </>
+      }
+    >
+      <svg viewBox="0 0 680 310" width="680" height="310" role="img" aria-label="DFT 采样混叠与 Fourier 系数衰减对比图">
+        <rect x="0" y="0" width="680" height="310" fill={PALETTE.bg} />
+        {/* Left Panel */}
+        <rect x="12" y="12" width="322" height="286" fill={PALETTE.panel} stroke={PALETTE.border} strokeWidth="1" />
+        <text x="24" y="27" fontSize="11.5" fontWeight="700" fill={PALETTE.ink}>
+          {mode === 'aliasing' ? '原信号 cos(f₀x+0.35)（蓝）与 DFT 重建（红）' : `周期函数 ${decayTarget === 'analytic' ? 'e^{cos x}' : '|x|'}（蓝）与三角插值（红）`}
+        </text>
+        <line x1={L.x0} y1={L.y0} x2={L.x0} y2={L.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        <line x1={L.x0} y1={L.y1} x2={L.x1} y2={L.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        {mode === 'aliasing' ? (
+          <>
+            <line x1={L.x0} y1={mapAliasY(0)} x2={L.x1} y2={mapAliasY(0)} stroke={PALETTE.border} strokeDasharray="3 3" />
+            {[-1, 0, 1].map((v) => (
+              <text key={v} x={L.x0 - 6} y={mapAliasY(v) + 3} textAnchor="end" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                {v}
+              </text>
+            ))}
+            {[0, Math.PI, 2 * Math.PI].map((xv, i) => (
+              <text key={i} x={mapAliasX(xv)} y={L.y1 + 13} textAnchor="middle" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                {i === 0 ? '0' : i === 1 ? 'π' : '2π'}
+              </text>
+            ))}
+            <path d={aliasTruePath} fill="none" stroke={PALETTE.blue} strokeWidth="1.7" strokeOpacity="0.65" />
+            <path d={aliasRecPath} fill="none" stroke={PALETTE.red} strokeWidth="2.3" />
+            {sim.aliasXs.map((x, idx) => (
+              <circle key={idx} cx={mapAliasX(x)} cy={mapAliasY(sim.aliasYs[idx])} r="2.7" fill={PALETTE.ink} stroke={PALETTE.bg} strokeWidth="0.9" />
+            ))}
+          </>
+        ) : (
+          <>
+            {[0, 1, 2, 3].map((v) => (
+              <text key={v} x={L.x0 - 6} y={mapDecayY(v) + 3} textAnchor="end" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                {v}
+              </text>
+            ))}
+            {[-Math.PI, 0, Math.PI].map((xv, i) => (
+              <text key={i} x={mapDecayX(xv)} y={L.y1 + 13} textAnchor="middle" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                {i === 0 ? '-π' : i === 1 ? '0' : 'π'}
+              </text>
+            ))}
+            <path d={decayTruePath} fill="none" stroke={PALETTE.blue} strokeWidth="2.2" />
+            <path d={decayRecPath} fill="none" stroke={PALETTE.red} strokeWidth="2" strokeDasharray={decayTarget === 'analytic' ? '5 3' : undefined} />
+            {sim.decayXs.filter((_, idx) => idx % Math.max(1, Math.floor(sampleN / 16)) === 0).map((x, i) => {
+              const origIdx = i * Math.max(1, Math.floor(sampleN / 16));
+              return (
+                <circle key={origIdx} cx={mapDecayX(x)} cy={mapDecayY(sim.activeYs[origIdx])} r="2.6" fill={PALETTE.ink} stroke={PALETTE.bg} strokeWidth="0.8" />
+              );
+            })}
+          </>
+        )}
+
+        {/* Right Panel */}
+        <rect x="346" y="12" width="322" height="286" fill={PALETTE.panel} stroke={PALETTE.border} strokeWidth="1" />
+        <text x="358" y="27" fontSize="11.5" fontWeight="700" fill={PALETTE.ink}>
+          {mode === 'aliasing' ? '单边离散谱幅值 |c_k| 与 Nyquist 折叠位置' : 'Fourier 谱衰减 log₁₀|f̂_k|（半对数图）'}
+        </text>
+        <line x1={R.x0} y1={R.y0} x2={R.x0} y2={R.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        <line x1={R.x0} y1={R.y1} x2={R.x1} y2={R.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        {mode === 'aliasing' ? (
+          <>
+            {[0, 0.5, 1.0].map((v) => (
+              <g key={v}>
+                <line x1={R.x0} y1={mapAmp(v)} x2={R.x1} y2={mapAmp(v)} stroke={PALETTE.grid} />
+                <text x={R.x0 - 6} y={mapAmp(v) + 3} textAnchor="end" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                  {v.toFixed(1)}
+                </text>
+              </g>
+            ))}
+            <line x1={mapFreqK(sim.half)} y1={R.y0} x2={mapFreqK(sim.half)} y2={R.y1} stroke={PALETTE.amber} strokeDasharray="4 3" strokeWidth="1.5" />
+            <text x={mapFreqK(sim.half) - 4} y={R.y0 + 13} textAnchor="end" fontSize="9.5" fontWeight="700" fontFamily={MONO_FONT} fill={PALETTE.amber}>
+              Nyquist = {sim.half}
+            </text>
+            {sim.aliasAmps.map((amp, k) => {
+              const bx = mapFreqK(k);
+              const bw = Math.max(3, Math.min(12, (R.x1 - R.x0) / (sim.half + 2) - 2));
+              const bh = R.y1 - mapAmp(amp);
+              const active = k === sim.aliasFreq;
+              return (
+                <rect
+                  key={k}
+                  x={bx - bw / 2}
+                  y={mapAmp(amp)}
+                  width={bw}
+                  height={Math.max(1, bh)}
+                  fill={active ? (sim.isAliased ? PALETTE.red : PALETTE.green) : PALETTE.border}
+                />
+              );
+            })}
+            {[0, Math.floor(sim.half / 2), sim.half].map((kv) => (
+              <text key={kv} x={mapFreqK(kv)} y={R.y1 + 13} textAnchor="middle" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                k={kv}
+              </text>
+            ))}
+            <text x={R.x0 + 8} y={R.y0 + 28} fontSize="9.5" fontWeight="700" fill={sim.isAliased ? PALETTE.red : PALETTE.green}>
+              {sim.isAliased ? `原频 ${freqF0} 折叠至 k=${sim.aliasFreq}` : `未混叠：峰值位于 k=${sim.aliasFreq}`}
+            </text>
+          </>
+        ) : (
+          <>
+            {[0, -4, -8, -12, -16].map((lv) => {
+              const y = mapLogSpec(Math.pow(10, lv));
+              return (
+                <g key={lv}>
+                  <line x1={R.x0} y1={y} x2={R.x1} y2={y} stroke={PALETTE.grid} />
+                  <text x={R.x0 - 6} y={y + 3} textAnchor="end" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                    10^{lv}
+                  </text>
+                </g>
+              );
+            })}
+            {[1, Math.max(2, Math.floor(sim.half / 2)), sim.half].map((kv) => (
+              <text key={kv} x={mapFreqK(kv)} y={R.y1 + 13} textAnchor="middle" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                k={kv}
+              </text>
+            ))}
+            <path d={algRefPath} fill="none" stroke={PALETTE.amber} strokeWidth="1.6" strokeDasharray="5 3" />
+            <path d={pieceSpecPath} fill="none" stroke={PALETTE.red} strokeWidth="2.2" />
+            <path d={analyticSpecPath} fill="none" stroke={PALETTE.green} strokeWidth="2.3" />
+            <text x={R.x1 - 4} y={R.y0 + 13} textAnchor="end" fontSize="9.5" fontWeight="700" fill={PALETTE.green}>
+              — e^{'{cos x}'} 指数衰减
+            </text>
+            <text x={R.x1 - 4} y={R.y0 + 26} textAnchor="end" fontSize="9.5" fontWeight="700" fill={PALETTE.red}>
+              — |x| 奇数模 O(k⁻²)
+            </text>
+            <text x={R.x1 - 4} y={R.y0 + 39} textAnchor="end" fontSize="9.5" fontWeight="700" fill={PALETTE.amber}>
+              -- 理论斜率 2/(πk²)
+            </text>
+          </>
+        )}
+      </svg>
+    </LabShell>
+  );
+}
+
+// ============================================================================
+// LAB 2B: acm-bfgs-steepest — Steepest Descent vs Newton vs BFGS in Valley
+// ============================================================================
+
+type ValleyMode = 'nonquad' | 'quad';
+
+function evalValley(x: number, y: number, kappa: number, mode: ValleyMode): {
+  f: number;
+  gx: number;
+  gy: number;
+  hxx: number;
+  hyy: number;
+} {
+  if (mode === 'quad') {
+    return {
+      f: 0.5 * (x * x + kappa * y * y),
+      gx: x,
+      gy: kappa * y,
+      hxx: 1,
+      hyy: kappa,
+    };
+  }
+  return {
+    f: 0.5 * (x * x + kappa * y * y) + 0.12 * x ** 4 + 0.08 * y ** 4,
+    gx: x + 0.48 * x ** 3,
+    gy: kappa * y + 0.32 * y ** 3,
+    hxx: 1 + 1.44 * x * x,
+    hyy: kappa + 0.96 * y * y,
+  };
+}
+
+function exact1DLineSearch(
+  x: number,
+  y: number,
+  px: number,
+  py: number,
+  kappa: number,
+  mode: ValleyMode,
+): number {
+  const { gx, gy, hxx, hyy } = evalValley(x, y, kappa, mode);
+  const gDotP = gx * px + gy * py;
+  if (gDotP >= 0) return 0;
+  const pHp = hxx * px * px + hyy * py * py;
+  if (mode === 'quad') {
+    return pHp > 1e-24 ? -gDotP / pHp : 0;
+  }
+  let alpha = pHp > 1e-24 ? -gDotP / pHp : 0.1;
+  for (let it = 0; it < 12; it++) {
+    const ev = evalValley(x + alpha * px, y + alpha * py, kappa, mode);
+    const d1 = ev.gx * px + ev.gy * py;
+    const d2 = ev.hxx * px * px + ev.hyy * py * py;
+    if (Math.abs(d1) < 1e-13 || d2 < 1e-18) break;
+    alpha = Math.max(1e-8, alpha - d1 / d2);
+  }
+  return alpha;
+}
+
+function armijoLineSearch(
+  x: number,
+  y: number,
+  px: number,
+  py: number,
+  kappa: number,
+  mode: ValleyMode,
+): number {
+  const ev0 = evalValley(x, y, kappa, mode);
+  const slope = ev0.gx * px + ev0.gy * py;
+  if (slope >= 0) return 0;
+  let alpha = 1.0;
+  for (let it = 0; it < 20; it++) {
+    const ev1 = evalValley(x + alpha * px, y + alpha * py, kappa, mode);
+    if (ev1.f <= ev0.f + 1e-4 * alpha * slope) return alpha;
+    alpha *= 0.5;
+  }
+  return alpha;
+}
+
+function AcmBfgsSteepestLab({ onJumpToExam }: LabWidgetProps) {
+  const [kappa, setKappa] = useState(16);
+  const [showSteps, setShowSteps] = useState(12);
+  const [valleyMode, setValleyMode] = useState<ValleyMode>('nonquad');
+
+  const sim = useMemo(() => {
+    const totalSteps = 20;
+    const xInit = 2.1;
+    const yInit = 1.1;
+
+    // 1. Steepest Descent with exact line search
+    const sdPts: Array<[number, number]> = [[xInit, yInit]];
+    const sdErrs: number[] = [Math.hypot(xInit, yInit)];
+    let sx = xInit;
+    let sy = yInit;
+    for (let k = 0; k < totalSteps; k++) {
+      const ev = evalValley(sx, sy, kappa, valleyMode);
+      if (Math.hypot(ev.gx, ev.gy) < 1e-13) {
+        sdPts.push([sx, sy]);
+        sdErrs.push(Math.max(Math.hypot(sx, sy), 1e-15));
+        continue;
+      }
+      const alpha = exact1DLineSearch(sx, sy, -ev.gx, -ev.gy, kappa, valleyMode);
+      sx -= alpha * ev.gx;
+      sy -= alpha * ev.gy;
+      sdPts.push([sx, sy]);
+      sdErrs.push(Math.max(Math.hypot(sx, sy), 1e-15));
+    }
+
+    // 2. Newton's Method
+    const ntPts: Array<[number, number]> = [[xInit, yInit]];
+    const ntErrs: number[] = [Math.hypot(xInit, yInit)];
+    let nx = xInit;
+    let ny = yInit;
+    for (let k = 0; k < totalSteps; k++) {
+      const ev = evalValley(nx, ny, kappa, valleyMode);
+      if (Math.hypot(ev.gx, ev.gy) < 1e-13) {
+        ntPts.push([nx, ny]);
+        ntErrs.push(Math.max(Math.hypot(nx, ny), 1e-15));
+        continue;
+      }
+      const px = -ev.gx / ev.hxx;
+      const py = -ev.gy / ev.hyy;
+      const alpha = valleyMode === 'quad' ? 1.0 : armijoLineSearch(nx, ny, px, py, kappa, valleyMode);
+      nx += alpha * px;
+      ny += alpha * py;
+      ntPts.push([nx, ny]);
+      ntErrs.push(Math.max(Math.hypot(nx, ny), 1e-15));
+    }
+
+    // 3. BFGS Quasi-Newton (inverse Hessian H0 = I)
+    const bfgsPts: Array<[number, number]> = [[xInit, yInit]];
+    const bfgsErrs: number[] = [Math.hypot(xInit, yInit)];
+    let bx = xInit;
+    let by = yInit;
+    let h00 = 1;
+    let h01 = 0;
+    let h11 = 1;
+    let lastCurv = 0;
+    for (let k = 0; k < totalSteps; k++) {
+      const ev = evalValley(bx, by, kappa, valleyMode);
+      if (Math.hypot(ev.gx, ev.gy) < 1e-13) {
+        bfgsPts.push([bx, by]);
+        bfgsErrs.push(Math.max(Math.hypot(bx, by), 1e-15));
+        continue;
+      }
+      const px = -(h00 * ev.gx + h01 * ev.gy);
+      const py = -(h01 * ev.gx + h11 * ev.gy);
+      const alpha =
+        valleyMode === 'quad'
+          ? exact1DLineSearch(bx, by, px, py, kappa, valleyMode)
+          : armijoLineSearch(bx, by, px, py, kappa, valleyMode);
+      const dx = alpha * px;
+      const dy = alpha * py;
+      const nbx = bx + dx;
+      const nby = by + dy;
+      const evNext = evalValley(nbx, nby, kappa, valleyMode);
+      const yx = evNext.gx - ev.gx;
+      const yy = evNext.gy - ev.gy;
+      const syDot = dx * yx + dy * yy;
+      if (syDot > 1e-22) {
+        lastCurv = syDot;
+        const rho = 1 / syDot;
+        // H_new = (I - rho s y^T) H (I - rho y s^T) + rho s s^T
+        const hyx = h00 * yx + h01 * yy;
+        const hyy = h01 * yx + h11 * yy;
+        const yHy = yx * hyx + yy * hyy;
+        const factor = rho * (1 + rho * yHy);
+        h00 = h00 - rho * (dx * hyx + hyx * dx) + factor * dx * dx;
+        h01 = h01 - rho * (dx * hyy + hyx * dy) + factor * dx * dy;
+        h11 = h11 - rho * (dy * hyy + hyy * dy) + factor * dy * dy;
+      }
+      bx = nbx;
+      by = nby;
+      bfgsPts.push([bx, by]);
+      bfgsErrs.push(Math.max(Math.hypot(bx, by), 1e-15));
+    }
+
+    const sdRate = (kappa - 1) / (kappa + 1);
+    return { totalSteps, sdPts, sdErrs, ntPts, ntErrs, bfgsPts, bfgsErrs, sdRate, lastCurv };
+  }, [kappa, valleyMode]);
+
+  // Left Panel: 2D level curves x in [-2.5, 2.5], y in [-1.5, 1.5]
+  const L = { x0: 36, x1: 320, y0: 34, y1: 274 };
+  const mapX = (x: number) => L.x0 + ((clamp(x, -2.5, 2.5) + 2.5) / 5.0) * (L.x1 - L.x0);
+  const mapY = (y: number) => L.y1 - ((clamp(y, -1.5, 1.5) + 1.5) / 3.0) * (L.y1 - L.y0);
+  const scaleX = (L.x1 - L.x0) / 5.0;
+  const scaleY = (L.y1 - L.y0) / 3.0;
+
+  const sdPath = pointsToPath(sim.sdPts.slice(0, showSteps + 1).map(([x, y]) => [mapX(x), mapY(y)] as const));
+  const bfgsPath = pointsToPath(sim.bfgsPts.slice(0, showSteps + 1).map(([x, y]) => [mapX(x), mapY(y)] as const));
+  const ntPath = pointsToPath(sim.ntPts.slice(0, showSteps + 1).map(([x, y]) => [mapX(x), mapY(y)] as const));
+
+  // Right Panel: log10 ||x_k - x*||_2 vs k = 0..20
+  const R = { x0: 392, x1: 656, y0: 34, y1: 274 };
+  const mapK = (k: number) => R.x0 + (k / sim.totalSteps) * (R.x1 - R.x0);
+  const mapLog = (e: number) => {
+    const lg = clamp(Math.log10(Math.max(e, 1e-14)), -14, 0.6);
+    return R.y1 - ((lg + 14) / 14.6) * (R.y1 - R.y0);
+  };
+  const sdErrPath = pointsToPath(sim.sdErrs.map((e, k) => [mapK(k), mapLog(e)] as const));
+  const bfgsErrPath = pointsToPath(sim.bfgsErrs.map((e, k) => [mapK(k), mapLog(e)] as const));
+  const ntErrPath = pointsToPath(sim.ntErrs.map((e, k) => [mapK(k), mapLog(e)] as const));
+
+  return (
+    <LabShell
+      labId="acm-bfgs-steepest"
+      title="病态椭圆谷最速下降、牛顿法与 BFGS 拟牛顿对比实验台"
+      subtitle={'调节条件数 $\\kappa$ 与迭代步数，在二维椭圆谷等高线上对比最速下降锯齿振荡、牛顿二阶步与 BFGS 超线性轨迹'}
+      moduleTag="模块 2 · 拟牛顿与优化迭代"
+      examProblemId="acm-p-11"
+      examLinkLabel="直达 2026 P2 精讲"
+      onJumpToExam={onJumpToExam}
+      onReset={() => {
+        setKappa(16);
+        setShowSteps(12);
+        setValleyMode('nonquad');
+      }}
+      prediction={{
+        question: '在强凸椭圆谷目标上使用 BFGS 拟牛顿法迭代，保证下一步逆 Hessian 近似 $H_{k+1}$ 维持严格正定的关键条件是什么？',
+        options: [
+          '每次搜索步长固定为 $\\alpha_k = 1$',
+          '满足曲率条件 $y_k^T s_k > 0$，其中 $s_k=x_{k+1}-x_k,\\;y_k=\\nabla f(x_{k+1})-\\nabla f(x_k)$',
+          'Hessian 条件数必须满足 $\\kappa < 4$',
+          '相邻两步梯度必须互相正交 $g_{k+1}^T g_k = 0$',
+        ],
+        correctIndex: 1,
+        explanation: 'BFGS 逆更新公式 $H_{k+1}=(I-\\rho_k s_k y_k^T)H_k(I-\\rho_k y_k s_k^T)+\\rho_k s_k s_k^T$ 中 $\\rho_k=(y_k^T s_k)^{-1}$，只要 $H_k\\succ 0$ 且曲率条件 $y_k^T s_k>0$ 成立，即可保持 $H_{k+1}\\succ 0$ 并保证下降方向。',
+      }}
+      experimentPrompt="将条件数 κ 从 4 拉高至 36 观察最速下降的剧烈正交锯齿，再对比 BFGS 仅用一阶梯度信息却快速弯向原点的超线性收敛曲线。"
+      stateSummary={`κ=${kappa} · 第 ${showSteps} 步误差：最速下降 ${fmtSci(sim.sdErrs[showSteps])} · BFGS ${fmtSci(sim.bfgsErrs[showSteps])} · 牛顿法 ${fmtSci(sim.ntErrs[showSteps])}`}
+      equations={[
+        `第 $${showSteps}$ 步距离误差 $\\|x_k - x^*\\|_2$：SD $= ${fmtSci(sim.sdErrs[showSteps])},\\quad$ BFGS $= ${fmtSci(sim.bfgsErrs[showSteps])},\\quad$ Newton $= ${fmtSci(sim.ntErrs[showSteps])}$`,
+        `最速下降理论渐近因子：$\\frac{\\kappa-1}{\\kappa+1} = ${fmt(sim.sdRate, 3)},\\qquad$ BFGS 曲率检查 $y_k^T s_k = ${fmtSci(sim.lastCurv)} > 0$`,
+      ]}
+      controls={
+        <>
+          <label className="lab-slider">
+            <div className="lab-slider__top">
+              <span>椭圆谷条件数 κ</span>
+              <span className="lab-slider__val">κ = {kappa}</span>
+            </div>
+            <input type="range" min={2} max={40} step={2} value={kappa} onChange={(e) => setKappa(Number(e.target.value))} />
+          </label>
+          <label className="lab-slider">
+            <div className="lab-slider__top">
+              <span>轨迹显示步数 k</span>
+              <span className="lab-slider__val">k = {showSteps}</span>
+            </div>
+            <input type="range" min={1} max={20} step={1} value={showSteps} onChange={(e) => setShowSteps(Number(e.target.value))} />
+          </label>
+          <div className="btn-group" style={{ alignItems: 'center' }}>
+            <button
+              type="button"
+              className={`btn btn--xs ${valleyMode === 'nonquad' ? 'btn--primary' : 'btn--secondary'}`}
+              onClick={() => setValleyMode('nonquad')}
+            >
+              四次扰动强凸谷
+            </button>
+            <button
+              type="button"
+              className={`btn btn--xs ${valleyMode === 'quad' ? 'btn--primary' : 'btn--secondary'}`}
+              onClick={() => setValleyMode('quad')}
+            >
+              纯二次椭圆谷
+            </button>
+          </div>
+        </>
+      }
+    >
+      <svg viewBox="0 0 680 310" width="680" height="310" role="img" aria-label="最速下降、BFGS 与牛顿法二维轨迹及对数收敛图">
+        <rect x="0" y="0" width="680" height="310" fill={PALETTE.bg} />
+        {/* Left Panel: Level Ellipses & 2D Trajectories */}
+        <rect x="12" y="12" width="322" height="286" fill={PALETTE.panel} stroke={PALETTE.border} strokeWidth="1" />
+        <text x="24" y="27" fontSize="11.5" fontWeight="700" fill={PALETTE.ink}>
+          椭圆谷等高线与前 {showSteps} 步二维轨迹
+        </text>
+        <line x1={L.x0} y1={mapY(0)} x2={L.x1} y2={mapY(0)} stroke={PALETTE.grid} />
+        <line x1={mapX(0)} y1={L.y0} x2={mapX(0)} y2={L.y1} stroke={PALETTE.grid} />
+        {[0.25, 0.9, 2.0, 3.8, 6.4, 10.5].map((lv) => (
+          <ellipse
+            key={lv}
+            cx={mapX(0)}
+            cy={mapY(0)}
+            rx={Math.min(136, Math.sqrt(2 * lv) * scaleX)}
+            ry={Math.min(116, Math.sqrt((2 * lv) / kappa) * scaleY)}
+            fill="none"
+            stroke={PALETTE.border}
+            strokeWidth="1"
+          />
+        ))}
+        <path d={sdPath} fill="none" stroke={PALETTE.red} strokeWidth="1.9" />
+        <path d={bfgsPath} fill="none" stroke={PALETTE.green} strokeWidth="2.3" />
+        <path d={ntPath} fill="none" stroke={PALETTE.blue} strokeWidth="2.1" strokeDasharray="5 2.5" />
+        {sim.sdPts.slice(0, showSteps + 1).map(([x, y], idx) => (
+          <circle key={`sd-${idx}`} cx={mapX(x)} cy={mapY(y)} r="2.2" fill={PALETTE.red} />
+        ))}
+        {sim.bfgsPts.slice(0, showSteps + 1).map(([x, y], idx) => (
+          <circle key={`bf-${idx}`} cx={mapX(x)} cy={mapY(y)} r="2.7" fill={PALETTE.green} />
+        ))}
+        <circle cx={mapX(0)} cy={mapY(0)} r="4.5" fill={PALETTE.ink} stroke={PALETTE.bg} strokeWidth="1.4" />
+        <circle cx={mapX(2.1)} cy={mapY(1.1)} r="4" fill={PALETTE.amber} stroke={PALETTE.bg} strokeWidth="1.3" />
+        <text x={mapX(2.1) - 6} y={mapY(1.1) - 7} textAnchor="end" fontSize="9.5" fontWeight="700" fontFamily={MONO_FONT} fill={PALETTE.amber}>
+          x₀
+        </text>
+        <text x={mapX(0) + 7} y={mapY(0) + 12} fontSize="9.5" fontWeight="700" fontFamily={MONO_FONT} fill={PALETTE.ink}>
+          x*=(0,0)
+        </text>
+
+        {/* Right Panel: Log Error Convergence */}
+        <rect x="346" y="12" width="322" height="286" fill={PALETTE.panel} stroke={PALETTE.border} strokeWidth="1" />
+        <text x="358" y="27" fontSize="11.5" fontWeight="700" fill={PALETTE.ink}>
+          误差对数收敛 log₁₀‖x_k − x*‖₂
+        </text>
+        {[0, -4, -8, -12].map((lv) => {
+          const y = mapLog(Math.pow(10, lv));
+          return (
+            <g key={lv}>
+              <line x1={R.x0} y1={y} x2={R.x1} y2={y} stroke={PALETTE.grid} />
+              <text x={R.x0 - 6} y={y + 3} textAnchor="end" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                10^{lv}
+              </text>
+            </g>
+          );
+        })}
+        <line x1={R.x0} y1={R.y0} x2={R.x0} y2={R.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        <line x1={R.x0} y1={R.y1} x2={R.x1} y2={R.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        {[0, 5, 10, 15, 20].map((k) => (
+          <text key={k} x={mapK(k)} y={R.y1 + 13} textAnchor="middle" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+            k={k}
+          </text>
+        ))}
+        <line x1={mapK(showSteps)} y1={R.y0} x2={mapK(showSteps)} y2={R.y1} stroke={PALETTE.amber} strokeDasharray="3 3" strokeWidth="1.4" />
+        <path d={sdErrPath} fill="none" stroke={PALETTE.red} strokeWidth="2.2" />
+        <path d={bfgsErrPath} fill="none" stroke={PALETTE.green} strokeWidth="2.4" />
+        <path d={ntErrPath} fill="none" stroke={PALETTE.blue} strokeWidth="2.2" strokeDasharray="5 2.5" />
+        <text x={R.x1 - 4} y={R.y0 + 13} textAnchor="end" fontSize="9.5" fontWeight="700" fill={PALETTE.red}>
+          — 最速下降 SD（线性）
+        </text>
+        <text x={R.x1 - 4} y={R.y0 + 26} textAnchor="end" fontSize="9.5" fontWeight="700" fill={PALETTE.green}>
+          — BFGS 拟牛顿（超线性）
+        </text>
+        <text x={R.x1 - 4} y={R.y0 + 39} textAnchor="end" fontSize="9.5" fontWeight="700" fill={PALETTE.blue}>
+          -- 牛顿法（二阶）
+        </text>
+      </svg>
+    </LabShell>
+  );
+}
+
+// ============================================================================
+// LAB 3B: acm-qr-householder — CGS vs MGS vs Householder QR & Power/Inverse
+// ============================================================================
+
+type QrLabMode = 'qr' | 'eigen';
+
+function buildLauchliCols(eps: number): number[][] {
+  // 5x4 Lauchli matrix: row 0 = [1,1,1,1], row j+1 has eps at col j
+  // Exact condition number: sqrt(4 + eps^2) / eps ≈ 2 / eps
+  return [
+    [1, eps, 0, 0, 0],
+    [1, 0, eps, 0, 0],
+    [1, 0, 0, eps, 0],
+    [1, 0, 0, 0, eps],
+  ];
+}
+
+function dotVec(a: number[], b: number[]): number {
+  let s = 0;
+  for (let i = 0; i < a.length; i++) s += a[i] * b[i];
+  return s;
+}
+
+function normVec(a: number[]): number {
+  return Math.sqrt(Math.max(0, dotVec(a, a)));
+}
+
+function qrCgs(cols: number[][]): number[][] {
+  const n = cols.length;
+  const m = cols[0].length;
+  const Q: number[][] = [];
+  for (let j = 0; j < n; j++) {
+    const aj = cols[j];
+    const r = new Array<number>(j);
+    for (let i = 0; i < j; i++) r[i] = dotVec(Q[i], aj);
+    const v = [...aj];
+    for (let i = 0; i < j; i++) {
+      for (let row = 0; row < m; row++) v[row] -= r[i] * Q[i][row];
+    }
+    const nv = normVec(v);
+    Q.push(v.map((val) => val / (nv > 0 ? nv : 1)));
+  }
+  return Q;
+}
+
+function qrMgs(cols: number[][]): number[][] {
+  const n = cols.length;
+  const m = cols[0].length;
+  const Q: number[][] = [];
+  for (let j = 0; j < n; j++) {
+    const v = [...cols[j]];
+    for (let i = 0; i < j; i++) {
+      const rij = dotVec(Q[i], v);
+      for (let row = 0; row < m; row++) v[row] -= rij * Q[i][row];
+    }
+    const nv = normVec(v);
+    Q.push(v.map((val) => val / (nv > 0 ? nv : 1)));
+  }
+  return Q;
+}
+
+function qrHouseholder(cols: number[][]): number[][] {
+  const n = cols.length;
+  const m = cols[0].length;
+  // Work in row-major A (m x n)
+  const A: number[][] = Array.from({ length: m }, (_, r) => Array.from({ length: n }, (_, c) => cols[c][r]));
+  const vs: Array<{ start: number; vec: number[] }> = [];
+
+  for (let k = 0; k < n; k++) {
+    const x: number[] = [];
+    for (let r = k; r < m; r++) x.push(A[r][k]);
+    const nx = normVec(x);
+    if (nx < 1e-30) continue;
+    const sign = x[0] >= 0 ? 1 : -1;
+    const v = [...x];
+    v[0] += sign * nx;
+    const nv = normVec(v);
+    for (let i = 0; i < v.length; i++) v[i] /= nv;
+    vs.push({ start: k, vec: v });
+
+    // Apply H_k = I - 2 v v^T to A[k:m, k:n]
+    for (let c = k; c < n; c++) {
+      let s = 0;
+      for (let i = 0; i < v.length; i++) s += v[i] * A[k + i][c];
+      for (let i = 0; i < v.length; i++) A[k + i][c] -= 2 * s * v[i];
+    }
+  }
+
+  // Explicitly form thin Q (m x n) by applying reflectors in reverse to I_{m x n}
+  const Qcols: number[][] = Array.from({ length: n }, (_, c) =>
+    Array.from({ length: m }, (_, r) => (r === c ? 1 : 0)),
+  );
+  for (let idx = vs.length - 1; idx >= 0; idx--) {
+    const { start, vec } = vs[idx];
+    for (let c = start; c < n; c++) {
+      let s = 0;
+      for (let i = 0; i < vec.length; i++) s += vec[i] * Qcols[c][start + i];
+      for (let i = 0; i < vec.length; i++) Qcols[c][start + i] -= 2 * s * vec[i];
+    }
+  }
+  return Qcols;
+}
+
+function symMatrixSpectralNorm(E: number[][]): number {
+  // Cyclic Jacobi eigenvalues for small symmetric matrix E (4x4) -> max |lambda_i|
+  const n = E.length;
+  const M = E.map((row) => [...row]);
+  for (let sweep = 0; sweep < 14; sweep++) {
+    for (let p = 0; p < n; p++) {
+      for (let q = p + 1; q < n; q++) {
+        const apq = M[p][q];
+        if (Math.abs(apq) < 1e-28) continue;
+        const tau = (M[q][q] - M[p][p]) / (2 * apq);
+        const t = tau >= 0 ? 1 / (tau + Math.sqrt(1 + tau * tau)) : -1 / (-tau + Math.sqrt(1 + tau * tau));
+        const c = 1 / Math.sqrt(1 + t * t);
+        const s = t * c;
+        const app = M[p][p] - t * apq;
+        const aqq = M[q][q] + t * apq;
+        M[p][p] = app;
+        M[q][q] = aqq;
+        M[p][q] = 0;
+        M[q][p] = 0;
+        for (let r = 0; r < n; r++) {
+          if (r === p || r === q) continue;
+          const mrp = c * M[r][p] - s * M[r][q];
+          const mrq = s * M[r][p] + c * M[r][q];
+          M[r][p] = mrp;
+          M[p][r] = mrp;
+          M[r][q] = mrq;
+          M[q][r] = mrq;
+        }
+      }
+    }
+  }
+  let maxEig = 0;
+  for (let i = 0; i < n; i++) maxEig = Math.max(maxEig, Math.abs(M[i][i]));
+  return maxEig;
+}
+
+function orthLossMetrics(Q: number[][]): { norm2: number; maxOffDiag: number; gramDiff: number[][] } {
+  const n = Q.length;
+  const E: number[][] = Array.from({ length: n }, () => new Array<number>(n).fill(0));
+  let maxOff = 0;
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      const val = dotVec(Q[i], Q[j]) - (i === j ? 1 : 0);
+      E[i][j] = val;
+      if (i !== j) maxOff = Math.max(maxOff, Math.abs(val));
+    }
+  }
+  return { norm2: Math.max(symMatrixSpectralNorm(E), 1e-16), maxOffDiag: maxOff, gramDiff: E };
+}
+
+function AcmQrHouseholderLab({ onJumpToExam }: LabWidgetProps) {
+  const [labMode, setLabMode] = useState<QrLabMode>('qr');
+  const [logKappa, setLogKappa] = useState(5.0);
+  const [eigRatio, setEigRatio] = useState(0.85);
+  const [shiftSigma, setShiftSigma] = useState(3.85);
+
+  const sim = useMemo(() => {
+    const epsCur = 2 * Math.pow(10, -logKappa);
+    const colsCur = buildLauchliCols(epsCur);
+    const curCgs = orthLossMetrics(qrCgs(colsCur));
+    const curMgs = orthLossMetrics(qrMgs(colsCur));
+    const curHh = orthLossMetrics(qrHouseholder(colsCur));
+
+    const logKGrid = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5];
+    const cgsCurve: number[] = [];
+    const mgsCurve: number[] = [];
+    const hhCurve: number[] = [];
+    for (const lk of logKGrid) {
+      const cols = buildLauchliCols(2 * Math.pow(10, -lk));
+      cgsCurve.push(orthLossMetrics(qrCgs(cols)).norm2);
+      mgsCurve.push(orthLossMetrics(qrMgs(cols)).norm2);
+      hhCurve.push(orthLossMetrics(qrHouseholder(cols)).norm2);
+    }
+
+    // Power Method, Shifted Inverse Iteration & Rayleigh Quotient Iteration on diag(4, 4r, 1, 0.5)
+    const eigs = [4.0, 4.0 * eigRatio, 1.0, 0.5];
+    const steps = 16;
+    const initV = [0.5, 0.5, 0.5, 0.5];
+    const sinTheta = (v: number[]) => Math.max(Math.sqrt(Math.max(0, 1 - v[0] * v[0])), 1e-16);
+
+    const normalize = (v: number[]) => {
+      const nv = normVec(v);
+      return nv > 1e-30 ? v.map((x) => x / nv) : v;
+    };
+
+    // Power iteration
+    let vp = [...initV];
+    const powerSin: number[] = [sinTheta(vp)];
+    for (let k = 0; k < steps; k++) {
+      vp = normalize(vp.map((x, i) => eigs[i] * x));
+      powerSin.push(sinTheta(vp));
+    }
+
+    // Shifted inverse iteration
+    let vi = [...initV];
+    const invSin: number[] = [sinTheta(vi)];
+    for (let k = 0; k < steps; k++) {
+      vi = normalize(
+        vi.map((x, i) => {
+          const d = eigs[i] - shiftSigma;
+          return x / (Math.abs(d) < 1e-9 ? 1e-9 : d);
+        }),
+      );
+      invSin.push(sinTheta(vi));
+    }
+
+    // Rayleigh quotient iteration (cubic convergence for symmetric A)
+    let vr = [...initV];
+    const rqiSin: number[] = [sinTheta(vr)];
+    for (let k = 0; k < steps; k++) {
+      const rq = vr.reduce((acc, x, i) => acc + eigs[i] * x * x, 0);
+      if (sinTheta(vr) <= 1e-15) {
+        rqiSin.push(1e-16);
+        continue;
+      }
+      vr = normalize(
+        vr.map((x, i) => {
+          const d = eigs[i] - rq;
+          return x / (Math.abs(d) < 1e-15 ? 1e-15 : d);
+        }),
+      );
+      rqiSin.push(sinTheta(vr));
+    }
+
+    const invFactor = Math.abs(eigs[0] - shiftSigma) / Math.max(1e-6, Math.abs(eigs[1] - shiftSigma));
+
+    return {
+      kappaCur: Math.pow(10, logKappa),
+      curCgs,
+      curMgs,
+      curHh,
+      logKGrid,
+      cgsCurve,
+      mgsCurve,
+      hhCurve,
+      eigs,
+      steps,
+      powerSin,
+      invSin,
+      rqiSin,
+      invFactor,
+    };
+  }, [logKappa, eigRatio, shiftSigma]);
+
+  // Left Panel bounds
+  const L = { x0: 46, x1: 320, y0: 34, y1: 274 };
+  // Right Panel bounds
+  const R = { x0: 392, x1: 656, y0: 34, y1: 274 };
+  const mapLK = (lk: number) => R.x0 + ((lk - 1) / 6.5) * (R.x1 - R.x0);
+  const mapLogLoss = (e: number) => {
+    const lg = clamp(Math.log10(Math.max(e, 1e-16)), -16.5, 0.5);
+    return R.y1 - ((lg + 16.5) / 17.0) * (R.y1 - R.y0);
+  };
+  const mapStepK = (k: number) => R.x0 + (k / sim.steps) * (R.x1 - R.x0);
+  const mapLogSin = (s: number) => {
+    const lg = clamp(Math.log10(Math.max(s, 1e-16)), -16, 0.2);
+    return R.y1 - ((lg + 16) / 16.2) * (R.y1 - R.y0);
+  };
+
+  const cgsPath = pointsToPath(sim.logKGrid.map((lk, i) => [mapLK(lk), mapLogLoss(sim.cgsCurve[i])] as const));
+  const mgsPath = pointsToPath(sim.logKGrid.map((lk, i) => [mapLK(lk), mapLogLoss(sim.mgsCurve[i])] as const));
+  const hhPath = pointsToPath(sim.logKGrid.map((lk, i) => [mapLK(lk), mapLogLoss(sim.hhCurve[i])] as const));
+
+  const powPath = pointsToPath(sim.powerSin.map((s, k) => [mapStepK(k), mapLogSin(s)] as const));
+  const invPath = pointsToPath(sim.invSin.map((s, k) => [mapStepK(k), mapLogSin(s)] as const));
+  const rqiPath = pointsToPath(sim.rqiSin.map((s, k) => [mapStepK(k), mapLogSin(s)] as const));
+
+  const qrBars = [
+    { label: 'CGS', val: sim.curCgs.norm2, color: PALETTE.red },
+    { label: 'MGS', val: sim.curMgs.norm2, color: PALETTE.amber },
+    { label: 'Householder', val: sim.curHh.norm2, color: PALETTE.green },
+  ];
+
+  return (
+    <LabShell
+      labId="acm-qr-householder"
+      title="CGS、MGS 与 Householder QR 正交性损失与幂法收敛实验台"
+      subtitle={'在病态 Läuchli 矩阵上实算三种 QR 的 $\\|Q^T Q - I\\|_2$ 随 $\\kappa(A)$ 增长规律，并切换观察幂法、带位移反幂法与 Rayleigh 商三次收敛'}
+      moduleTag="模块 3 · QR 分解与特征值"
+      examProblemId="acm-p-5"
+      examLinkLabel="直达 2026 P4 精讲"
+      onJumpToExam={onJumpToExam}
+      onReset={() => {
+        setLabMode('qr');
+        setLogKappa(5.0);
+        setEigRatio(0.85);
+        setShiftSigma(3.85);
+      }}
+      prediction={{
+        question: '在 IEEE-754 双精度（$u\\approx 1.1\\times 10^{-16}$）下对条件数 $\\kappa(A)=10^6$ 的病态矩阵作 QR 分解，经典 Gram–Schmidt（CGS）、修正 Gram–Schmidt（MGS）与 Householder 反射的正交性损失 $\\|Q^T Q-I\\|_2$ 分别约为哪个量级？',
+        options: [
+          '三者数学上等价，因此在双精度浮点下均保持在 $10^{-16}$ 量级',
+          'CGS 约为 $\\kappa^2 u \\sim 10^{-4}$，MGS 约为 $\\kappa u \\sim 10^{-10}$，Householder 稳定维持在 $u \\sim 10^{-16}$',
+          'CGS 与 MGS 均为 $\\kappa u$，只有 Householder 为 $\\kappa^2 u$',
+          'Householder 反射随条件数线性恶化，而 CGS 保持正交',
+        ],
+        correctIndex: 1,
+        explanation: '在浮点舍入下，CGS 丢失正交性呈 $O(\\kappa(A)^2 u)$ 暴涨，Björck 证明 MGS 将其改善为 $O(\\kappa(A) u)$，而 Householder 通过显式正交反射累积矩阵使 $\\|Q^T Q - I\\|_2 = O(u)$ 与条件数无关。',
+      }}
+      experimentPrompt="拖动 log₁₀κ(A) 从 1 升至 7.5 对比双对数图上 CGS（斜率 +2）、MGS（斜率 +1）与 Householder（水平 10⁻¹⁶），再切至「幂法与反幂法」调节谱比与位移 σ。"
+      stateSummary={
+        labMode === 'qr'
+          ? `κ(A) ≈ 10^${fmt(logKappa, 1)} · ‖QᵀQ−I‖₂：CGS = ${fmtSci(sim.curCgs.norm2)} · MGS = ${fmtSci(sim.curMgs.norm2)} · Householder = ${fmtSci(sim.curHh.norm2)}`
+          : `谱比 |λ₂/λ₁|=${fmt(eigRatio, 2)} · 位移 σ=${fmt(shiftSigma, 2)} · 第 8 步角误差：幂法 ${fmtSci(sim.powerSin[8])} · 反幂法 ${fmtSci(sim.invSin[8])} · RQI ${fmtSci(sim.rqiSin[8])}`
+      }
+      equations={
+        labMode === 'qr'
+          ? [
+              `双精度实算正交性误差 $\\|Q^T Q - I\\|_2$：CGS $= ${fmtSci(sim.curCgs.norm2)},\\quad$ MGS $= ${fmtSci(sim.curMgs.norm2)},\\quad$ Householder $= ${fmtSci(sim.curHh.norm2)}$`,
+              `渐近标度律（$u\\approx 1.11\\times 10^{-16}$）：$\\kappa^2 u \\approx ${fmtSci(sim.kappaCur * sim.kappaCur * 1.11e-16)},\\qquad \\kappa u \\approx ${fmtSci(sim.kappaCur * 1.11e-16)}$`,
+            ]
+          : [
+              `特征谱 $\\sigma(A)=\\{4,\\; ${fmt(sim.eigs[1], 2)},\\; 1,\\; 0.5\\}$：幂法速率 $|\\lambda_2/\\lambda_1|=${fmt(eigRatio, 2)}$，反幂法速率 $\\left|\\frac{\\lambda_1-\\sigma}{\\lambda_2-\\sigma}\\right|=${fmt(sim.invFactor, 3)}$`,
+              `第 4 步特征向量正弦角 $\\sin\\theta_4$：幂法 $= ${fmtSci(sim.powerSin[4])},\\quad$ 反幂法 $= ${fmtSci(sim.invSin[4])},\\quad$ RQI（三次收敛） $= ${fmtSci(sim.rqiSin[4])}$`,
+            ]
+      }
+      controls={
+        <>
+          {labMode === 'qr' ? (
+            <label className="lab-slider">
+              <div className="lab-slider__top">
+                <span>Läuchli 矩阵条件数 log₁₀κ(A)</span>
+                <span className="lab-slider__val">10^{fmt(logKappa, 1)}</span>
+              </div>
+              <input type="range" min={1} max={7.5} step={0.5} value={logKappa} onChange={(e) => setLogKappa(Number(e.target.value))} />
+            </label>
+          ) : (
+            <>
+              <label className="lab-slider">
+                <div className="lab-slider__top">
+                  <span>主次特征值比 λ₂ / λ₁</span>
+                  <span className="lab-slider__val">{fmt(eigRatio, 2)}</span>
+                </div>
+                <input type="range" min={0.25} max={0.95} step={0.05} value={eigRatio} onChange={(e) => setEigRatio(Number(e.target.value))} />
+              </label>
+              <label className="lab-slider">
+                <div className="lab-slider__top">
+                  <span>反幂法位移 σ（目标 λ₁=4.0）</span>
+                  <span className="lab-slider__val">σ = {fmt(shiftSigma, 2)}</span>
+                </div>
+                <input type="range" min={3.1} max={4.4} step={0.05} value={shiftSigma} onChange={(e) => setShiftSigma(Number(e.target.value))} />
+              </label>
+            </>
+          )}
+          <div className="btn-group" style={{ alignItems: 'center' }}>
+            <button
+              type="button"
+              className={`btn btn--xs ${labMode === 'qr' ? 'btn--primary' : 'btn--secondary'}`}
+              onClick={() => setLabMode('qr')}
+            >
+              QR 正交性损失
+            </button>
+            <button
+              type="button"
+              className={`btn btn--xs ${labMode === 'eigen' ? 'btn--primary' : 'btn--secondary'}`}
+              onClick={() => setLabMode('eigen')}
+            >
+              幂法与反幂法收敛
+            </button>
+          </div>
+        </>
+      }
+    >
+      <svg viewBox="0 0 680 310" width="680" height="310" role="img" aria-label="QR 正交性损失与特征值迭代收敛图">
+        <rect x="0" y="0" width="680" height="310" fill={PALETTE.bg} />
+        {/* Left Panel */}
+        <rect x="12" y="12" width="322" height="286" fill={PALETTE.panel} stroke={PALETTE.border} strokeWidth="1" />
+        {labMode === 'qr' ? (
+          <>
+            <text x="24" y="27" fontSize="11.5" fontWeight="700" fill={PALETTE.ink}>
+              当前 κ≈10^{fmt(logKappa, 1)} 的对数正交误差柱图
+            </text>
+            {[0, -4, -8, -12, -16].map((lv) => {
+              const y = L.y1 - ((lv + 16.5) / 17.0) * (L.y1 - L.y0);
+              return (
+                <g key={lv}>
+                  <line x1={L.x0} y1={y} x2={L.x1} y2={y} stroke={PALETTE.grid} />
+                  <text x={L.x0 - 6} y={y + 3} textAnchor="end" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                    10^{lv}
+                  </text>
+                </g>
+              );
+            })}
+            <line x1={L.x0} y1={L.y0} x2={L.x0} y2={L.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+            <line x1={L.x0} y1={L.y1} x2={L.x1} y2={L.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+            {qrBars.map((bar, idx) => {
+              const lg = clamp(Math.log10(Math.max(bar.val, 1e-16)), -16.5, 0.5);
+              const yTop = L.y1 - ((lg + 16.5) / 17.0) * (L.y1 - L.y0);
+              const bx = 76 + idx * 82;
+              return (
+                <g key={bar.label}>
+                  <rect x={bx} y={yTop} width="46" height={Math.max(3, L.y1 - yTop)} fill={bar.color} fillOpacity="0.82" stroke={PALETTE.ink} strokeWidth="1" />
+                  <text x={bx + 23} y={Math.max(L.y0 + 11, yTop - 5)} textAnchor="middle" fontSize="8.8" fontWeight="700" fontFamily={MONO_FONT} fill={bar.color}>
+                    {fmtSci(bar.val)}
+                  </text>
+                  <text x={bx + 23} y={L.y1 + 14} textAnchor="middle" fontSize="10" fontWeight="700" fill={PALETTE.ink}>
+                    {bar.label}
+                  </text>
+                </g>
+              );
+            })}
+          </>
+        ) : (
+          <>
+            <text x="24" y="27" fontSize="11.5" fontWeight="700" fill={PALETTE.ink}>
+              实对称矩阵特征谱与位移 σ 相对位置
+            </text>
+            <line x1="36" y1="156" x2="312" y2="156" stroke={PALETTE.ink} strokeWidth="1.5" />
+            {[0, 1, 2, 3, 4, 4.5].map((v) => {
+              const px = 42 + (v / 4.5) * 260;
+              return (
+                <g key={v}>
+                  <line x1={px} y1="151" x2={px} y2="161" stroke={PALETTE.muted} />
+                  <text x={px} y="176" textAnchor="middle" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                    {v}
+                  </text>
+                </g>
+              );
+            })}
+            {sim.eigs.map((ev, i) => {
+              const px = 42 + (ev / 4.5) * 260;
+              return (
+                <g key={i}>
+                  <circle cx={px} cy="156" r="5.5" fill={i === 0 ? PALETTE.blue : PALETTE.red} stroke={PALETTE.bg} strokeWidth="1.4" />
+                  <text x={px} y={i % 2 === 0 ? '138' : '124'} textAnchor="middle" fontSize="9.5" fontWeight="700" fontFamily={MONO_FONT} fill={i === 0 ? PALETTE.blue : PALETTE.red}>
+                    λ{i + 1}={fmt(ev, 2)}
+                  </text>
+                </g>
+              );
+            })}
+            {/* Shift sigma marker */}
+            <line
+              x1={42 + (shiftSigma / 4.5) * 260}
+              y1="96"
+              x2={42 + (shiftSigma / 4.5) * 260}
+              y2="210"
+              stroke={PALETTE.green}
+              strokeWidth="2"
+              strokeDasharray="4 3"
+            />
+            <text x={42 + (shiftSigma / 4.5) * 260} y="226" textAnchor="middle" fontSize="10" fontWeight="700" fontFamily={MONO_FONT} fill={PALETTE.green}>
+              位移 σ={fmt(shiftSigma, 2)}
+            </text>
+            <text x="28" y="262" fontSize="9.5" fill={PALETTE.muted}>
+              反幂法将 (A−σI)⁻¹ 的主导特征值放大为 1/|λ₁−σ|
+            </text>
+          </>
+        )}
+
+        {/* Right Panel */}
+        <rect x="346" y="12" width="322" height="286" fill={PALETTE.panel} stroke={PALETTE.border} strokeWidth="1" />
+        <line x1={R.x0} y1={R.y0} x2={R.x0} y2={R.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        <line x1={R.x0} y1={R.y1} x2={R.x1} y2={R.y1} stroke={PALETTE.ink} strokeWidth="1.2" />
+        {labMode === 'qr' ? (
+          <>
+            <text x="358" y="27" fontSize="11.5" fontWeight="700" fill={PALETTE.ink}>
+              双对数标度：log₁₀‖QᵀQ−I‖₂ vs log₁₀κ(A)
+            </text>
+            {[0, -4, -8, -12, -16].map((lv) => {
+              const y = mapLogLoss(Math.pow(10, lv));
+              return (
+                <g key={lv}>
+                  <line x1={R.x0} y1={y} x2={R.x1} y2={y} stroke={PALETTE.grid} />
+                  <text x={R.x0 - 6} y={y + 3} textAnchor="end" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                    10^{lv}
+                  </text>
+                </g>
+              );
+            })}
+            {[1, 3, 5, 7].map((lk) => (
+              <text key={lk} x={mapLK(lk)} y={R.y1 + 13} textAnchor="middle" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                10^{lk}
+              </text>
+            ))}
+            <line x1={mapLK(logKappa)} y1={R.y0} x2={mapLK(logKappa)} y2={R.y1} stroke={PALETTE.blue} strokeDasharray="3 3" strokeWidth="1.4" />
+            <path d={cgsPath} fill="none" stroke={PALETTE.red} strokeWidth="2.3" />
+            <path d={mgsPath} fill="none" stroke={PALETTE.amber} strokeWidth="2.3" />
+            <path d={hhPath} fill="none" stroke={PALETTE.green} strokeWidth="2.3" />
+            <text x={R.x0 + 6} y={R.y0 + 13} fontSize="9.5" fontWeight="700" fill={PALETTE.red}>
+              — CGS ~ κ²u
+            </text>
+            <text x={R.x0 + 6} y={R.y0 + 26} fontSize="9.5" fontWeight="700" fill={PALETTE.amber}>
+              — MGS ~ κu
+            </text>
+            <text x={R.x0 + 6} y={R.y0 + 39} fontSize="9.5" fontWeight="700" fill={PALETTE.green}>
+              — Householder ~ u
+            </text>
+          </>
+        ) : (
+          <>
+            <text x="358" y="27" fontSize="11.5" fontWeight="700" fill={PALETTE.ink}>
+              主特征向量角误差 log₁₀(sin θ_k)
+            </text>
+            {[0, -4, -8, -12, -16].map((lv) => {
+              const y = mapLogSin(Math.pow(10, lv));
+              return (
+                <g key={lv}>
+                  <line x1={R.x0} y1={y} x2={R.x1} y2={y} stroke={PALETTE.grid} />
+                  <text x={R.x0 - 6} y={y + 3} textAnchor="end" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                    10^{lv}
+                  </text>
+                </g>
+              );
+            })}
+            {[0, 4, 8, 12, 16].map((k) => (
+              <text key={k} x={mapStepK(k)} y={R.y1 + 13} textAnchor="middle" fontSize="9.5" fontFamily={MONO_FONT} fill={PALETTE.muted}>
+                k={k}
+              </text>
+            ))}
+            <path d={powPath} fill="none" stroke={PALETTE.red} strokeWidth="2.2" />
+            <path d={invPath} fill="none" stroke={PALETTE.blue} strokeWidth="2.3" />
+            <path d={rqiPath} fill="none" stroke={PALETTE.green} strokeWidth="2.4" />
+            <text x={R.x1 - 4} y={R.y0 + 13} textAnchor="end" fontSize="9.5" fontWeight="700" fill={PALETTE.red}>
+              — 幂法（速率 λ₂/λ₁）
+            </text>
+            <text x={R.x1 - 4} y={R.y0 + 26} textAnchor="end" fontSize="9.5" fontWeight="700" fill={PALETTE.blue}>
+              — 带位移反幂法
+            </text>
+            <text x={R.x1 - 4} y={R.y0 + 39} textAnchor="end" fontSize="9.5" fontWeight="700" fill={PALETTE.green}>
+              — Rayleigh 商迭代（三次）
+            </text>
+          </>
+        )}
+      </svg>
+    </LabShell>
+  );
+}
+
 export const YAU_LABS_PART1: Record<string, ComponentType<LabWidgetProps>> = {
   'acm-runge': AcmRungeLab,
+  'acm-fft-aliasing': AcmFftAliasingLab,
   'acm-newton': AcmNewtonLab,
+  'acm-bfgs-steepest': AcmBfgsSteepestLab,
   'acm-svd-cg': AcmSvdCgLab,
+  'acm-qr-householder': AcmQrHouseholderLab,
 };

@@ -762,7 +762,7 @@
           "totalPages": 1018
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2026-q1-0",
@@ -842,7 +842,7 @@
           "totalPages": 605
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-bfgs-steepest",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2026-q2-0",
@@ -1002,7 +1002,7 @@
           "totalPages": 723
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2026-q4-0",
@@ -1190,7 +1190,7 @@
       "score": "20分",
       "stemMarkdown": "### Problem 1 · Optimal Order of a Multipoint Root-Finding Method\n\nConsider the multipoint iteration method\n\n$$x_{k+1} = x_k - \\alpha \\frac{f(x_k)}{f'\\!\\big(x_k - \\beta f(x_k)/f'(x_k)\\big)},$$\n\nwhere $\\alpha$ and $\\beta$ are arbitrary parameters, for solving $f(x)=0$. Determine the values of $\\alpha$ and $\\beta$ such that the multipoint method achieves the highest possible order of convergence for finding a simple root $\\xi$ of $f(x)=0$.",
       "options": [],
-      "answerMarkdown": "**完整推导与参考解答（Nonlinear Equations）：**\n\n设 $e_k = x_k - \\xi$，$c_j = \\frac{f^{(j)}(\\xi)}{j! f'(\\xi)}$（$j\\ge 2$）。展开至三阶：\n\n$$\\frac{f(x_k)}{f'(\\xi)} = e_k + c_2 e_k^2 + c_3 e_k^3 + \\mathcal{O}(e_k^4), \\qquad \\frac{f(x_k)}{f'(x_k)} = e_k - c_2 e_k^2 + \\mathcal{O}(e_k^3)$$\n\n记内点偏移 $\\delta_k = e_k - \\beta\\frac{f(x_k)}{f'(x_k)} = (1-\\beta)e_k + \\beta c_2 e_k^2 + \\mathcal{O}(e_k^3)$，代入 $f'$ 展开式：\n\n$$\\frac{f'(\\xi+\\delta_k)}{f'(\\xi)} = 1 + 2c_2(1-\\beta)e_k + \\big[2\\beta c_2^2 + 3c_3(1-\\beta)^2\\big]e_k^2 + \\mathcal{O}(e_k^3)$$\n\n求商并代入迭代格式：\n\n$$e_{k+1} = (1-\\alpha)e_k + \\alpha(1-2\\beta)c_2 e_k^2 + \\alpha\\Big[(4\\beta^2-6\\beta+2)c_2^2 + (3\\beta^2-6\\beta+2)c_3\\Big]e_k^3 + \\mathcal{O}(e_k^4)$$\n\n为对任意光滑函数消去一阶与二阶项，唯一解为 **$\\alpha = 1,\\; \\beta = \\frac{1}{2}$**。代回得：\n\n$$e_{k+1} = \\left(c_2^2 - \\frac{1}{4}c_3\\right)e_k^3 + \\mathcal{O}(e_k^4)$$\n\n一般情形下系数非零，故最高收敛阶为 **3 阶**。",
+      "answerMarkdown": "**完整推导与参考解答（Nonlinear Equations）：**\n\n设 $e_k = x_k - \\xi$，$c_j = \\frac{f^{(j)}(\\xi)}{j! f'(\\xi)}$（$j\\ge 2$）。展开至三阶：\n\n$$\\frac{f(x_k)}{f'(\\xi)} = e_k + c_2 e_k^2 + c_3 e_k^3 + \\mathcal{O}(e_k^4), \\qquad \\frac{f(x_k)}{f'(x_k)} = e_k - c_2 e_k^2 + \\mathcal{O}(e_k^3)$$\n\n记内点偏移 $\\delta_k = e_k - \\beta\\frac{f(x_k)}{f'(x_k)} = (1-\\beta)e_k + \\beta c_2 e_k^2 + \\mathcal{O}(e_k^3)$，代入 $f'$ 展开式：\n\n$$\\frac{f'(\\xi+\\delta_k)}{f'(\\xi)} = 1 + 2c_2(1-\\beta)e_k + \\big[2\\beta c_2^2 + 3c_3(1-\\beta)^2\\big]e_k^2 + \\mathcal{O}(e_k^3)$$\n\n求商并代入迭代格式：\n\n$$e_{k+1} = (1-\\alpha)e_k + \\alpha(1-2\\beta)c_2 e_k^2 + \\alpha\\Big[(-4\\beta^2+8\\beta-2)c_2^2 + (3\\beta^2-6\\beta+2)c_3\\Big]e_k^3 + \\mathcal{O}(e_k^4)$$\n\n为对任意光滑函数消去一阶与二阶项，唯一解为 **$\\alpha = 1,\\; \\beta = \\frac{1}{2}$**。代回得：\n\n$$e_{k+1} = \\left(c_2^2 - \\frac{1}{4}c_3\\right)e_k^3 + \\mathcal{O}(e_k^4)$$\n\n一般情形下系数非零，故最高收敛阶为 **3 阶**。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -1311,7 +1311,7 @@
           "totalPages": 723
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2025-q2-0",
@@ -1738,7 +1738,7 @@
       "score": "20分",
       "stemMarkdown": "### Problem 2 · Composite Trapezoid Rule on $[0,\\infty)$: Domain Truncation vs. Change of Variable\n\nConsider $\\int_0^\\infty f(x)\\,\\mathrm{d}x$, where $f$ is smooth, $f'(0)\\ne 0$, and $f(x)\\sim c x^{-1-\\alpha}$ ($\\alpha>0$) as $x\\to\\infty$.\n\n1. **(a)** Apply the equispaced composite trapezoid rule with $n$ subintervals to $\\int_0^L f(x)\\,\\mathrm{d}x$. Give the asymptotic error formula as $n\\to\\infty$ with $L$ fixed.\n2. **(b)** Using (a) to approximate $\\int_0^\\infty f(x)\\,\\mathrm{d}x$, how should $L$ grow with $n$ to optimize the total asymptotic error decay, and what is the optimal rate?\n3. **(c)** Make the change of variable $x = \\frac{L(1+y)}{1-y}$ ($y=\\frac{x-L}{x+L}$) to obtain $\\int_{-1}^1 F_L(y)\\,\\mathrm{d}y$ and apply the equispaced composite trapezoid rule. Find the asymptotic error rate for fixed $L$.\n4. **(d)** Depending on $\\alpha$, which method (domain truncation or change-of-variable) is preferable?",
       "options": [],
-      "answerMarkdown": "**完整推导与参考解答（Numerical Quadrature）：**\n\n**(a) 固定 $L$ 的 Euler-Maclaurin 误差：** 步长 $h=L/n$，由 Euler-Maclaurin 公式：\n\n$$E_{\\text{trap}} = T_n - \\int_0^L f(x)\\,\\mathrm{d}x = \\frac{L^2}{12 n^2}\\big(f'(L)-f'(0)\\big) + \\mathcal{O}\\!\\left(\\frac{L^4}{n^4}\\right) \\sim -\\frac{f'(0)L^2}{12 n^2}$$\n\n**(b) 最优截断 $L(n)$ 与总误差阶：** 总误差包含截断误差 $\\int_L^\\infty f(x)\\,\\mathrm{d}x = \\mathcal{O}(L^{-\\alpha})$ 与离散误差 $\\mathcal{O}(L^2 n^{-2})$。平衡两项 $L^{-\\alpha} \\asymp L^2 n^{-2}$ 得：\n\n$$L(n) \\asymp n^{\\frac{2}{\\alpha+2}}, \\qquad E_{\\text{total}} = \\mathcal{O}\\!\\left(n^{-\\frac{2\\alpha}{\\alpha+2}}\\right)$$\n\n**(c) 代换法误差：** 令 $x=\\frac{L(1+y)}{1-y}$，则 $\\frac{\\mathrm{d}x}{\\mathrm{d}y}=\\frac{2L}{(1-y)^2}$，被积函数 $F_L(y)=\\frac{2L}{(1-y)^2}f\\!\\left(\\frac{L(1+y)}{1-y}\\right)$。当 $y\\to 1^-$ 时，$x\\sim 2L(1-y)^{-1}$，故：\n\n$$F_L(y) \\sim C(1-y)^{\\alpha - 1}$$\n- 在 $y=-1$ 处光滑，端点奇阶导数 $F_L'(-1)=2L f'(0)\\ne 0$ 贡献经典 $\\mathcal{O}(n^{-2})$ 误差；\n- 在 $y=1^-$ 处端点代数奇性 $(1-y)^{\\alpha-1}$ 经 Euler-Maclaurin 推广定理贡献 $\\mathcal{O}(n^{-\\alpha})$ 误差（若 $\\alpha$ 为正整数则退化至更高阶）。综合误差阶为 $\\mathcal{O}\\!\\left(n^{-\\min(2, \\alpha)}\\right)$（当 $\\alpha\\ge 2$ 时达饱和二阶 $\\mathcal{O}(n^{-2})$）。\n\n**(d) 方法优劣比较：** 比较衰减指数 $\\frac{2\\alpha}{\\alpha+2}$ 与 $\\min(2,\\alpha)$：\n- 当 $0 < \\alpha < 2$ 时，有 $\\frac{2\\alpha}{\\alpha+2} < \\alpha$ 恒成立吗？检验：$\\frac{2\\alpha}{\\alpha+2} < \\alpha \\iff 2 < \\alpha+2 \\iff \\alpha > 0$!事实上对**任意 $\\alpha>0$**，只要 $\\alpha\\in(0,2)$ 均有 $\\alpha > \\frac{2\\alpha}{\\alpha+2}$，而当 $\\alpha\\ge 2$ 时仍有 $2 > \\frac{2\\alpha}{\\alpha+2}$!故在渐近收敛阶上**变量代换法对所有 $\\alpha>0$ 均严格优于固定阶截断法**（但需注意当 $0<\\alpha\\le 1$ 时 $F_L(1)$ 奇异或发散，需用开型/中点规则避开端点 $y=1$）。",
+      "answerMarkdown": "**完整推导与参考解答（Numerical Quadrature）：**\n\n**(a) 固定 $L$ 的 Euler-Maclaurin 误差：** 步长 $h=L/n$，由 Euler-Maclaurin 公式：\n\n$$E_{\\text{trap}} = T_n - \\int_0^L f(x)\\,\\mathrm{d}x = \\frac{L^2}{12 n^2}\\big(f'(L)-f'(0)\\big) + \\mathcal{O}\\!\\left(\\frac{L^4}{n^4}\\right) \\sim -\\frac{f'(0)L^2}{12 n^2}$$\n\n**(b) 最优截断 $L(n)$ 与总误差阶：** 总误差包含截断误差 $\\int_L^\\infty f(x)\\,\\mathrm{d}x = \\mathcal{O}(L^{-\\alpha})$ 与离散误差 $\\mathcal{O}(L^2 n^{-2})$。平衡两项 $L^{-\\alpha} \\asymp L^2 n^{-2}$ 得：\n\n$$L(n) \\asymp n^{\\frac{2}{\\alpha+2}}, \\qquad E_{\\text{total}} = \\mathcal{O}\\!\\left(n^{-\\frac{2\\alpha}{\\alpha+2}}\\right)$$\n\n**(c) 代换法误差：** 令 $x=\\frac{L(1+y)}{1-y}$，则 $\\frac{\\mathrm{d}x}{\\mathrm{d}y}=\\frac{2L}{(1-y)^2}$，被积函数 $F_L(y)=\\frac{2L}{(1-y)^2}f\\!\\left(\\frac{L(1+y)}{1-y}\\right)$。当 $y\\to 1^-$ 时，$x\\sim 2L(1-y)^{-1}$，故：\n\n$$F_L(y) \\sim C(1-y)^{\\alpha - 1}$$\n- 在 $y=-1$ 处光滑，端点一阶导数 $F_L'(-1)=\\frac{L}{2}f(0)+\\frac{L^2}{4}f'(0)$ 一般非零，贡献经典 $\\mathcal{O}(n^{-2})$ 误差；\n- 在 $y=1^-$ 处端点代数奇性 $(1-y)^{\\alpha-1}$ 经 Euler-Maclaurin 推广定理贡献 $\\mathcal{O}(n^{-\\alpha})$ 误差（若 $\\alpha$ 为正整数则退化至更高阶）。综合误差阶为 $\\mathcal{O}\\!\\left(n^{-\\min(2, \\alpha)}\\right)$（当 $\\alpha\\ge 2$ 时达饱和二阶 $\\mathcal{O}(n^{-2})$）。\n\n**(d) 方法优劣比较：** 比较衰减指数 $\\frac{2\\alpha}{\\alpha+2}$ 与 $\\min(2,\\alpha)$：\n- 当 $0 < \\alpha < 2$ 时，直接比较得 $\\frac{2\\alpha}{\\alpha+2} < \\alpha \\iff 2 < \\alpha+2 \\iff \\alpha > 0$；对**任意 $\\alpha>0$**，只要 $\\alpha\\in(0,2)$ 均有 $\\alpha > \\frac{2\\alpha}{\\alpha+2}$，而当 $\\alpha\\ge 2$ 时仍有 $2 > \\frac{2\\alpha}{\\alpha+2}$!故在渐近收敛阶上**变量代换法对所有 $\\alpha>0$ 均严格优于固定阶截断法**（但需注意当 $0<\\alpha\\le 1$ 时 $F_L(1)$ 奇异或发散，需用开型/中点规则避开端点 $y=1$）。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -1788,7 +1788,7 @@
           "totalPages": 397
         }
       ],
-      "diagramType": "acm-runge",
+      "diagramType": "acm-fft-aliasing",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2024-q2-0",
@@ -1817,7 +1817,7 @@
       "score": "20分",
       "stemMarkdown": "### Problem 3 · Second-Kind Chebyshev Polynomials $U_n(x)$ & Gaussian Quadrature\n\nConsider the first-kind Chebyshev polynomial $T_n(x)=\\cos(n\\theta)$ ($x=\\cos\\theta\\in[-1,1]$) and the second-kind Chebyshev polynomials $U_n(x)=\\frac{1}{n+1}T'_{n+1}(x)$ ($n\\ge 0$).\n\n1. **(a)** Derive a recursive formula for computing $U_n(x)$ for all $n\\ge 0$.\n2. **(b)** Show that $\\{U_n\\}$ are orthogonal with respect to $\\langle f,g\\rangle = \\int_{-1}^1 f(x)g(x)\\sqrt{1-x^2}\\,\\mathrm{d}x$.\n3. **(c)** Derive the 2-point Gaussian quadrature rule $\\int_{-1}^1 f(x)\\sqrt{1-x^2}\\,\\mathrm{d}x \\approx \\sum_{j=1}^2 w_j f(x_j)$.",
       "options": [],
-      "answerMarkdown": "**完整推导与参考解答（Orthogonal Polynomials & Quadrature）：**\n\n**(a) 显式与三项递推：** 由 $\\frac{\\mathrm{d}}{\\mathrm{d}x}= -\\frac{1}{\\sin\\theta}\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}$ 得 $U_n(\\cos\\theta) = \\frac{\\sin((n+1)\\theta)}{\\sin\\theta}$。利用三角恒等式 $\\sin((n+2)\\theta)+\\sin(n\\theta)=2\\cos\\theta\\sin((n+1)\\theta)$ 即得：\n\n$$U_0(x)=1,\\quad U_1(x)=2x,\\qquad U_{n+1}(x) = 2x U_n(x) - U_{n-1}(x)\\quad (n\\ge 1)$$\n\n**(b) 正交性证明：** 作换元 $x=\\cos\\theta,\\; \\mathrm{d}x=-\\sin\\theta\\,\\mathrm{d}\\theta$：\n\n$$\\langle U_m, U_n\\rangle = \\int_0^\\pi \\frac{\\sin((m+1)\\theta)}{\\sin\\theta}\\frac{\\sin((n+1)\\theta)}{\\sin\\theta}\\sin^2\\theta\\,\\mathrm{d}\\theta = \\int_0^\\pi \\sin((m+1)\\theta)\\sin((n+1)\\theta)\\,\\mathrm{d}\\theta = \\frac{\\pi}{2}\\delta_{mn}$$\n\n**(c) 2 点高斯求积：** $U_2(x)=4x^2-1$ 的零点即节点：$x_1=-\\frac{1}{2},\\; x_2=\\frac{1}{2}$。由偶对称 $w_1=w_2$ 且对 $f\\equiv 1$ 精确：$w_1+w_2 = \\int_{-1}^1\\sqrt{1-x^2}\\,\\mathrm{d}x = \\frac{\\pi}{2} \\implies w_1=w_2=\\frac{\\pi}{4}$。故：\n\n$$\\int_{-1}^1 f(x)\\sqrt{1-x^2}\\,\\mathrm{d}x \\approx \\frac{\\pi}{4}\\left[f\\!\\left(-\\frac{1}{2}\\right) + f\\!\\left(\\frac{1}{2}\\right)\\right]$$\n\n（可核验对 $f(x)=x^2$：精确值 $\\frac{\\pi}{8}$，求积值 $\\frac{\\pi}{4}(\\frac{1}{4}+\\frac{1}{4})=\\frac{\\pi}{8}$，精确至 3 次多项式！）",
+      "answerMarkdown": "**完整推导与参考解答（Orthogonal Polynomials & Quadrature）：**\n\n**(a) 显式与三项递推：** 由 $\\frac{\\mathrm{d}}{\\mathrm{d}x}= -\\frac{1}{\\sin\\theta}\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}$ 得 $U_n(\\cos\\theta) = \\frac{\\sin((n+1)\\theta)}{\\sin\\theta}$。利用三角恒等式 $\\sin((n+2)\\theta)+\\sin(n\\theta)=2\\cos\\theta\\sin((n+1)\\theta)$ 即得：\n\n$$U_0(x)=1,\\quad U_1(x)=2x,\\qquad U_{n+1}(x) = 2x U_n(x) - U_{n-1}(x)\\quad (n\\ge 1)$$\n\n**(b) 正交性证明：** 作换元 $x=\\cos\\theta,\\; \\mathrm{d}x=-\\sin\\theta\\,\\mathrm{d}\\theta$：\n\n$$\\langle U_m, U_n\\rangle = \\int_0^\\pi \\frac{\\sin((m+1)\\theta)}{\\sin\\theta}\\frac{\\sin((n+1)\\theta)}{\\sin\\theta}\\sin^2\\theta\\,\\mathrm{d}\\theta = \\int_0^\\pi \\sin((m+1)\\theta)\\sin((n+1)\\theta)\\,\\mathrm{d}\\theta = \\frac{\\pi}{2}\\delta_{mn}$$\n\n**(c) 2 点高斯求积：** $U_2(x)=4x^2-1$ 的零点即节点：$x_1=-\\frac{1}{2},\\; x_2=\\frac{1}{2}$。由偶对称 $w_1=w_2$ 且对 $f\\equiv 1$ 精确：$w_1+w_2 = \\int_{-1}^1\\sqrt{1-x^2}\\,\\mathrm{d}x = \\frac{\\pi}{2} \\implies w_1=w_2=\\frac{\\pi}{4}$。故：\n\n$$\\int_{-1}^1 f(x)\\sqrt{1-x^2}\\,\\mathrm{d}x \\approx \\frac{\\pi}{4}\\left[f\\!\\left(-\\frac{1}{2}\\right) + f\\!\\left(\\frac{1}{2}\\right)\\right]$$\n\n（可验证对 $f(x)=x^2$：精确值 $\\frac{\\pi}{8}$，求积值 $\\frac{\\pi}{4}(\\frac{1}{4}+\\frac{1}{4})=\\frac{\\pi}{8}$，精确至 3 次多项式！）",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -1946,7 +1946,7 @@
           "totalPages": 723
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2024-q4-0",
@@ -2104,7 +2104,7 @@
           "totalPages": 1018
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fft-aliasing",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2024-q6-0",
@@ -2183,7 +2183,7 @@
           "totalPages": 397
         }
       ],
-      "diagramType": "acm-runge",
+      "diagramType": "acm-fft-aliasing",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2023-q1-0",
@@ -2292,7 +2292,7 @@
       "score": "20分",
       "stemMarkdown": "### Problem 3 · Power Iteration & Convergence to $\\sqrt{2}$\n\nLet $A\\in\\mathbb{R}^{n\\times n}$ have distinct eigenvalues $|\\lambda_1| > |\\lambda_2| \\ge \\dots \\ge |\\lambda_n| \\ge 0$ with eigenvectors $\\{v_j\\}_{j=1}^n$.\n\n1. **(a)** Show that the power iteration $z_m = \\frac{A^m z_0}{\\|A^m z_0\\|_\\infty} \\to \\pm\\frac{v_1}{\\|v_1\\|_\\infty}$ (for generic $z_0$ having nonzero $v_1$-component).\n2. **(b)** Consider the iteration with $x_0=y_0=1$:\n\n$$x_{n+1} = x_n + y_n, \\qquad y_{n+1} = x_{n+1} + x_n.$$\n\nShow that $y_n / x_n \\to \\sqrt{2}$ as $n\\to\\infty$.",
       "options": [],
-      "answerMarkdown": "**完整推导与参考解答（Eigenvalue Power Method）：**\n\n**(a) 幂法收敛证明：** 将 $z_0 = \\sum_{j=1}^n c_j v_j$ 展开（需前提 $c_1\\ne 0$；题面写 $\\forall z_0$ 须注明对 $c_1\\ne 0$ 成立）。则：\n\n$$A^m z_0 = c_1 \\lambda_1^m \\left(v_1 + \\sum_{j=2}^n \\frac{c_j}{c_1}\\left(\\frac{\\lambda_j}{\\lambda_1}\\right)^m v_j\\right)$$\n\n因 $|\\lambda_j/\\lambda_1|<1$（$j\\ge 2$），括号内向量趋于 $v_1$。取无穷范数归一化：\n\n$$z_m = \\frac{\\operatorname{sign}(c_1\\lambda_1^m)\\big(v_1 + o(1)\\big)}{\\|v_1 + o(1)\\|_\\infty} \\to \\pm\\frac{v_1}{\\|v_1\\|_\\infty}$$\n\n（当 $\\lambda_1>0$ 时符号恒定；$\\lambda_1<0$ 时每步变号）。\n\n**(b) 线性化为 $2\\times 2$ 矩阵幂法：** 将递推写成 $y_{n+1} = 2x_n + y_n$，即：\n\n$$\\begin{pmatrix}x_{n+1}\\\\y_{n+1}\\end{pmatrix} = A\\begin{pmatrix}x_n\\\\y_n\\end{pmatrix}, \\qquad A = \\begin{pmatrix}1 & 1 \\\\ 2 & 1\\end{pmatrix}$$\n\n求 $A$ 的特征对：$(1-\\lambda)^2-2=0 \\implies \\lambda_1 = 1+\\sqrt{2} > |\\lambda_2| = |1-\\sqrt{2}|$，主特征向量 $v_1=(1,\\sqrt{2})^T$，次特征向量 $v_2=(1,-\\sqrt{2})^T$。核验初值 $(1,1)^T = c_1 v_1 + c_2 v_2$ 得 $c_1 = \\frac{1}{2}(1+1/\\sqrt{2})\\ne 0$，由 (a) 立得 $(x_n,y_n)^T$ 趋向 $v_1=(1,\\sqrt{2})^T$ 方向，即 $y_n/x_n \\to \\sqrt{2}$。",
+      "answerMarkdown": "**完整推导与参考解答（Eigenvalue Power Method）：**\n\n**(a) 幂法收敛证明：** 将 $z_0 = \\sum_{j=1}^n c_j v_j$ 展开（需前提 $c_1\\ne 0$；题面写 $\\forall z_0$ 须注明对 $c_1\\ne 0$ 成立）。则：\n\n$$A^m z_0 = c_1 \\lambda_1^m \\left(v_1 + \\sum_{j=2}^n \\frac{c_j}{c_1}\\left(\\frac{\\lambda_j}{\\lambda_1}\\right)^m v_j\\right)$$\n\n因 $|\\lambda_j/\\lambda_1|<1$（$j\\ge 2$），括号内向量趋于 $v_1$。取无穷范数归一化：\n\n$$z_m = \\frac{\\operatorname{sign}(c_1\\lambda_1^m)\\big(v_1 + o(1)\\big)}{\\|v_1 + o(1)\\|_\\infty} \\to \\pm\\frac{v_1}{\\|v_1\\|_\\infty}$$\n\n（当 $\\lambda_1>0$ 时符号恒定；$\\lambda_1<0$ 时每步变号）。\n\n**(b) 线性化为 $2\\times 2$ 矩阵幂法：** 将递推写成 $y_{n+1} = 2x_n + y_n$，即：\n\n$$\\begin{pmatrix}x_{n+1}\\\\y_{n+1}\\end{pmatrix} = A\\begin{pmatrix}x_n\\\\y_n\\end{pmatrix}, \\qquad A = \\begin{pmatrix}1 & 1 \\\\ 2 & 1\\end{pmatrix}$$\n\n求 $A$ 的特征对：$(1-\\lambda)^2-2=0 \\implies \\lambda_1 = 1+\\sqrt{2} > |\\lambda_2| = |1-\\sqrt{2}|$，主特征向量 $v_1=(1,\\sqrt{2})^T$，次特征向量 $v_2=(1,-\\sqrt{2})^T$。验证初值 $(1,1)^T = c_1 v_1 + c_2 v_2$ 得 $c_1 = \\frac{1}{2}(1+1/\\sqrt{2})\\ne 0$，由 (a) 立得 $(x_n,y_n)^T$ 趋向 $v_1=(1,\\sqrt{2})^T$ 方向，即 $y_n/x_n \\to \\sqrt{2}$。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -2342,7 +2342,7 @@
           "totalPages": 723
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2023-q3-0",
@@ -2421,7 +2421,7 @@
           "totalPages": 125
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2023-q4-0",
@@ -2579,7 +2579,7 @@
           "totalPages": 605
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-asymptotic-mc",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2023-q6-0",
@@ -2808,7 +2808,7 @@
           "totalPages": 723
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2022-q3-0",
@@ -2887,7 +2887,7 @@
           "totalPages": 125
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2022-q4-0",
@@ -2993,9 +2993,9 @@
       "num": 6,
       "type": "问答题",
       "score": "20分",
-      "stemMarkdown": "### Problem 6 · Discrete Resource Allocation via Dynamic Programming\n\nYou have \\$60K to invest across 3 options in integer multiples of \\$10K. Investing $d_i\\in\\mathbb{Z}_{\\ge 0}$ units (in \\$10K) into option $i$ yields net profit $r_i(d_i)$ (in \\$1K) with $r_i(0)=0$ and for $d_i>0$:\n\n$$r_1(d_1) = 7d_1 + 2, \\qquad r_2(d_2) = 3d_2 + 7, \\qquad r_3(d_3) = 4d_3 + 5$$\n\n(each multiplied by \\$1K, i.e. $(7d_1+2)\\times 10$ hundred dollars). Solve the integer optimization problem\n\n$$\\max_{d_1,d_2,d_3\\in\\mathbb{Z}_{\\ge 0}} r_1(d_1) + r_2(d_2) + r_3(d_3) \\qquad \\text{s.t.}\\quad d_1 + d_2 + d_3 \\le 6.$$",
+      "stemMarkdown": "### Problem 6 · Discrete Resource Allocation via Dynamic Programming\n\nYou have 60K USD to invest across 3 options in integer multiples of 10K USD. Investing $d_i\\in\\mathbb{Z}_{\\ge 0}$ units (in 10K USD) into option $i$ yields net profit $r_i(d_i)$ (in 1K USD) with $r_i(0)=0$ and for $d_i>0$:\n\n$$r_1(d_1) = 7d_1 + 2, \\qquad r_2(d_2) = 3d_2 + 7, \\qquad r_3(d_3) = 4d_3 + 5$$\n\n(each multiplied by 1K USD, i.e. $(7d_1+2)\\times 10$ hundred USD). Solve the integer optimization problem\n\n$$\\max_{d_1,d_2,d_3\\in\\mathbb{Z}_{\\ge 0}} r_1(d_1) + r_2(d_2) + r_3(d_3) \\qquad \\text{s.t.}\\quad d_1 + d_2 + d_3 \\le 6.$$",
       "options": [],
-      "answerMarkdown": "**官方标准解答精排（2022 Official Solution · Dynamic Programming）：**\n\n以项目序号 $i=1,2,3$ 为阶段、剩余可投单元数 $x_i\\in\\{0,\\dots,6\\}$ 为状态，Bellman 逆向递推方程为：\n\n$$f_i(x_i) = \\max_{0\\le d_i\\le x_i} \\big\\{r_i(d_i) + f_{i+1}(x_i - d_i)\\big\\}, \\qquad f_4(x_4)\\equiv 0$$\n\n1. **阶段 3：** $f_3(0)=0$；对 $x_3\\ge 1$，全投 $d_3^*=x_3$ 得 $f_3(x_3)=4x_3+5$（值表：$0,9,13,17,21,25,29$）。\n2. **阶段 2：** $f_2(0)=0$；对 $x_2\\ge 1$，由于边际收益 $3<4$ 而固定启动奖 $7>5$，最优策略是仅向项目 2 投入 $d_2^*=1$（拿到 $+7$ 固定奖）余下全给项目 3：$f_2(1)=10$，$f_2(x_2)=(3+7)+(4(x_2-1)+5)=4x_2+11$（值表：$0,10,19,23,27,31,35$）。\n3. **阶段 1（$x_1=6$）：** 逐一比对 $d_1\\in\\{0,\\dots,6\\}$ 得 $r_1(d_1)+f_2(6-d_1)$ 依次为 $35, 40, 43, 46, \\mathbf{49}, 47, 44$。\n\n因此最优投资方案为 **$d_1^*=4,\\; d_2^*=1,\\; d_3^*=1$**，最大净收益为 **\\$49,000**（记为 49 千美元）。",
+      "answerMarkdown": "**官方标准解答精排（2022 Official Solution · Dynamic Programming）：**\n\n以项目序号 $i=1,2,3$ 为阶段、剩余可投单元数 $x_i\\in\\{0,\\dots,6\\}$ 为状态，Bellman 逆向递推方程为：\n\n$$f_i(x_i) = \\max_{0\\le d_i\\le x_i} \\big\\{r_i(d_i) + f_{i+1}(x_i - d_i)\\big\\}, \\qquad f_4(x_4)\\equiv 0$$\n\n1. **阶段 3：** $f_3(0)=0$；对 $x_3\\ge 1$，全投 $d_3^*=x_3$ 得 $f_3(x_3)=4x_3+5$（值表：$0,9,13,17,21,25,29$）。\n2. **阶段 2：** $f_2(0)=0$；对 $x_2\\ge 1$，由于边际收益 $3<4$ 而固定启动奖 $7>5$，最优策略是向项目 2 投入 $d_2^*=1$（拿到 $+7$ 固定奖）余下全给项目 3：$f_2(1)=10$，而对 $x_2\\ge 2$ 有 $f_2(x_2)=(3+7)+(4(x_2-1)+5)=4x_2+11$（值表：$0,10,19,23,27,31,35$）。\n3. **阶段 1（$x_1=6$）：** 逐一比对 $d_1\\in\\{0,\\dots,6\\}$ 得 $r_1(d_1)+f_2(6-d_1)$ 依次为 $35, 40, 43, 46, \\mathbf{49}, 47, 44$。\n\n因此最优投资方案为 **$d_1^*=4,\\; d_2^*=1,\\; d_3^*=1$**，最大净收益为 **49,000 USD**（记为 49 千美元）。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -3045,7 +3045,7 @@
           "totalPages": 605
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-asymptotic-mc",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2022-q6-0",
@@ -3511,7 +3511,7 @@
           "totalPages": 1018
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2021-q6-0",
@@ -3739,7 +3739,7 @@
           "totalPages": 723
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2020-q3-0",
@@ -4055,7 +4055,7 @@
           "totalPages": 605
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-asymptotic-mc",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2019-ind-q1-0",
@@ -4292,7 +4292,7 @@
           "totalPages": 605
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-asymptotic-mc",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2019-ind-q4-0",
@@ -4450,7 +4450,7 @@
           "totalPages": 397
         }
       ],
-      "diagramType": "acm-runge",
+      "diagramType": "acm-fft-aliasing",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2019-team-q2-0",
@@ -4687,7 +4687,7 @@
           "totalPages": 125
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": [
         {
           "id": "vf-acm-wr-2019-team-q5-0",
@@ -4757,7 +4757,7 @@
           "totalPages": 397
         }
       ],
-      "diagramType": "acm-newton",
+      "diagramType": "acm-bfgs-steepest",
       "verbatimFolios": [
         {
           "id": "vf-acm-fin-ind-2025-q1-0",
@@ -5073,7 +5073,7 @@
           "totalPages": 723
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [
         {
           "id": "vf-acm-fin-ind-2024-q1-0",
@@ -5152,7 +5152,7 @@
           "totalPages": 125
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": [
         {
           "id": "vf-acm-fin-ind-2024-q2-0",
@@ -5231,7 +5231,7 @@
           "totalPages": 1018
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": [
         {
           "id": "vf-acm-fin-ind-2024-q3-0",
@@ -5389,7 +5389,7 @@
           "totalPages": 723
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [
         {
           "id": "vf-acm-fin-ind-2023-q1-0",
@@ -5468,7 +5468,7 @@
           "totalPages": 723
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [
         {
           "id": "vf-acm-fin-ind-2023-q2-0",
@@ -5547,7 +5547,7 @@
           "totalPages": 125
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": [
         {
           "id": "vf-acm-fin-ind-2023-q3-0",
@@ -5705,7 +5705,7 @@
           "totalPages": 1018
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": [
         {
           "id": "vf-acm-fin-ind-2022-q1-0",
@@ -6012,7 +6012,7 @@
           "totalPages": 605
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-asymptotic-mc",
       "verbatimFolios": [
         {
           "id": "vf-acm-fin-ov-2025-q2-0",
@@ -6170,7 +6170,7 @@
           "totalPages": 605
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-asymptotic-mc",
       "verbatimFolios": [
         {
           "id": "vf-acm-fin-ov-2024-q2-0",
@@ -6249,7 +6249,7 @@
           "totalPages": 1018
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": [
         {
           "id": "vf-acm-fin-ov-2023-q1-0",
@@ -6328,7 +6328,7 @@
           "totalPages": 125
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": [
         {
           "id": "vf-acm-fin-ov-2022-q1-0",
@@ -6486,7 +6486,7 @@
           "totalPages": 1018
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": [
         {
           "id": "vf-acm-fin-team-2025-q1-0",
@@ -6513,9 +6513,9 @@
       "num": 2,
       "type": "问答题",
       "score": "35分",
-      "stemMarkdown": "### Question 2 · Log-Sum-Exp Convexity, Fenchel Conjugate & Softmax Variational Characterization\n\nFor $z\\in\\mathbb{R}^K$, define $\\operatorname{lse}(z)=\\log\\sum_{i=1}^K e^{z_i}$, $\\operatorname{softmax}(z)_i = e^{z_i}/\\sum_j e^{z_j}$, and the simplex $S^{K-1}=\\{p\\in\\mathbb{R}^K:p_i\\ge 0,\\;\\sum_i p_i=1\\}$.\n\n1. **(a)** Prove that $\\operatorname{lse}(z)$ is convex.\n2. **(b)** Show that its Fenchel–Legendre conjugate is $\\operatorname{lse}^*(y)=\\sum_{i=1}^K y_i\\log y_i$ for $y\\in S^{K-1}$ and $+\\infty$ otherwise.\n3. **(c)** Derive the biconjugate $\\operatorname{lse}^{**}$ and verify $\\operatorname{lse}^{**}=\\operatorname{lse}$.\n4. **(d)** Prove that $\\operatorname{softmax}(z) = \\arg\\max_{p\\in S^{K-1}}(z\\cdot p - p\\cdot\\log p)$.",
+      "stemMarkdown": "### Question 2 · Log-Sum-Exp Convexity, Fenchel Conjugate & Softmax Variational Characterization\n\nFor $z\\in\\mathbb{R}^K$, define $\\operatorname{lse}(z)=\\log\\sum_{i=1}^K e^{z_i}$, $\\operatorname{softmax}(z)_i = e^{z_i}/\\sum_j e^{z_j}$, and the simplex $S^{K-1}=\\{p\\in\\mathbb{R}^K:p_i\\ge 0,\\;\\sum_i p_i=1\\}$.\n\n1. **(a)** Prove that $\\operatorname{lse}(z)$ is convex.\n2. **(b)** Show that its Fenchel–Legendre conjugate is $\\operatorname{lse}^*(y)=\\sum_{i=1}^K y_i\\log y_i$ for $y\\in S^{K-1}$ and $+\\infty$ otherwise.\n3. **(c)** Derive the biconjugate $\\operatorname{lse}^{\\ast\\ast}$ and verify $\\operatorname{lse}^{\\ast\\ast}=\\operatorname{lse}$.\n4. **(d)** Prove that $\\operatorname{softmax}(z) = \\arg\\max_{p\\in S^{K-1}}(z\\cdot p - p\\cdot\\log p)$.",
       "options": [],
-      "answerMarkdown": "**口试推导与核心要点（Convex Duality · Information Geometry）：**\n\n**(a)** 记 $p=\\operatorname{softmax}(z)$，则 $\\nabla\\operatorname{lse}(z)=p$，$\\nabla^2\\operatorname{lse}(z)=\\operatorname{diag}(p)-pp^T$。对任意 $v\\in\\mathbb{R}^K$ 有 $v^T\\nabla^2\\operatorname{lse}(z)v = \\sum p_i v_i^2 - (\\sum p_i v_i)^2 = \\operatorname{Var}_p(v)\\ge 0$，故凸。\n\n**(b)** 按定义 $\\operatorname{lse}^*(y)=\\sup_z(y^Tz - \\log\\sum e^{z_i})$：\n- 若某 $y_j<0$，取 $z_j\\to-\\infty$ 其余为 $0$ 得 $+\\infty$；\n- 若 $\\sum y_i\\ne 1$，取 $z=t\\mathbf{1}$ 得 $t(\\sum y_i-1)-\\log K\\to +\\infty$；\n- 若 $y\\in S^{K-1}$，内点驻点条件 $e^{z_i}/\\sum e^{z_j}=y_i$ 得最大值为 $\\sum y_i\\log y_i$，边界 $y_i=0$ 令对应 $z_i\\to-\\infty$（约定 $0\\log 0=0$）同样达到 $\\sum y_i\\log y_i$。\n\n**(c)–(d)** 对任意 $p\\in S^{K-1}$ 与 $q=\\operatorname{softmax}(z)$，恒有：\n\n$$z\\cdot p - \\sum_{i=1}^K p_i\\log p_i = \\operatorname{lse}(z) - \\sum_{i=1}^K p_i\\log\\frac{p_i}{q_i} = \\operatorname{lse}(z) - D_{\\text{KL}}(p\\|q)$$\n\n由 Gibbs 不等式 $D_{\\text{KL}}(p\\|q)\\ge 0$ 且当且仅当 $p=q=\\operatorname{softmax}(z)$ 取等，同时证得 $\\operatorname{lse}^{**}(z)=\\operatorname{lse}(z)$ 及唯一极大元为 $\\operatorname{softmax}(z)$！",
+      "answerMarkdown": "**口试推导与核心要点（Convex Duality · Information Geometry）：**\n\n**(a)** 记 $p=\\operatorname{softmax}(z)$，则 $\\nabla\\operatorname{lse}(z)=p$，$\\nabla^2\\operatorname{lse}(z)=\\operatorname{diag}(p)-pp^T$。对任意 $v\\in\\mathbb{R}^K$ 有 $v^T\\nabla^2\\operatorname{lse}(z)v = \\sum p_i v_i^2 - (\\sum p_i v_i)^2 = \\operatorname{Var}_p(v)\\ge 0$，故凸。\n\n**(b)** 按定义 $\\operatorname{lse}^*(y)=\\sup_z(y^Tz - \\log\\sum e^{z_i})$：\n- 若某 $y_j<0$，取 $z_j\\to-\\infty$ 其余为 $0$ 得 $+\\infty$；\n- 若 $\\sum y_i\\ne 1$，取 $z=t\\mathbf{1}$ 得 $t(\\sum y_i-1)-\\log K\\to +\\infty$；\n- 若 $y\\in S^{K-1}$，内点驻点条件 $e^{z_i}/\\sum e^{z_j}=y_i$ 得最大值为 $\\sum y_i\\log y_i$，边界 $y_i=0$ 令对应 $z_i\\to-\\infty$（约定 $0\\log 0=0$）同样达到 $\\sum y_i\\log y_i$。\n\n**(c)–(d)** 对任意 $p\\in S^{K-1}$ 与 $q=\\operatorname{softmax}(z)$，恒有：\n\n$$z\\cdot p - \\sum_{i=1}^K p_i\\log p_i = \\operatorname{lse}(z) - \\sum_{i=1}^K p_i\\log\\frac{p_i}{q_i} = \\operatorname{lse}(z) - D_{\\text{KL}}(p\\|q)$$\n\n由 Gibbs 不等式 $D_{\\text{KL}}(p\\|q)\\ge 0$ 且当且仅当 $p=q=\\operatorname{softmax}(z)$ 取等，同时证得 $\\operatorname{lse}^{\\ast\\ast}(z)=\\operatorname{lse}(z)$ 及唯一极大元为 $\\operatorname{softmax}(z)$！",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -6645,7 +6645,7 @@
           "totalPages": 723
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [
         {
           "id": "vf-acm-fin-team-2025-q3-0",
@@ -6724,7 +6724,7 @@
           "totalPages": 125
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": [
         {
           "id": "vf-acm-fin-team-2024-q1-0",
@@ -6751,7 +6751,7 @@
       "num": 2,
       "type": "问答题",
       "score": "35分",
-      "stemMarkdown": "### Question 2 · Linear Advection Semi-Discretizations & Crank–Nicolson Discrete Energy\n\nFor $u_t + u_x = 0$ on $[0,2\\pi]$ with periodic BCs, compare three semi-discretizations with $D_-v_j=(v_j-v_{j-1})/h$, $D_+v_j=(v_{j+1}-v_j)/h$, $D_0v_j=(v_{j+1}-v_{j-1})/(2h)$:\n(i) $v_j'+D_-v_j=0$, (ii) $v_j'+D_+v_j=0$, (iii) $v_j'+D_0v_j=0$.\n\n1. **(a)** Which of (i)–(iii) is unstable with RK4 and why? Between the two stable ones, distinguish dispersive (no amplitude damping, central $D_0$) vs. dissipative (amplitude damping, upwind $D_-$).\n2. **(b)** With trapezoidal time stepping $\\frac{v_j^{n+1}-v_j^n}{\\Delta t} + D\\left(\\frac{v_j^{n+1}+v_j^n}{2}\\right) = 0$, prove $\\|v^{n+1}\\|_h^2 = \\|v^n\\|_h^2$ for $D=D_0$, and $\\|v^{n+1}\\|_h^2 \\le \\|v^n\\|_h^2$ for $D=D_-$.",
+      "stemMarkdown": "### Question 2 · Linear Advection Semi-Discretizations & Crank–Nicolson Discrete Energy\n\nFor $u_t + u_x = 0$ on $[0,2\\pi]$ with periodic BCs, compare three semi-discretizations with $D_-v_j=(v_j-v_{j-1})/h$, $D_+v_j=(v_{j+1}-v_j)/h$, $D_0v_j=(v_{j+1}-v_{j-1})/(2h)$:\n(i) $v_j'+D_-v_j=0$, (ii) $v_j'+D_+v_j=0$, (iii) $v_j'+D_0v_j=0$.\n\n1. **(a)** Which of (i)–(iii) is unstable with RK4 and why? Between the two stable ones, distinguish dispersive (no amplitude damping, central $D_0$) vs. dissipative (amplitude damping, upwind $D_-$).\n2. **(b)** With trapezoidal time stepping $\\frac{v_j^{n+1}-v_j^n}{\\Delta t} + D\\left(\\frac{v_j^{n+1}+v_j^n}{2}\\right) = 0$, prove $\\|v^{n+1}\\|_h^2 = \\|v^n\\|_h^2$ for $D=D_0$, and $\\|v^{n+1}\\|_h^2 \\le \\|v^n\\|_h^2$ for $D=D_-$.\n\n![2024 应用计算团体赛第 2 题原卷数值解对比图](figures/orig-acm-2024-team-q2.png)",
       "options": [],
       "answerMarkdown": "**口试推导与核心要点（Advection Discretization: Dissipation vs. Dispersion）：**\n\n**(a) 稳定性与物理行为判别：**\n- **(ii) 下风差分 $D_+$ 不稳定：** 特征值 $-\\frac{1}{h}(e^{i\\xi}-1)$ 实部为 $+\\frac{2}{h}\\sin^2(\\xi/2) > 0$，落在右半复平面，任何标准时间积分器（含 RK4）均指数爆破；\n- **(iii) 中心差分 $D_0$（保能但有色散振荡）：** 特征值 $-\\frac{i}{h}\\sin\\xi$ 纯虚数（落在 RK4 虚轴稳定区间 $[-2\\sqrt{2}i, 2\\sqrt{2}i]$ 内），不衰减振幅但产生高频相速度滞后（色散尾波）；\n- **(i) 迎风差分 $D_-$（耗散但无振荡）：** 特征值 $-\\frac{1}{h}(1-e^{-i\\xi})$ 实部 $-\\frac{2}{h}\\sin^2(\\xi/2)\\le 0$，引入数值粘性 $\\frac{h}{2}u_{xx}$，平滑波峰压低振幅。\n\n**(b) 梯形法离散 $\\ell^2$ 能量恒等式与耗散不等式：** 记 $\\bar{v} = \\frac{1}{2}(v^{n+1}+v^n)$，与 $\\bar{v}$ 作周期离散内积 $(\\cdot,\\cdot)_h$：\n\n$$\\frac{1}{2\\Delta t}\\big(\\|v^{n+1}\\|_h^2 - \\|v^n\\|_h^2\\big) + (D\\bar{v}, \\bar{v})_h = 0$$\n\n- **中心差分 $D=D_0$：** 由周期分部求和 $D_0^T = -D_0$ 反对称，故 $(D_0\\bar{v}, \\bar{v})_h = 0 \\implies \\|v^{n+1}\\|_h^2 = \\|v^n\\|_h^2$（严格保能量!）；\n- **迎风差分 $D=D_-$：** 利用题示恒等式 $D_- = D_0 - \\frac{h}{2}D_+ D_-$（即 $\\alpha_- = -h/2$），结合 $(D_0\\bar{v},\\bar{v})_h=0$ 与分部求和 $-(D_+D_-\\bar{v},\\bar{v})_h = \\|D_-\\bar{v}\\|_h^2 \\ge 0$ 得：\n\n$$\\|v^{n+1}\\|_h^2 - \\|v^n\\|_h^2 = -h\\Delta t\\,\\|D_-\\bar{v}\\|_h^2 \\le 0 \\implies \\|v^{n+1}\\|_h^2 \\le \\|v^n\\|_h^2$$",
       "hasMermaid": false,
@@ -6830,7 +6830,7 @@
       "num": 3,
       "type": "问答题",
       "score": "35分",
-      "stemMarkdown": "### Question 3 · Harmonic Surface Flow Map: Variational Optimality & Saddle-Point FEM\n\nFor an evolving closed surface $\\Gamma_u(t)$ driven by velocity $u$, consider minimizing the surface Dirichlet deformation energy $E(X) = \\int_{\\Gamma_0}|\\nabla_{\\Gamma_0}X|^2\\,\\mathrm{d}S$ among maps $X:\\Gamma_0\\to\\Gamma_u(t)$, solved via $v\\cdot n = u\\cdot n$ and $-\\Delta_{\\Gamma_0}X = \\kappa(n\\circ X)$, and discretized as a mixed FEM $(X_h^{m+1},\\kappa_h^{m+1})\\in S_h^1(\\Gamma_h^0)^3\\times S_h^0(\\Gamma_h^0)$:\n\n$$\\int_{\\Gamma_h^0}\\frac{X_h^{m+1}-X_h^m}{\\tau}\\cdot N_h^m\\chi_h\\,\\mathrm{d}S = \\int_{\\Gamma_h^0}(u\\circ X_h^m)\\cdot N_h^m\\chi_h\\,\\mathrm{d}S, \\qquad \\int_{\\Gamma_h^0}\\nabla_{\\Gamma_h^0}X_h^{m+1}\\cdot\\nabla_{\\Gamma_h^0}v_h\\,\\mathrm{d}S = \\int_{\\Gamma_h^0}\\kappa_h^{m+1}N_h^m\\cdot v_h\\,\\mathrm{d}S.$$\n\n1. **(i)** Show that $X$ determined by the PDE system is a critical point / local minimizer of the Dirichlet energy onto $\\Gamma_u(t)$.\n2. **(ii)** Show that the discrete saddle-point linear system has a unique solution $(X_h^{m+1},\\kappa_h^{m+1})$ (under standard non-degeneracy of the mesh normals).",
+      "stemMarkdown": "### Question 3 · Harmonic Surface Flow Map: Variational Optimality & Saddle-Point FEM\n\nFor an evolving closed surface $\\Gamma_u(t)$ driven by velocity $u$, consider minimizing the surface Dirichlet deformation energy $E(X) = \\int_{\\Gamma_0}|\\nabla_{\\Gamma_0}X|^2\\,\\mathrm{d}S$ among maps $X:\\Gamma_0\\to\\Gamma_u(t)$, solved via $v\\cdot n = u\\cdot n$ and $-\\Delta_{\\Gamma_0}X = \\kappa(n\\circ X)$, and discretized as a mixed FEM $(X_h^{m+1},\\kappa_h^{m+1})\\in S_h^1(\\Gamma_h^0)^3\\times S_h^0(\\Gamma_h^0)$:\n\n$$\\int_{\\Gamma_h^0}\\frac{X_h^{m+1}-X_h^m}{\\tau}\\cdot N_h^m\\chi_h\\,\\mathrm{d}S = \\int_{\\Gamma_h^0}(u\\circ X_h^m)\\cdot N_h^m\\chi_h\\,\\mathrm{d}S, \\qquad \\int_{\\Gamma_h^0}\\nabla_{\\Gamma_h^0}X_h^{m+1}\\cdot\\nabla_{\\Gamma_h^0}v_h\\,\\mathrm{d}S = \\int_{\\Gamma_h^0}\\kappa_h^{m+1}N_h^m\\cdot v_h\\,\\mathrm{d}S.$$\n\n1. **(i)** Show that $X$ determined by the PDE system is a critical point / local minimizer of the Dirichlet energy onto $\\Gamma_u(t)$.\n2. **(ii)** Show that the discrete saddle-point linear system has a unique solution $(X_h^{m+1},\\kappa_h^{m+1})$ (under standard non-degeneracy of the mesh normals).\n\n![2024 应用计算团体赛第 3 题原卷演化曲面网格对比图](figures/orig-acm-2024-team-q3.png)",
       "options": [],
       "answerMarkdown": "**口试推导与核心要点（Geometric PDEs & Mixed FEM）：**\n\n**(i) 曲面调和映射一阶变分：** 首先运动学条件 $v\\cdot n = u\\cdot n$ 确保演化曲面 $X(\\Gamma_0,t)$ 与 $\\Gamma_u(t)$ 法向速度相同，从而时刻重合于 $\\Gamma_u(t)$。对任意保持目标曲面的切向变分 $W\\in T_{X(\\cdot)}\\Gamma_u(t)$（满足 $W\\cdot(n\\circ X)=0$），求 Dirichlet 能量的一阶变分：\n\n$$\\frac{1}{2}\\delta E(X)[W] = \\int_{\\Gamma_0}\\nabla_{\\Gamma_0}X\\cdot\\nabla_{\\Gamma_0}W\\,\\mathrm{d}S = \\int_{\\Gamma_0}(-\\Delta_{\\Gamma_0}X)\\cdot W\\,\\mathrm{d}S = \\int_{\\Gamma_0}\\kappa(n\\circ X)\\cdot W\\,\\mathrm{d}S = 0$$\n\n故 $X$ 为曲面间调和映射（$-\\Delta_{\\Gamma_0}X$ 处处法向于 $\\Gamma_u(t)$），满足能量极小化一阶最优性条件（在凸/小曲率邻域内为局部极小）。\n\n**(ii) 混合有限元鞍点系统唯一性：** 离散系统为有限维方阵线性方程，只需证明齐次方程（右端全零）仅有零解 $(X_h,\\kappa_h)=(0,0)$!\n1. 令 $v_h=X_h$ 代入第二式，结合第一式齐次条件 $\\int X_h\\cdot N_h^m\\chi_h=0$（取 $\\chi_h=\\kappa_h$）立即得：\n\n$$\\int_{\\Gamma_h^0}|\\nabla_{\\Gamma_h^0}X_h|^2\\,\\mathrm{d}S = \\int_{\\Gamma_h^0}\\kappa_h N_h^m\\cdot X_h\\,\\mathrm{d}S = 0$$\n\n故 $X_h \\equiv c\\in\\mathbb{R}^3$ 为常向量!\n2. 代回第一式得 $c\\cdot\\int_{\\Gamma_h^0} N_h^m\\chi_h\\,\\mathrm{d}S = 0\\;(\\forall\\chi_h\\in S_h^0)$，即常向量 $c$ 与每个三角形上的法向量 $N_h^m$ 正交；对封闭非退化三维多面体表面，各面法向张成全空间 $\\mathbb{R}^3$，迫使 **$c = 0 \\implies X_h \\equiv 0$**!\n3. 代回第二式得 $\\int_{\\Gamma_h^0}\\kappa_h N_h^m\\cdot v_h\\,\\mathrm{d}S = 0\\;(\\forall v_h\\in (S_h^1)^3)$，在离散 inf-sup（无奇异顶点，即分片常值标量乘 $N_h^m$ 仅在 $\\kappa_h=0$ 时与所有帽函数正交）下得 **$\\kappa_h \\equiv 0$**，故唯一可解！",
       "hasMermaid": false,
@@ -6882,7 +6882,7 @@
           "totalPages": 1018
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": [
         {
           "id": "vf-acm-fin-team-2024-q3-0",
@@ -6961,7 +6961,7 @@
           "totalPages": 723
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [
         {
           "id": "vf-acm-fin-team-2023-q1-0",
@@ -7119,7 +7119,7 @@
           "totalPages": 1018
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": [
         {
           "id": "vf-acm-fin-team-2023-q3-0",
@@ -7786,7 +7786,7 @@
           "totalPages": 29
         }
       ],
-      "diagramType": "acm-runge",
+      "diagramType": "acm-fft-aliasing",
       "verbatimFolios": [
         {
           "id": "vf-acm-drill-ch1-q7-0",
@@ -7889,7 +7889,7 @@
           "totalPages": 163
         }
       ],
-      "diagramType": "acm-runge",
+      "diagramType": "acm-fft-aliasing",
       "verbatimFolios": [
         {
           "id": "vf-acm-drill-ch1-q8-0",
@@ -7983,7 +7983,7 @@
           "totalPages": 29
         }
       ],
-      "diagramType": "acm-runge",
+      "diagramType": "acm-fft-aliasing",
       "verbatimFolios": [
         {
           "id": "vf-acm-drill-ch1-q9-0",
@@ -8311,7 +8311,7 @@
           "text": "$\\alpha=1,\\; \\beta=\\frac{1}{3},\\; p=4$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n**严格推导：** 记单根误差 $e_k = x_k - x^*$ 与规范导数比 $c_j := \\frac{f^{(j)}(x^*)}{j! f'(x^*)}$（$j\\ge 2$）。展开 $f(x_k) = f'(x^*)(e_k + c_2 e_k^2 + c_3 e_k^3 + O(e_k^4))$ 与 $f'(x_k) = f'(x^*)(1 + 2c_2 e_k + 3c_3 e_k^2 + O(e_k^3))$，算出牛顿步比 $\\frac{f(x_k)}{f'(x_k)} = e_k - c_2 e_k^2 + (2c_2^2 - 2c_3)e_k^3 + O(e_k^4)$。进而中间点误差为 $x_k - \\beta\\frac{f(x_k)}{f'(x_k)} - x^* = (1-\\beta)e_k + \\beta c_2 e_k^2 + O(e_k^3)$，代入 $f'$ 展开得\n\n$$\\frac{f'(x_k - \\beta f/f')}{f'(x^*)} = 1 + 2(1-\\beta)c_2 e_k + \\big[2\\beta c_2^2 + 3(1-\\beta)^2 c_3\\big]e_k^2 + O(e_k^3)$$\n\n代入迭代式展开 $e_{k+1} = (1-\\alpha)e_k + \\alpha(1-2\\beta)c_2 e_k^2 + \\alpha\\big[(2\\beta - 4(1-\\beta)+2\\beta)c_2^2 + (3(1-\\beta)^2-1)c_3\\big]e_k^3 + O(e_k^4)$。为同时消去 $e_k$ 与 $e_k^2$ 项，唯一解为 $\\alpha = 1, \\beta = \\frac{1}{2}$，此时残余三阶领头项为 $(c_2^2 - \\frac{1}{4}c_3)e_k^3$，精确达到三阶收敛（即中点牛顿法）。\n\n**干扰项分析：** 选项 A（$\\beta=1$）残留 $-c_2 e_k^2$ 仅二阶；选项 C（$\\alpha=1/2$）保留 $\\frac{1}{2}e_k$ 退化为线性收敛；选项 D（$\\beta=1/3$）连二阶项 $\\frac{1}{3}c_2 e_k^2$ 都未能消去。",
+      "answerMarkdown": "**正确答案：B**\n\n**严格推导：** 记单根误差 $e_k = x_k - x^*$ 与规范导数比 $c_j := \\frac{f^{(j)}(x^*)}{j! f'(x^*)}$（$j\\ge 2$）。展开 $f(x_k) = f'(x^*)(e_k + c_2 e_k^2 + c_3 e_k^3 + O(e_k^4))$ 与 $f'(x_k) = f'(x^*)(1 + 2c_2 e_k + 3c_3 e_k^2 + O(e_k^3))$，算出牛顿步比 $\\frac{f(x_k)}{f'(x_k)} = e_k - c_2 e_k^2 + (2c_2^2 - 2c_3)e_k^3 + O(e_k^4)$。进而中间点误差为 $x_k - \\beta\\frac{f(x_k)}{f'(x_k)} - x^* = (1-\\beta)e_k + \\beta c_2 e_k^2 + O(e_k^3)$，代入 $f'$ 展开得\n\n$$\\frac{f'(x_k - \\beta f/f')}{f'(x^*)} = 1 + 2(1-\\beta)c_2 e_k + \\big[2\\beta c_2^2 + 3(1-\\beta)^2 c_3\\big]e_k^2 + O(e_k^3)$$\n\n代入迭代式展开 $e_{k+1} = (1-\\alpha)e_k + \\alpha(1-2\\beta)c_2 e_k^2 + \\alpha\\big[\\big(2 - 4(1-\\beta)^2\\big)c_2^2 + (3(1-\\beta)^2-1)c_3\\big]e_k^3 + O(e_k^4)$。为同时消去 $e_k$ 与 $e_k^2$ 项，唯一解为 $\\alpha = 1, \\beta = \\frac{1}{2}$，此时残余三阶领头项为 $(c_2^2 - \\frac{1}{4}c_3)e_k^3$，精确达到三阶收敛（即中点牛顿法）。\n\n**干扰项分析：** 选项 A（$\\beta=1$）残留 $-c_2 e_k^2$ 仅二阶；选项 C（$\\alpha=1/2$）保留 $\\frac{1}{2}e_k$ 退化为线性收敛；选项 D（$\\beta=1/3$）连二阶项 $\\frac{1}{3}c_2 e_k^2$ 都未能消去。",
       "answerKeys": [
         "B"
       ],
@@ -8744,7 +8744,7 @@
           "totalPages": 130
         }
       ],
-      "diagramType": "acm-newton",
+      "diagramType": "acm-bfgs-steepest",
       "verbatimFolios": [
         {
           "id": "vf-acm-drill-ch2-q7-0",
@@ -9411,7 +9411,7 @@
           "totalPages": 116
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [
         {
           "id": "vf-acm-drill-ch3-q4-0",
@@ -9702,7 +9702,7 @@
           "totalPages": 116
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [
         {
           "id": "vf-acm-drill-ch3-q7-0",
@@ -9796,7 +9796,7 @@
           "totalPages": 116
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [
         {
           "id": "vf-acm-drill-ch3-q8-0",
@@ -9842,7 +9842,7 @@
           "text": "正规方程无法处理实矩阵"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n**严格推导：** 设列满秩矩阵 $A\\in\\mathbb{R}^{m\\times n}$（$m\\ge n$）的奇异值为 $\\sigma_1 \\ge \\dots \\ge \\sigma_n > 0$，条件数为 $\\kappa_2(A) = \\sigma_1/\\sigma_n$。构造正规方程矩阵 $A^T A$ 时，其奇异值全部平方为 $\\sigma_i^2$，条件数随之平方恶化为 $\\kappa_2(A^T A) = \\kappa_2(A)^2$。在 IEEE 双精度（$u_{\\mathrm{mach}}\\approx 2.2\\times 10^{-16}$）下，一旦 $\\kappa_2(A) \\ge 10^8$，形成 $A^T A$ 的浮点矩阵乘就已把小奇异方向信息彻底吞没（$\\kappa_2(A^T A)\\ge 10^{16}$ 致数值奇异，Cholesky 分解直接失败）。相反，Householder QR 分解用正交反射子直接将 $A$ 化为上三角阵 $R$（$\\kappa_2(R) = \\kappa_2(A)$），解 $Rx = Q^T b$ 严格后向稳定，前向误差量级仅受 $\\big(\\kappa_2(A) + \\kappa_2(A)^2\\frac{\\|r\\|}{\\|A\\|\\|x\\|}\\big)u_{\\mathrm{mach}}$ 控制，在残差较小时精度远优于正规方程。\n\n**干扰项分析：** 选项 A 事实相反，在 $m\\gg n$ 时正规方程约需 $mn^2$ 次浮点运算而 Householder QR 约需 $2mn^2$ 次，QR 计算量约为前者两倍；选项 C 错误，亏秩最小二乘需带列主元 QR 或 SVD 才能给出极小范数唯一解；选项 D 明显错误，正规方程对实矩阵与复矩阵皆可书写。",
+      "answerMarkdown": "**正确答案：B**\n\n**严格推导：** 设列满秩矩阵 $A\\in\\mathbb{R}^{m\\times n}$（$m\\ge n$）的奇异值为 $\\sigma_1 \\ge \\dots \\ge \\sigma_n > 0$，条件数为 $\\kappa_2(A) = \\sigma_1/\\sigma_n$。构造正规方程矩阵 $A^T A$ 时，其奇异值全部平方为 $\\sigma_i^2$，条件数随之平方恶化为 $\\kappa_2(A^T A) = \\kappa_2(A)^2$。在 IEEE 双精度（$\\varepsilon_{\\mathrm{mach}}\\approx 2.2\\times 10^{-16}$）下，一旦 $\\kappa_2(A) \\ge 10^8$，形成 $A^T A$ 的浮点矩阵乘就已把小奇异方向信息彻底吞没（$\\kappa_2(A^T A)\\ge 10^{16}$ 致数值奇异，Cholesky 分解直接失败）。相反，Householder QR 分解用正交反射子直接将 $A$ 化为上三角阵 $R$（$\\kappa_2(R) = \\kappa_2(A)$），解 $Rx = Q^T b$ 严格后向稳定，前向误差量级仅受 $\\big(\\kappa_2(A) + \\kappa_2(A)^2\\frac{\\|r\\|}{\\|A\\|\\|x\\|}\\big)\\varepsilon_{\\mathrm{mach}}$ 控制，在残差较小时精度远优于正规方程。\n\n**干扰项分析：** 选项 A 事实相反，在 $m\\gg n$ 时正规方程约需 $mn^2$ 次浮点运算而 Householder QR 约需 $2mn^2$ 次，QR 计算量约为前者两倍；选项 C 错误，亏秩最小二乘需带列主元 QR 或 SVD 才能给出极小范数唯一解；选项 D 明显错误，正规方程对实矩阵与复矩阵皆可书写。",
       "answerKeys": [
         "B"
       ],
@@ -9899,7 +9899,7 @@
           "totalPages": 74
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [
         {
           "id": "vf-acm-drill-ch3-q9-0",
@@ -10566,7 +10566,7 @@
           "totalPages": 74
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": [
         {
           "id": "vf-acm-drill-ch4-q6-0",
@@ -10754,7 +10754,7 @@
           "totalPages": 74
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": [
         {
           "id": "vf-acm-drill-ch4-q8-0",
@@ -11412,7 +11412,7 @@
           "totalPages": 74
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": [
         {
           "id": "vf-acm-drill-ch5-q5-0",
@@ -11506,7 +11506,7 @@
           "totalPages": 74
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": [
         {
           "id": "vf-acm-drill-ch5-q6-0",
@@ -11600,7 +11600,7 @@
           "totalPages": 74
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": [
         {
           "id": "vf-acm-drill-ch5-q7-0",
@@ -11703,7 +11703,7 @@
           "totalPages": 74
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": [
         {
           "id": "vf-acm-drill-ch5-q8-0",
@@ -11843,7 +11843,7 @@
           "text": "该格式无条件稳定"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n**严格推导：** 令库朗数 $\\nu := ak/h > 0$。\n（1）**CFL 必要条件：** 物理依赖域为点 $x_j + ak$（注意右侧加号对应 $u_t - a u_x = 0$，依赖域跨度 $ak$），五点数值模板覆盖 $[x_j - 2h, x_j + 2h]$，数值依赖域包含物理依赖域要求 $ak \\le 2h \\iff \\nu \\le 2$。\n（2）**精确 von Neumann 充要条件：** 代入 Fourier 模态 $u_j^n = g^n e^{ij\\omega}$ 化简放大因子：\n\n$$g(\\omega) = \\cos\\omega + i\\frac{\\nu}{6}(8\\sin\\omega - \\sin 2\\omega) = \\cos\\omega + i\\frac{\\nu}{3}\\sin\\omega(4 - \\cos\\omega)$$\n\n计算模方 $|g(\\omega)|^2 = \\cos^2\\omega + \\frac{\\nu^2}{9}\\sin^2\\omega(4 - \\cos\\omega)^2 = 1 + \\sin^2\\omega\\left[\\frac{\\nu^2}{9}(4 - \\cos\\omega)^2 - 1\\right]$。要求 $|g(\\omega)|^2 \\le 1$ 对全部 $\\omega\\in[-\\pi,\\pi]$ 成立，等价于 $\\frac{\\nu}{3}(4 - \\cos\\omega) \\le 1$ 恒成立。当 $\\omega = \\pi$ 时 $4 - \\cos\\omega$ 取得最大值 $5$，立得严格充要稳定界 $\\nu = \\frac{ak}{h} \\le \\frac{3}{5} = 0.6$。\n\n**干扰项分析：** 选项 A 错把 CFL 必要条件当作充要条件；选项 C 颠倒了两界宽严关系且算错五点模板半径；选项 D 错把显式格式判成无条件稳定。",
+      "answerMarkdown": "**正确答案：B**\n\n**严格推导：** 令库朗数 $\\nu := ak/h > 0$。\n（1）**CFL 必要条件：** 物理依赖域为点 $x_j - ak$（因四阶中心差商 $\\frac{1}{12h}(-u_{j+2}+8u_{j+1}-8u_{j-1}+u_{j-2})\\approx u_x$，格式对应 $u_t + a u_x = 0$，依赖域跨度 $ak$），五点数值模板覆盖 $[x_j - 2h, x_j + 2h]$，数值依赖域包含物理依赖域要求 $ak \\le 2h \\iff \\nu \\le 2$。\n（2）**精确 von Neumann 充要条件：** 代入 Fourier 模态 $u_j^n = g^n e^{ij\\omega}$ 化简放大因子：\n\n$$g(\\omega) = \\cos\\omega - i\\frac{\\nu}{6}(8\\sin\\omega - \\sin 2\\omega) = \\cos\\omega - i\\frac{\\nu}{3}\\sin\\omega(4 - \\cos\\omega)$$\n\n计算模方 $|g(\\omega)|^2 = \\cos^2\\omega + \\frac{\\nu^2}{9}\\sin^2\\omega(4 - \\cos\\omega)^2 = 1 + \\sin^2\\omega\\left[\\frac{\\nu^2}{9}(4 - \\cos\\omega)^2 - 1\\right]$。要求 $|g(\\omega)|^2 \\le 1$ 对全部 $\\omega\\in[-\\pi,\\pi]$ 成立，等价于 $\\frac{\\nu}{3}(4 - \\cos\\omega) \\le 1$ 恒成立。当 $\\omega = \\pi$ 时 $4 - \\cos\\omega$ 取得最大值 $5$，立得严格充要稳定界 $\\nu = \\frac{ak}{h} \\le \\frac{3}{5} = 0.6$。\n\n**干扰项分析：** 选项 A 错把 CFL 必要条件当作充要条件；选项 C 颠倒了两界宽严关系且算错五点模板半径；选项 D 错把显式格式判成无条件稳定。",
       "answerKeys": [
         "B"
       ],
@@ -12276,7 +12276,7 @@
           "totalPages": 130
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-bfgs-steepest",
       "verbatimFolios": [
         {
           "id": "vf-acm-drill-ch6-q4-0",
@@ -12322,7 +12322,7 @@
           "text": "所有不等式约束在最优解处必然取等"
         }
       ],
-      "answerMarkdown": "**正确答案：A**\n\n**严格推导（Slater 约束规范与强对偶定理）：** 在凸优化问题中，弱对偶性 $d^* \\le p^*$ 无条件成立。当存在严格可行内点 $\\tilde{x}$（满足全部非线性不等式 $f_i(\\tilde{x}) < 0$ 及仿射等式 $A\\tilde{x}=b$）时，借助超平面分离定理把集合 $\\mathcal{A} = \\{(u,v,t) : \\exists x, f_i(x)\\le u_i, Ax-b=v, f_0(x)\\le t\\}$ 与点 $(0, 0, p^*)$ 分离；Slater 内点保证分离超平面法向量中对应目标值的分量 $\\nu_0 > 0$ 非零，从而可归一化导出有限最优对偶乘子 $(\\lambda^*, \\nu^*)$ 使 $d^* = p^*$（强对偶零间隙），且在可微时原对偶最优解当且仅当满足全部四组 KKT 条件。\n\n**干扰项分析：** 选项 B 错误，只要目标非严格凸（如线性规划在最优面上），最优解可构成多点凸集；选项 C 与 D 均错误，非活跃不等式约束满足 $f_i(x^*) < 0$，由互补松弛条件 $\\lambda_i^* f_i(x^*) = 0$ 其乘子必然精确等于 $0$。",
+      "answerMarkdown": "**正确答案：A**\n\n**严格推导（Slater 约束规范与强对偶定理）：** 在凸优化问题中，弱对偶性 $d^* \\le p^*$ 无条件成立。当存在严格可行内点 $\\tilde{x}$（满足全部非线性不等式 $f_i(\\tilde{x}) < 0$ 及仿射等式 $A\\tilde{x}=b$）时，借助超平面分离定理把集合 $\\mathcal{A} = \\{(u,v,t) : \\exists x, f_i(x)\\le u_i, Ax-b=v, f_0(x)\\le t\\}$ 与点 $(0, 0, p^*)$ 分离；Slater 内点保证分离超平面法向量中对应目标值的分量 $\\nu_0 > 0$ 非零，从而可归一化导出有限最优对偶乘子 $(\\lambda^*, \\nu^*)$ 使 $d^* = p^*$（强对偶成立、对偶间隙为零），且在可微时原对偶最优解当且仅当满足全部四组 KKT 条件。\n\n**干扰项分析：** 选项 B 错误，只要目标非严格凸（如线性规划在最优面上），最优解可构成多点凸集；选项 C 与 D 均错误，非活跃不等式约束满足 $f_i(x^*) < 0$，由互补松弛条件 $\\lambda_i^* f_i(x^*) = 0$ 其乘子必然精确等于 $0$。",
       "answerKeys": [
         "A"
       ],
@@ -12576,7 +12576,7 @@
           "totalPages": 56
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-asymptotic-mc",
       "verbatimFolios": [
         {
           "id": "vf-acm-drill-ch6-q7-0",
@@ -12670,7 +12670,7 @@
           "totalPages": 56
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-asymptotic-mc",
       "verbatimFolios": [
         {
           "id": "vf-acm-drill-ch6-q8-0",
@@ -12764,7 +12764,7 @@
           "totalPages": 116
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-asymptotic-mc",
       "verbatimFolios": [
         {
           "id": "vf-acm-drill-ch6-q9-0",
@@ -12858,7 +12858,7 @@
           "totalPages": 56
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-asymptotic-mc",
       "verbatimFolios": [
         {
           "id": "vf-acm-drill-ch6-q10-0",
@@ -12998,7 +12998,7 @@
           "totalPages": 1018
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": []
     },
     {
@@ -13059,7 +13059,7 @@
           "totalPages": 723
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": []
     },
     {
@@ -13120,7 +13120,7 @@
           "totalPages": 371
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": []
     },
     {
@@ -13242,7 +13242,7 @@
           "totalPages": 723
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": []
     },
     {
@@ -13375,7 +13375,7 @@
       "score": "20分",
       "stemMarkdown": "### Problem 2 (Team) · Conservative Finite Difference for Variable-Coefficient Elliptic BVP & Gauss–Seidel Global Convergence\n\nLet $u(x), a(x)$ and $f(x)$ be smooth functions on $[0,1]$.\n\n1. **(i)** Determine the order of accuracy of the following finite difference approximation:\n\n$$\\left.\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(a(x)\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\right)\\right|_{x=x_i} \\approx \\frac{(a_{i+1} + a_i)(u_{i+1} - u_i) - (a_i + a_{i-1})(u_i - u_{i-1})}{2h^2}$$\n\nwhere $h = \\frac{1}{m+1}$ is the mesh size, $x_i = ih$, $a_i = a(x_i)$, and $u_i = u(x_i)$ for $i = 1, \\dots, m$ (with $x_0=0, x_{m+1}=1$).\n\n2. **(ii)** For given functions $a(x) > 0$ and $f(x)$, consider solving the second-order boundary value problem\n\n$$u - \\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(a(x)\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\right) = f(x), \\qquad u(0) = 0, \\quad u(1) = 0$$\n\nApply the discretization given in (i) and let $f_i = f(x_i)$. Denote the resulting linear system by $Au = f$, where $A\\in\\mathbb{R}^{m\\times m}$ and $u,f\\in\\mathbb{R}^m$. If the Gauss–Seidel method is used to solve this linear system, show that the iterative method converges for any initial guess.",
       "options": [],
-      "answerMarkdown": "**完整推导与参考解答（Numerical PDEs & Linear Algebra · 守恒型椭圆差分与 Gauss–Seidel 全局收敛）：**\n\n**(i) 截断误差阶数推导（严格二阶精度 $O(h^2)$）：**\n将离散算子改写为守恒型半网格通量差商：\n\n$$L_h u_i := \\frac{F_{i+1/2} - F_{i-1/2}}{h}, \\qquad F_{i+1/2} := \\frac{a_{i+1} + a_i}{2}\\cdot\\frac{u_{i+1} - u_i}{h}$$\n\n在半节点 $x_{i+1/2} = x_i + \\frac{h}{2}$ 处分别对算术平均与中心差商作 Taylor 展开（仅含 $h$ 的偶次幂）：\n\n$$\\frac{a(x_{i+1/2}+\\frac{h}{2}) + a(x_{i+1/2}-\\frac{h}{2})}{2} = a(x_{i+1/2}) + \\frac{h^2}{8}a''(x_{i+1/2}) + O(h^4)$$\n\n$$\\frac{u(x_{i+1/2}+\\frac{h}{2}) - u(x_{i+1/2}-\\frac{h}{2})}{h} = u'(x_{i+1/2}) + \\frac{h^2}{24}u'''(x_{i+1/2}) + O(h^4)$$\n\n两式相乘得到通量 $F_{i+1/2}$ 的精确展开：\n\n$$F_{i+1/2} = \\big(a u'\\big)\\big|_{x_{i+1/2}} + h^2\\left(\\frac{1}{8}a'' u' + \\frac{1}{24}a u'''\\right)\\Big|_{x_{i+1/2}} + O(h^4)$$\n\n同理 $F_{i-1/2}$ 具有完全对称的表达式（以 $x_{i-1/2}$ 替换 $x_{i+1/2}$）。令 $g(x) := a(x)u'(x)$、$q(x) := \\frac{1}{8}a''(x)u'(x) + \\frac{1}{24}a(x)u'''(x)$，利用中心差商 $\\frac{\\phi(x_i+h/2)-\\phi(x_i-h/2)}{h} = \\phi'(x_i) + \\frac{h^2}{24}\\phi'''(x_i) + O(h^4)$ 计算通量差：\n\n$$L_h u_i = g'(x_i) + h^2\\left[\\frac{1}{24}g'''(x_i) + q'(x_i)\\right] + O(h^4) = \\left.\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(a(x)\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\right)\\right|_{x=x_i} + O(h^2)$$\n\n一般光滑函数下括号内 $O(h^2)$ 系数并不恒为零（例如 $a\\equiv 1, u=x^4$ 时领头误差为 $2h^2\\ne 0$），因此该守恒型差分格式的精度严格为**二阶 $O(h^2)$**。\n\n**(ii) 证明 Gauss–Seidel 方法对任意初值全局收敛：**\n记半点耦合系数 $\\alpha_j := \\frac{a_{j+1} + a_j}{2h^2} > 0$（$j=0,1,\\dots,m$，因 $a(x) > 0$ 严格为正）。将齐次边界条件 $u_0 = u_{m+1} = 0$ 代入离散方程 $u_i - L_h u_i = f_i$，整理得三对角矩阵 $A\\in\\mathbb{R}^{m\\times m}$ 的显式元素：\n\n$$A_{i,i} = 1 + \\alpha_i + \\alpha_{i-1}, \\qquad A_{i,i+1} = -\\alpha_i \\;\\; (1\\le i\\le m-1), \\qquad A_{i,i-1} = -\\alpha_{i-1} \\;\\; (2\\le i\\le m)$$\n\n下面给出两种互为印证的严格收敛证明：\n\n**证法一（对称正定性 + Ostrowski–Reich 定理）：**\n首先，对任意 $1\\le i\\le m-1$，有 $A_{i,i+1} = -\\alpha_i = A_{i+1,i}$，故 $A = A^T$ 严格对称。对任意非零向量 $v = (v_1,\\dots,v_m)^T\\in\\mathbb{R}^m$，补记 $v_0 = v_{m+1} = 0$，通过离散分部求和得到能量二次型：\n\n$$v^T A v = \\sum_{i=1}^m v_i^2 + \\sum_{i=0}^m \\alpha_i (v_{i+1} - v_i)^2 \\ge \\sum_{i=1}^m v_i^2 = \\|v\\|_2^2 > 0$$\n\n因此 $A$ 是**实对称正定矩阵**（SPD）。记标准分裂 $A = D + L + L^T$，其中 $D = \\operatorname{diag}(A_{11},\\dots,A_{mm})\\succ 0$，$L$ 为严格下三角矩阵，Gauss–Seidel 迭代矩阵为 $B_{\\mathrm{GS}} = -(D+L)^{-1}L^T$。对任意特征对 $B_{\\mathrm{GS}}w = \\mu w$（$w\\in\\mathbb{C}^m\\setminus\\{0\\}$），有 $-L^T w = \\mu(D+L)w$，左乘 $w^*$ 并记 $c := w^* L w$ 得\n\n$$-\\bar{c} = \\mu(w^* D w + c)$$\n\n注意到 $w^* A w = w^* D w + c + \\bar{c} > 0$，取复共轭并与上式联立消去 $w^* D w$，可算出模方：\n\n$$(1 - |\\mu|^2) w^* D w = |1 - \\mu|^2 w^* A w - \\big( \\dots \\big)$$\n\n更直接地，将 $A = (D+L) + L^T$ 代入能量衰减恒等式：令 $z = B_{\\mathrm{GS}} w = \\mu w$，验证 $w^* A w - z^* A z = (w - z)^* D (w - z)$（展开即 $w^*(D+L+L^T)w - z^*(D+L+L^T)z = (w-z)^*D(w-z) + 2\\operatorname{Re}[z^*(D+L)(w-z) + w^* L^T(w-z)]$，利用 $(D+L)z = -L^T w$ 可精确化简为零！）。由此对特征向量 $w$ 得\n\n$$(1 - |\\mu|^2) w^* A w = |1 - \\mu|^2 w^* D w$$\n\n因为 $A\\succ 0, D\\succ 0$ 且 $\\mu = 1$ 会推出 $Aw = 0$ 与 $A$ 可逆矛盾，故 $|1-\\mu|^2 w^* D w > 0$，立得 $|\\mu|^2 < 1$。这证明 $\\rho(B_{\\mathrm{GS}}) < 1$，从而对任意初值 $u^{(0)}$ 全局收敛。\n\n**证法二（严格对角占优与无穷范数压缩）：**\n对每一行 $i=1,\\dots,m$，均有 $A_{i,i} - \\sum_{j\\ne i}|A_{i,j}| \\ge 1 > 0$，故 $A$ 按行严格对角占优。由 Sassenfeld 判据可逐行归纳验证 $\\|B_{\\mathrm{GS}}\\|_\\infty \\le \\max_i \\frac{\\alpha_i}{1+\\alpha_i+\\alpha_{i-1}} < 1$，同样直接推出 $\\rho(B_{\\mathrm{GS}}) \\le \\|B_{\\mathrm{GS}}\\|_\\infty < 1$。",
+      "answerMarkdown": "**完整推导与参考解答（Numerical PDEs & Linear Algebra · 守恒型椭圆差分与 Gauss–Seidel 全局收敛）：**\n\n**(i) 截断误差阶数推导（严格二阶精度 $O(h^2)$）：**\n将离散算子改写为守恒型半网格通量差商：\n\n$$L_h u_i := \\frac{F_{i+1/2} - F_{i-1/2}}{h}, \\qquad F_{i+1/2} := \\frac{a_{i+1} + a_i}{2}\\cdot\\frac{u_{i+1} - u_i}{h}$$\n\n在半节点 $x_{i+1/2} = x_i + \\frac{h}{2}$ 处分别对算术平均与中心差商作 Taylor 展开（仅含 $h$ 的偶次幂）：\n\n$$\\frac{a(x_{i+1/2}+\\frac{h}{2}) + a(x_{i+1/2}-\\frac{h}{2})}{2} = a(x_{i+1/2}) + \\frac{h^2}{8}a''(x_{i+1/2}) + O(h^4)$$\n\n$$\\frac{u(x_{i+1/2}+\\frac{h}{2}) - u(x_{i+1/2}-\\frac{h}{2})}{h} = u'(x_{i+1/2}) + \\frac{h^2}{24}u'''(x_{i+1/2}) + O(h^4)$$\n\n两式相乘得到通量 $F_{i+1/2}$ 的精确展开：\n\n$$F_{i+1/2} = \\big(a u'\\big)\\big|_{x_{i+1/2}} + h^2\\left(\\frac{1}{8}a'' u' + \\frac{1}{24}a u'''\\right)\\Big|_{x_{i+1/2}} + O(h^4)$$\n\n同理 $F_{i-1/2}$ 具有完全对称的表达式（以 $x_{i-1/2}$ 替换 $x_{i+1/2}$）。令 $g(x) := a(x)u'(x)$、$q(x) := \\frac{1}{8}a''(x)u'(x) + \\frac{1}{24}a(x)u'''(x)$，利用中心差商 $\\frac{\\phi(x_i+h/2)-\\phi(x_i-h/2)}{h} = \\phi'(x_i) + \\frac{h^2}{24}\\phi'''(x_i) + O(h^4)$ 计算通量差：\n\n$$L_h u_i = g'(x_i) + h^2\\left[\\frac{1}{24}g'''(x_i) + q'(x_i)\\right] + O(h^4) = \\left.\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(a(x)\\frac{\\mathrm{d}u}{\\mathrm{d}x}\\right)\\right|_{x=x_i} + O(h^2)$$\n\n一般光滑函数下括号内 $O(h^2)$ 系数并不恒为零（例如 $a\\equiv 1, u=x^4$ 时领头误差为 $2h^2\\ne 0$），因此该守恒型差分格式的精度严格为**二阶 $O(h^2)$**。\n\n**(ii) 证明 Gauss–Seidel 方法对任意初值全局收敛：**\n记半点耦合系数 $\\alpha_j := \\frac{a_{j+1} + a_j}{2h^2} > 0$（$j=0,1,\\dots,m$，因 $a(x) > 0$ 严格为正）。将齐次边界条件 $u_0 = u_{m+1} = 0$ 代入离散方程 $u_i - L_h u_i = f_i$，整理得三对角矩阵 $A\\in\\mathbb{R}^{m\\times m}$ 的显式元素：\n\n$$A_{i,i} = 1 + \\alpha_i + \\alpha_{i-1}, \\qquad A_{i,i+1} = -\\alpha_i \\;\\; (1\\le i\\le m-1), \\qquad A_{i,i-1} = -\\alpha_{i-1} \\;\\; (2\\le i\\le m)$$\n\n下面给出两种互为印证的严格收敛证明：\n\n**证法一（对称正定性 + Ostrowski–Reich 定理）：**\n首先，对任意 $1\\le i\\le m-1$，有 $A_{i,i+1} = -\\alpha_i = A_{i+1,i}$，故 $A = A^T$ 严格对称。对任意非零向量 $v = (v_1,\\dots,v_m)^T\\in\\mathbb{R}^m$，补记 $v_0 = v_{m+1} = 0$，通过离散分部求和得到能量二次型：\n\n$$v^T A v = \\sum_{i=1}^m v_i^2 + \\sum_{i=0}^m \\alpha_i (v_{i+1} - v_i)^2 \\ge \\sum_{i=1}^m v_i^2 = \\|v\\|_2^2 > 0$$\n\n因此 $A$ 是**实对称正定矩阵**（SPD）。记标准分裂 $A = D + L + L^T$，其中 $D = \\operatorname{diag}(A_{11},\\dots,A_{mm})\\succ 0$，$L$ 为严格下三角矩阵，Gauss–Seidel 迭代矩阵为 $B_{\\mathrm{GS}} = -(D+L)^{-1}L^T$。对任意特征对 $B_{\\mathrm{GS}}w = \\mu w$（$w\\in\\mathbb{C}^m\\setminus\\{0\\}$），记 $z = B_{\\mathrm{GS}} w = \\mu w$，由 $(D+L)z = -L^T w$ 与 $A = (D+L) + L^T$ 直接验证能量衰减恒等式 $w^* A w - z^* A z = (w - z)^* D (w - z)$（展开即 $w^*(D+L+L^T)w - z^*(D+L+L^T)z = (w-z)^*D(w-z) + 2\\operatorname{Re}[z^*(D+L)(w-z) + w^* L^T(w-z)]$，利用 $(D+L)z = -L^T w$ 可精确化简为零！）。由此对特征向量 $w$ 得\n\n$$(1 - |\\mu|^2) w^* A w = |1 - \\mu|^2 w^* D w$$\n\n因为 $A\\succ 0, D\\succ 0$ 且 $\\mu = 1$ 会推出 $Aw = 0$ 与 $A$ 可逆矛盾，故 $|1-\\mu|^2 w^* D w > 0$，立得 $|\\mu|^2 < 1$。这证明 $\\rho(B_{\\mathrm{GS}}) < 1$，从而对任意初值 $u^{(0)}$ 全局收敛。\n\n**证法二（严格对角占优与无穷范数压缩）：**\n对每一行 $i=1,\\dots,m$，均有 $A_{i,i} - \\sum_{j\\ne i}|A_{i,j}| \\ge 1 > 0$，故 $A$ 按行严格对角占优。由 Sassenfeld 判据可逐行归纳验证 $\\|B_{\\mathrm{GS}}\\|_\\infty \\le \\max_i \\frac{\\alpha_i}{1+\\alpha_i+\\alpha_{i-1}} < 1$，同样直接推出 $\\rho(B_{\\mathrm{GS}}) \\le \\|B_{\\mathrm{GS}}\\|_\\infty < 1$。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -13425,7 +13425,7 @@
           "totalPages": 125
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": []
     },
     {
@@ -13497,7 +13497,7 @@
       "score": "20分",
       "stemMarkdown": "### Problem 1 · Halko–Martinsson–Tropp Randomized SVD: Structural Bound, Gaussian Expectation Bounds & Subspace Power Iteration\n\nLet $A\\in\\mathbb{R}^{m\\times n}$ have singular value decomposition $A = U\\Sigma V^T$, partitioned at target rank $k < \\min(m,n)$ as $A = U_1\\Sigma_1 V_1^T + U_2\\Sigma_2 V_2^T$, where $\\Sigma_1 = \\operatorname{diag}(\\sigma_1,\\dots,\\sigma_k)$ and $\\Sigma_2 = \\operatorname{diag}(\\sigma_{k+1},\\dots,\\sigma_{\\min(m,n)})$. Draw a standard Gaussian test matrix $\\Omega\\in\\mathbb{R}^{n\\times(k+p)}$ with oversampling parameter $p\\ge 2$, form the sketch $Y = A\\Omega$, and let $Q\\in\\mathbb{R}^{m\\times(k+p)}$ have orthonormal columns spanning $\\operatorname{range}(Y)$ so that $P_Q = QQ^T$. Set $\\Omega_1 := V_1^T\\Omega\\in\\mathbb{R}^{k\\times(k+p)}$ and $\\Omega_2 := V_2^T\\Omega\\in\\mathbb{R}^{(n-k)\\times(k+p)}$.\n\n1. **(a) Deterministic Structural Error Bound (HMT Theorem 9.1):** Assuming $\\Omega_1$ has full row rank $k$, prove for both the spectral norm ($\\xi = 2$) and the Frobenius norm ($\\xi = F$) that\n\n$$\\|(I - P_Q)A\\|_\\xi^2 \\le \\|\\Sigma_2\\|_\\xi^2 + \\|\\Sigma_2\\Omega_2\\Omega_1^\\dagger\\|_\\xi^2$$\n\nwhere $\\Omega_1^\\dagger = \\Omega_1^T(\\Omega_1\\Omega_1^T)^{-1}$ is the Moore–Penrose right inverse of $\\Omega_1$.\n\n2. **(b) Average Gaussian Frobenius & Spectral Error Bounds:** Using rotational invariance of standard Gaussian matrices, independence of $\\Omega_1$ and $\\Omega_2$, and the inverse Wishart trace identity $\\mathbb{E}[\\|\\Omega_1^\\dagger\\|_F^2] = \\frac{k}{p-1}$ ($p\\ge 2$), prove the sharp expected Frobenius error bound\n\n$$\\big(\\mathbb{E}\\,\\|(I - P_Q)A\\|_F^2\\big)^{1/2} \\le \\sqrt{1 + \\frac{k}{p-1}}\\left(\\sum_{j > k} \\sigma_j^2\\right)^{1/2}$$\n\nand deduce via Gordon's inequality $\\mathbb{E}[\\|G\\|_2] \\le \\sqrt{r}+\\sqrt{s}$ and $\\mathbb{E}[\\|\\Omega_1^\\dagger\\|_2] \\le \\frac{e\\sqrt{k+p}}{p}$ that the expected spectral error satisfies\n\n$$\\mathbb{E}\\,\\|(I - P_Q)A\\|_2 \\le \\left(1 + \\sqrt{\\frac{k}{p-1}}\\right)\\sigma_{k+1} + \\frac{e\\sqrt{k+p}}{p}\\left(\\sum_{j > k}\\sigma_j^2\\right)^{1/2}$$\n\n3. **(c) Subspace Power Iteration:** When the singular values decay slowly so that $\\big(\\sum_{j>k}\\sigma_j^2\\big)^{1/2} \\gg \\sigma_{k+1}$, one replaces $Y = A\\Omega$ with $Y_q = (AA^T)^q A\\Omega$ ($q\\in\\mathbb{N}_+$). Prove the spectral-norm improvement\n\n$$\\|(I - P_{Q_q})A\\|_2 \\le \\big\\|(I - P_{Q_q})(AA^T)^q A\\big\\|_2^{1/(2q+1)}$$\n\nand explain how this compresses the tail amplification factor to $\\left(1 + O(\\sqrt{k/p})\\right)^{1/(2q+1)}\\sigma_{k+1}$ as well as why QR re-orthogonalization is required at every power step in finite precision.",
       "options": [],
-      "answerMarkdown": "**完整推导与参考解答（Randomized Numerical Linear Algebra · Halko–Martinsson–Tropp 理论框架）：**\n\n**(a) 确定性结构误差界（HMT 定理 9.1）：**\n因投影算子 $I - P_Q$ 与旋转矩阵 $U$ 均满足酉不变性，故有 $\\|(I - P_Q)A\\|_\\xi = \\|(I - P_Q)U\\Sigma\\|_\\xi$。记 $\\tilde{Y} := U^T Y = \\Sigma V^T \\Omega = \\begin{pmatrix}\\Sigma_1\\Omega_1 \\\\ \\Sigma_2\\Omega_2\\end{pmatrix}$，其列空间对应正交投影 $\\tilde{P} = U^T P_Q U$。欲证 $\\|(I - \\tilde{P})\\Sigma\\|_\\xi^2 \\le \\|\\Sigma_2\\|_\\xi^2 + \\|\\Sigma_2\\Omega_2\\Omega_1^\\dagger\\|_\\xi^2$。\n\n构造落于 $\\operatorname{range}(\\tilde{Y})$ 内的特定比较矩阵：由于 $\\Omega_1$ 行满秩，右逆 $\\Omega_1^\\dagger$ 满足 $\\Omega_1\\Omega_1^\\dagger = I_k$。记 $F := \\Sigma_2 \\Omega_2 \\Omega_1^\\dagger \\in \\mathbb{R}^{(m-k)\\times k}$，构造\n\n$$Z := \\tilde{Y}\\,\\Omega_1^\\dagger \\Sigma_1^{-1} = \\begin{pmatrix} \\Sigma_1\\Omega_1\\Omega_1^\\dagger\\Sigma_1^{-1} \\\\ \\Sigma_2\\Omega_2\\Omega_1^\\dagger\\Sigma_1^{-1} \\end{pmatrix} = \\begin{pmatrix} I_k \\\\ F\\Sigma_1^{-1} \\end{pmatrix}$$\n\n（若 $\\Sigma_1$ 退化为奇异，只需按非零奇异值截断至 $\\operatorname{rank}(A)$，此处设 $\\sigma_k > 0$）。显见 $\\operatorname{range}(Z) \\subseteq \\operatorname{range}(\\tilde{Y})$，从而对正交投影算子满足 Loewner 半正定序 $I - \\tilde{P} \\preceq I - P_Z$，其中 $P_Z = Z(Z^T Z)^{-1}Z^T$。因此对任意酉不变范数（特别是谱范数与 Frobenius 范数）有\n\n$$\\|(I - \\tilde{P})\\Sigma\\|_\\xi^2 = \\|(I - \\tilde{P})\\Sigma\\Sigma^T(I - \\tilde{P})\\|_{\\xi/2} \\le \\|(I - P_Z)\\Sigma\\Sigma^T(I - P_Z)\\|_{\\xi/2} = \\|(I - P_Z)\\Sigma\\|_\\xi^2$$\n\n进一步利用 $P_Z$ 对顶部块的作用计算 $(I - P_Z)\\Sigma$：因为 $Z\\Sigma_1 = \\begin{pmatrix}\\Sigma_1 \\\\ F\\end{pmatrix}$ 处于 $\\operatorname{range}(Z)$ 内，必有 $(I - P_Z)\\begin{pmatrix}\\Sigma_1 \\\\ 0\\end{pmatrix} = -(I - P_Z)\\begin{pmatrix}0 \\\\ F\\end{pmatrix}$。直接拆解 $\\Sigma = \\begin{pmatrix}\\Sigma_1 & 0 \\\\ 0 & 0\\end{pmatrix} + \\begin{pmatrix}0 & 0 \\\\ 0 & \\Sigma_2\\end{pmatrix}$，按列块分离计算矩阵平方 $(I - P_Z)\\Sigma\\Sigma^T(I - P_Z)$：\n\n$$(I - P_Z)\\Sigma\\Sigma^T(I - P_Z) = (I - P_Z)\\begin{pmatrix}0 & 0 \\\\ 0 & FF^T + \\Sigma_2\\Sigma_2^T\\end{pmatrix}(I - P_Z)$$\n\n（此处用到 $(I-P_Z)\\begin{pmatrix}\\Sigma_1 \\\\ 0\\end{pmatrix}\\begin{pmatrix}\\Sigma_1^T & 0\\end{pmatrix}(I-P_Z) = (I-P_Z)\\begin{pmatrix}0 \\\\ F\\end{pmatrix}\\begin{pmatrix}0 & F^T\\end{pmatrix}(I-P_Z) = (I-P_Z)\\begin{pmatrix}0 & 0 \\\\ 0 & FF^T\\end{pmatrix}(I-P_Z)$！）\n\n再由投影算子收缩性 $\\|I - P_Z\\|_2 \\le 1$，对谱范数与 Frobenius 范数分别立得：\n- **Frobenius 范数：** $\\|(I-P_Q)A\\|_F^2 \\le \\operatorname{tr}(FF^T + \\Sigma_2\\Sigma_2^T) = \\|\\Sigma_2\\|_F^2 + \\|\\Sigma_2\\Omega_2\\Omega_1^\\dagger\\|_F^2$；\n- **谱范数：** $\\|(I-P_Q)A\\|_2^2 \\le \\|FF^T + \\Sigma_2\\Sigma_2^T\\|_2 \\le \\|\\Sigma_2\\|_2^2 + \\|F\\|_2^2 = \\|\\Sigma_2\\|_2^2 + \\|\\Sigma_2\\Omega_2\\Omega_1^\\dagger\\|_2^2$。\n\n**(b) 高斯测试矩阵的精确期望误差界：**\n因标准高斯矩阵在正交变换 $V^T$ 下分布不变，矩阵 $V^T\\Omega = \\begin{pmatrix}\\Omega_1 \\\\ \\Omega_2\\end{pmatrix}$ 的所有元素仍独立同分布于 $\\mathcal{N}(0,1)$，且 $\\Omega_1\\in\\mathbb{R}^{k\\times(k+p)}$ 与 $\\Omega_2\\in\\mathbb{R}^{(n-k)\\times(k+p)}$ 相互独立；因为 $p\\ge 2$，$\\Omega_1$ 几乎必然行满秩。\n\n1. **Frobenius 期望界：** 固定 $\\Omega_1$，对独立的标准高斯矩阵 $\\Omega_2$ 取条件期望。对任意确定矩阵 $S, T$，易验证 $\\mathbb{E}[\\|S G T\\|_F^2] = \\|S\\|_F^2 \\|T\\|_F^2$（按列展开 $\\mathbb{E}[G_{ij}G_{rs}]=\\delta_{ir}\\delta_{js}$）。取 $S = \\Sigma_2, T = \\Omega_1^\\dagger$ 得\n\n$$\\mathbb{E}_{\\Omega_2}\\big[\\|\\Sigma_2\\Omega_2\\Omega_1^\\dagger\\|_F^2 \\mid \\Omega_1\\big] = \\|\\Sigma_2\\|_F^2 \\|\\Omega_1^\\dagger\\|_F^2$$\n\n再对 $\\Omega_1$ 取期望：由于 $\\Omega_1\\Omega_1^T \\sim \\mathcal{W}_k(I_k, k+p)$ 服从自由度为 $k+p$ 的 Wishart 分布，其逆矩阵期望为 $\\mathbb{E}[(\\Omega_1\\Omega_1^T)^{-1}] = \\frac{1}{(k+p) - k - 1}I_k = \\frac{1}{p-1}I_k$，故 $\\mathbb{E}[\\|\\Omega_1^\\dagger\\|_F^2] = \\mathbb{E}[\\operatorname{tr}((\\Omega_1\\Omega_1^T)^{-1})] = \\frac{k}{p-1}$。代入 (a) 并取平方根（用 Jensen 不等式 $\\mathbb{E}[X]\\le (\\mathbb{E}[X^2])^{1/2}$）立得\n\n$$\\big(\\mathbb{E}\\,\\|(I - P_Q)A\\|_F^2\\big)^{1/2} \\le \\sqrt{1 + \\frac{k}{p-1}}\\|\\Sigma_2\\|_F = \\sqrt{1 + \\frac{k}{p-1}}\\left(\\sum_{j>k}\\sigma_j^2\\right)^{1/2}$$\n\n2. **谱范数期望界：** 由 (a) 得 $\\|(I - P_Q)A\\|_2 \\le \\|\\Sigma_2\\|_2 + \\|\\Sigma_2\\Omega_2\\Omega_1^\\dagger\\|_2$。对固定的 $\\Omega_1$，将 $\\Omega_1^\\dagger$ 作薄 SVD 记为 $W D Z^T$，由高斯分布的右正交不变性，$\\Omega_2 W$ 仍是独立标准高斯矩阵，按 Gordon–Chevet 比较定理 $\\mathbb{E}[\\|S G T\\|_2] \\le \\|S\\|_2\\|T\\|_F + \\|S\\|_F\\|T\\|_2$（利用高斯过程比较：$\\sup_{\\|u\\|=\\|v\\|=1}\\langle u, SGT v\\rangle$ 的增量方差界于 $\\|S^T u\\|_2^2 \\|Tv\\|_2^2$，受高斯向量 $g_1\\sim\\mathcal{N}(0,I), g_2\\sim\\mathcal{N}(0,I)$ 之和 $\\|S\\|_2\\langle g_1, Tv\\rangle + \\|T\\|_2\\langle S^T u, g_2\\rangle$ 支配，其上确界期望界于 $\\|S\\|_2\\mathbb{E}\\|T^T g_1\\|_2 + \\|T\\|_2\\mathbb{E}\\|S g_2\\|_2 \\le \\|S\\|_2\\|T\\|_F + \\|T\\|_2\\|S\\|_F$）。应用该不等式并结合 Jensen 不等式 $\\mathbb{E}[\\|\\Omega_1^\\dagger\\|_F] \\le \\sqrt{\\frac{k}{p-1}}$ 以及已知上界 $\\mathbb{E}[\\|\\Omega_1^\\dagger\\|_2] \\le \\frac{e\\sqrt{k+p}}{p}$：\n\n$$\\mathbb{E}\\,\\|(I - P_Q)A\\|_2 \\le \\sigma_{k+1} + \\sigma_{k+1}\\mathbb{E}[\\|\\Omega_1^\\dagger\\|_F] + \\|\\Sigma_2\\|_F\\,\\mathbb{E}[\\|\\Omega_1^\\dagger\\|_2] \\le \\left(1 + \\sqrt{\\frac{k}{p-1}}\\right)\\sigma_{k+1} + \\frac{e\\sqrt{k+p}}{p}\\left(\\sum_{j>k}\\sigma_j^2\\right)^{1/2}$$\n\n**(c) 子空间幂迭代（Subspace Power Iteration）与有限精度正交化：**\n令 $B := (AA^T)^q A$，其奇异值与 $A$ 的奇异值满足 $\\sigma_j(B) = \\sigma_j(A)^{2q+1}$ 且共享完全相同的左右奇异向量 $U, V$。关键线性代数引理（HMT 命题 8.6）：对任意正交投影 $P$ 与半正定阵 $M = AA^T$，满足 $\\|PM^{2q+1}P\\|_2 \\ge \\|PMP\\|_2^{2q+1}$。证明基于单位向量变分刻画与 Jensen 不等式：取单位向量 $x\\in\\operatorname{range}(P)$ 使 $x^T M x = \\|PMP\\|_2$，将 $x$ 沿 $M$ 的正交特征基展开 $x = \\sum_i \\alpha_i u_i$（$\\sum_i \\alpha_i^2 = 1$），因函数 $t\\mapsto t^{2q+1}$ 在 $t\\ge 0$ 上为凸函数，由 Jensen 不等式得\n\n$$\\|PM^{2q+1}P\\|_2 \\ge x^T M^{2q+1} x = \\sum_i \\alpha_i^2 \\sigma_i^{2(2q+1)} \\ge \\left(\\sum_i \\alpha_i^2 \\sigma_i^2\\right)^{2q+1} = (x^T M x)^{2q+1} = \\|PMP\\|_2^{2q+1}$$\n\n置 $P = I - P_{Q_q}$ 并注意到 $\\|P A\\|_2^2 = \\|P M P\\|_2$ 与 $\\|P B\\|_2^2 = \\|P M^{2q+1} P\\|_2$，两边开 $2(2q+1)$ 次方即证\n\n$$\\|(I - P_{Q_q})A\\|_2 \\le \\|(I - P_{Q_q})(AA^T)^q A\\|_2^{1/(2q+1)}$$\n\n将 (b) 的谱范数界应用于 $B$ 并取 $\\frac{1}{2q+1}$ 次幂，利用 Jensen 不等式 $\\mathbb{E}[X^{1/(2q+1)}] \\le (\\mathbb{E}[X])^{1/(2q+1)}$，得\n\n$$\\mathbb{E}\\,\\|(I - P_{Q_q})A\\|_2 \\le \\left[\\left(1 + \\sqrt{\\frac{k}{p-1}}\\right) + \\frac{e\\sqrt{k+p}}{p}\\sqrt{\\min(m,n)-k}\\right]^{1/(2q+1)} \\sigma_{k+1}$$\n\n可见即使奇异值缓慢衰减（甚至平台分布），仅取 $q = 2$ 或 $3$ 即可把维数放大因子压至接近 $1$，且尾项 $\\sigma_j / \\sigma_k$ 被指数压低为 $(\\sigma_j/\\sigma_k)^{2q+1}$。\n\n**有限精度 QR 重正交化的必要性：** 若直接形成 $Y_q = (AA^T)^q A\\Omega$，当条件数满足 $(\\sigma_{k+1}/\\sigma_1)^{2q+1} < u_{\\mathrm{mach}} \\approx 2.2\\times 10^{-16}$ 时，与小奇异值 $\\sigma_j$（$j\\le k$）相关的子空间信息在浮点加法中被主奇异方向 $\\sigma_1^{2q+1}$ 彻底淹没。通过在每次乘以 $A$ 与 $A^T$ 之后立即执行薄 QR 分解 $Y^{(j)} = Q^{(j)} R^{(j)}$ 并以 $Q^{(j)}$ 替代 $Y^{(j)}$ 进入下一步（正交化子空间迭代），使每步列向量的条件数维持在 $O(1)$，从而保留直至机器精度水平的全部前 $k$ 个奇异子空间。",
+      "answerMarkdown": "**完整推导与参考解答（Randomized Numerical Linear Algebra · Halko–Martinsson–Tropp 理论框架）：**\n\n**(a) 确定性结构误差界（HMT 定理 9.1）：**\n因投影算子 $I - P_Q$ 与旋转矩阵 $U$ 均满足酉不变性，故有 $\\|(I - P_Q)A\\|_\\xi = \\|(I - P_Q)U\\Sigma\\|_\\xi$。记 $\\tilde{Y} := U^T Y = \\Sigma V^T \\Omega = \\begin{pmatrix}\\Sigma_1\\Omega_1 \\\\ \\Sigma_2\\Omega_2\\end{pmatrix}$，其列空间对应正交投影 $\\tilde{P} = U^T P_Q U$。欲证 $\\|(I - \\tilde{P})\\Sigma\\|_\\xi^2 \\le \\|\\Sigma_2\\|_\\xi^2 + \\|\\Sigma_2\\Omega_2\\Omega_1^\\dagger\\|_\\xi^2$。\n\n构造落于 $\\operatorname{range}(\\tilde{Y})$ 内的特定比较矩阵：由于 $\\Omega_1$ 行满秩，右逆 $\\Omega_1^\\dagger$ 满足 $\\Omega_1\\Omega_1^\\dagger = I_k$。记 $F := \\Sigma_2 \\Omega_2 \\Omega_1^\\dagger \\in \\mathbb{R}^{(m-k)\\times k}$，构造\n\n$$Z := \\tilde{Y}\\,\\Omega_1^\\dagger \\Sigma_1^{-1} = \\begin{pmatrix} \\Sigma_1\\Omega_1\\Omega_1^\\dagger\\Sigma_1^{-1} \\\\ \\Sigma_2\\Omega_2\\Omega_1^\\dagger\\Sigma_1^{-1} \\end{pmatrix} = \\begin{pmatrix} I_k \\\\ F\\Sigma_1^{-1} \\end{pmatrix}$$\n\n（若 $\\Sigma_1$ 退化为奇异，只需按非零奇异值截断至 $\\operatorname{rank}(A)$，此处设 $\\sigma_k > 0$）。显见 $\\operatorname{range}(Z) \\subseteq \\operatorname{range}(\\tilde{Y})$，从而对正交投影算子满足 Loewner 半正定序 $I - \\tilde{P} \\preceq I - P_Z$，其中 $P_Z = Z(Z^T Z)^{-1}Z^T$。因此对任意酉不变范数（特别是谱范数与 Frobenius 范数）有\n\n$$\\|(I - \\tilde{P})\\Sigma\\|_\\xi^2 = \\|(I - \\tilde{P})\\Sigma\\Sigma^T(I - \\tilde{P})\\|_{\\xi/2} \\le \\|(I - P_Z)\\Sigma\\Sigma^T(I - P_Z)\\|_{\\xi/2} = \\|(I - P_Z)\\Sigma\\|_\\xi^2$$\n\n进一步利用 $P_Z$ 对顶部块的作用计算 $(I - P_Z)\\Sigma$：因为 $Z\\Sigma_1 = \\begin{pmatrix}\\Sigma_1 \\\\ F\\end{pmatrix}$ 处于 $\\operatorname{range}(Z)$ 内，必有 $(I - P_Z)\\begin{pmatrix}\\Sigma_1 \\\\ 0\\end{pmatrix} = -(I - P_Z)\\begin{pmatrix}0 \\\\ F\\end{pmatrix}$。直接拆解 $\\Sigma = \\begin{pmatrix}\\Sigma_1 & 0 \\\\ 0 & 0\\end{pmatrix} + \\begin{pmatrix}0 & 0 \\\\ 0 & \\Sigma_2\\end{pmatrix}$，按列块分离计算矩阵平方 $(I - P_Z)\\Sigma\\Sigma^T(I - P_Z)$：\n\n$$(I - P_Z)\\Sigma\\Sigma^T(I - P_Z) = (I - P_Z)\\begin{pmatrix}0 & 0 \\\\ 0 & FF^T + \\Sigma_2\\Sigma_2^T\\end{pmatrix}(I - P_Z)$$\n\n（此处用到 $(I-P_Z)\\begin{pmatrix}\\Sigma_1 \\\\ 0\\end{pmatrix}\\begin{pmatrix}\\Sigma_1^T & 0\\end{pmatrix}(I-P_Z) = (I-P_Z)\\begin{pmatrix}0 \\\\ F\\end{pmatrix}\\begin{pmatrix}0 & F^T\\end{pmatrix}(I-P_Z) = (I-P_Z)\\begin{pmatrix}0 & 0 \\\\ 0 & FF^T\\end{pmatrix}(I-P_Z)$！）\n\n再由投影算子收缩性 $\\|I - P_Z\\|_2 \\le 1$，对谱范数与 Frobenius 范数分别立得：\n- **Frobenius 范数：** $\\|(I-P_Q)A\\|_F^2 \\le \\operatorname{tr}(FF^T + \\Sigma_2\\Sigma_2^T) = \\|\\Sigma_2\\|_F^2 + \\|\\Sigma_2\\Omega_2\\Omega_1^\\dagger\\|_F^2$；\n- **谱范数：** $\\|(I-P_Q)A\\|_2^2 \\le \\|FF^T + \\Sigma_2\\Sigma_2^T\\|_2 \\le \\|\\Sigma_2\\|_2^2 + \\|F\\|_2^2 = \\|\\Sigma_2\\|_2^2 + \\|\\Sigma_2\\Omega_2\\Omega_1^\\dagger\\|_2^2$。\n\n**(b) 高斯测试矩阵的精确期望误差界：**\n因标准高斯矩阵在正交变换 $V^T$ 下分布不变，矩阵 $V^T\\Omega = \\begin{pmatrix}\\Omega_1 \\\\ \\Omega_2\\end{pmatrix}$ 的所有元素仍独立同分布于 $\\mathcal{N}(0,1)$，且 $\\Omega_1\\in\\mathbb{R}^{k\\times(k+p)}$ 与 $\\Omega_2\\in\\mathbb{R}^{(n-k)\\times(k+p)}$ 相互独立；因为 $p\\ge 2$，$\\Omega_1$ 几乎必然行满秩。\n\n1. **Frobenius 期望界：** 固定 $\\Omega_1$，对独立的标准高斯矩阵 $\\Omega_2$ 取条件期望。对任意确定矩阵 $S, T$，易验证 $\\mathbb{E}[\\|S G T\\|_F^2] = \\|S\\|_F^2 \\|T\\|_F^2$（按列展开 $\\mathbb{E}[G_{ij}G_{rs}]=\\delta_{ir}\\delta_{js}$）。取 $S = \\Sigma_2, T = \\Omega_1^\\dagger$ 得\n\n$$\\mathbb{E}_{\\Omega_2}\\big[\\|\\Sigma_2\\Omega_2\\Omega_1^\\dagger\\|_F^2 \\mid \\Omega_1\\big] = \\|\\Sigma_2\\|_F^2 \\|\\Omega_1^\\dagger\\|_F^2$$\n\n再对 $\\Omega_1$ 取期望：由于 $\\Omega_1\\Omega_1^T \\sim \\mathcal{W}_k(I_k, k+p)$ 服从自由度为 $k+p$ 的 Wishart 分布，其逆矩阵期望为 $\\mathbb{E}[(\\Omega_1\\Omega_1^T)^{-1}] = \\frac{1}{(k+p) - k - 1}I_k = \\frac{1}{p-1}I_k$，故 $\\mathbb{E}[\\|\\Omega_1^\\dagger\\|_F^2] = \\mathbb{E}[\\operatorname{tr}((\\Omega_1\\Omega_1^T)^{-1})] = \\frac{k}{p-1}$。代入 (a) 并取平方根（用 Jensen 不等式 $\\mathbb{E}[X]\\le (\\mathbb{E}[X^2])^{1/2}$）立得\n\n$$\\big(\\mathbb{E}\\,\\|(I - P_Q)A\\|_F^2\\big)^{1/2} \\le \\sqrt{1 + \\frac{k}{p-1}}\\|\\Sigma_2\\|_F = \\sqrt{1 + \\frac{k}{p-1}}\\left(\\sum_{j>k}\\sigma_j^2\\right)^{1/2}$$\n\n2. **谱范数期望界：** 由 (a) 得 $\\|(I - P_Q)A\\|_2 \\le \\|\\Sigma_2\\|_2 + \\|\\Sigma_2\\Omega_2\\Omega_1^\\dagger\\|_2$。对固定的 $\\Omega_1$，将 $\\Omega_1^\\dagger$ 作薄 SVD 记为 $W D Z^T$，由高斯分布的右正交不变性，$\\Omega_2 W$ 仍是独立标准高斯矩阵，按 Gordon–Chevet 比较定理 $\\mathbb{E}[\\|S G T\\|_2] \\le \\|S\\|_2\\|T\\|_F + \\|S\\|_F\\|T\\|_2$（利用高斯过程比较：$\\sup_{\\|u\\|=\\|v\\|=1}\\langle u, SGT v\\rangle$ 的增量方差界于 $\\|S^T u\\|_2^2 \\|Tv\\|_2^2$，受高斯向量 $g_1\\sim\\mathcal{N}(0,I), g_2\\sim\\mathcal{N}(0,I)$ 之和 $\\|S\\|_2\\langle g_1, Tv\\rangle + \\|T\\|_2\\langle S^T u, g_2\\rangle$ 支配，其上确界期望界于 $\\|S\\|_2\\mathbb{E}\\|T^T g_1\\|_2 + \\|T\\|_2\\mathbb{E}\\|S g_2\\|_2 \\le \\|S\\|_2\\|T\\|_F + \\|T\\|_2\\|S\\|_F$）。应用该不等式并结合 Jensen 不等式 $\\mathbb{E}[\\|\\Omega_1^\\dagger\\|_F] \\le \\sqrt{\\frac{k}{p-1}}$ 以及已知上界 $\\mathbb{E}[\\|\\Omega_1^\\dagger\\|_2] \\le \\frac{e\\sqrt{k+p}}{p}$：\n\n$$\\mathbb{E}\\,\\|(I - P_Q)A\\|_2 \\le \\sigma_{k+1} + \\sigma_{k+1}\\mathbb{E}[\\|\\Omega_1^\\dagger\\|_F] + \\|\\Sigma_2\\|_F\\,\\mathbb{E}[\\|\\Omega_1^\\dagger\\|_2] \\le \\left(1 + \\sqrt{\\frac{k}{p-1}}\\right)\\sigma_{k+1} + \\frac{e\\sqrt{k+p}}{p}\\left(\\sum_{j>k}\\sigma_j^2\\right)^{1/2}$$\n\n**(c) 子空间幂迭代（Subspace Power Iteration）与有限精度正交化：**\n令 $B := (AA^T)^q A$，其奇异值与 $A$ 的奇异值满足 $\\sigma_j(B) = \\sigma_j(A)^{2q+1}$ 且共享完全相同的左右奇异向量 $U, V$。关键线性代数引理（HMT 命题 8.6）：对任意正交投影 $P$ 与半正定阵 $M = AA^T$，满足 $\\|PM^{2q+1}P\\|_2 \\ge \\|PMP\\|_2^{2q+1}$。证明基于单位向量变分刻画与 Jensen 不等式：取单位向量 $x\\in\\operatorname{range}(P)$ 使 $x^T M x = \\|PMP\\|_2$，将 $x$ 沿 $M$ 的正交特征基展开 $x = \\sum_i \\alpha_i u_i$（$\\sum_i \\alpha_i^2 = 1$），因函数 $t\\mapsto t^{2q+1}$ 在 $t\\ge 0$ 上为凸函数，由 Jensen 不等式得\n\n$$\\|PM^{2q+1}P\\|_2 \\ge x^T M^{2q+1} x = \\sum_i \\alpha_i^2 \\sigma_i^{2(2q+1)} \\ge \\left(\\sum_i \\alpha_i^2 \\sigma_i^2\\right)^{2q+1} = (x^T M x)^{2q+1} = \\|PMP\\|_2^{2q+1}$$\n\n置 $P = I - P_{Q_q}$ 并注意到 $\\|P A\\|_2^2 = \\|P M P\\|_2$ 与 $\\|P B\\|_2^2 = \\|P M^{2q+1} P\\|_2$，两边开 $2(2q+1)$ 次方即证\n\n$$\\|(I - P_{Q_q})A\\|_2 \\le \\|(I - P_{Q_q})(AA^T)^q A\\|_2^{1/(2q+1)}$$\n\n将 (b) 的谱范数界应用于 $B$ 并取 $\\frac{1}{2q+1}$ 次幂，利用 Jensen 不等式 $\\mathbb{E}[X^{1/(2q+1)}] \\le (\\mathbb{E}[X])^{1/(2q+1)}$，得\n\n$$\\mathbb{E}\\,\\|(I - P_{Q_q})A\\|_2 \\le \\left[\\left(1 + \\sqrt{\\frac{k}{p-1}}\\right) + \\frac{e\\sqrt{k+p}}{p}\\sqrt{\\min(m,n)-k}\\right]^{1/(2q+1)} \\sigma_{k+1}$$\n\n可见即使奇异值缓慢衰减（甚至平台分布），仅取 $q = 2$ 或 $3$ 即可把维数放大因子压至接近 $1$，且尾项 $\\sigma_j / \\sigma_k$ 被指数压低为 $(\\sigma_j/\\sigma_k)^{2q+1}$。\n\n**有限精度 QR 重正交化的必要性：** 若直接形成 $Y_q = (AA^T)^q A\\Omega$，当条件数满足 $(\\sigma_{k+1}/\\sigma_1)^{2q+1} < \\varepsilon_{\\mathrm{mach}} \\approx 2.2\\times 10^{-16}$ 时，与小奇异值 $\\sigma_j$（$j\\le k$）相关的子空间信息在浮点加法中被主奇异方向 $\\sigma_1^{2q+1}$ 彻底淹没。通过在每次乘以 $A$ 与 $A^T$ 之后立即执行薄 QR 分解 $Y^{(j)} = Q^{(j)} R^{(j)}$ 并以 $Q^{(j)}$ 替代 $Y^{(j)}$ 进入下一步（正交化子空间迭代），使每步列向量的条件数维持在 $O(1)$，从而保留直至机器精度水平的全部前 $k$ 个奇异子空间。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -13712,7 +13712,7 @@
           "totalPages": 371
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": []
     },
     {
@@ -13824,7 +13824,7 @@
           "totalPages": 74
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-asymptotic-mc",
       "verbatimFolios": []
     },
     {
@@ -13835,7 +13835,7 @@
       "score": "20分",
       "stemMarkdown": "### Problem 1 · Symplectic Runge–Kutta Criterion, Störmer–Verlet Splitting & Backward Error Analysis via Modified Hamiltonians\n\nConsider a separable Hamiltonian system on $\\mathbb{R}^{2d}$ with canonical coordinates $z = (q, p)^T$ and smooth Hamiltonian $H(q, p) = T(p) + V(q)$:\n\n$$\\dot{q} = \\nabla_p T(p), \\qquad \\dot{p} = -\\nabla_q V(q), \\qquad \\dot{z} = J^{-1}\\nabla H(z), \\qquad J = \\begin{pmatrix} 0 & I_d \\\\ -I_d & 0 \\end{pmatrix}$$\n\n1. **(a) Algebraic Criterion for Symplectic Runge–Kutta Methods (Cooper–Lasagni–Sanz-Serna):** An $s$-stage Runge–Kutta method $(a_{ij}, b_i)$ is applied to $\\dot{z} = J^{-1}\\nabla H(z)$. Prove that if the symmetric matrix $M\\in\\mathbb{R}^{s\\times s}$ defined by\n\n$$M_{ij} := b_i a_{ij} + b_j a_{ji} - b_i b_j = 0 \\qquad \\forall\\, 1 \\le i, j \\le s$$\n\nvanishes identically, then the one-step map $\\Phi_h: z_n \\mapsto z_{n+1}$ preserves the canonical symplectic 2-form $\\omega = \\sum_{r=1}^d \\mathrm{d}p_r \\wedge \\mathrm{d}q_r$ (equivalently $\\Phi_h'(z)^T J \\Phi_h'(z) = J$), and verify this condition for the implicit midpoint rule ($s=1, a_{11}=1/2, b_1=1$).\n\n2. **(b) Störmer–Verlet Symplecticity & Symmetric Splitting:** Write the velocity-Verlet (leapfrog) scheme as the symmetric composition $\\Phi_h = \\varphi_{h/2}^V \\circ \\varphi_h^T \\circ \\varphi_{h/2}^V$ of the exact flows of $V(q)$ and $T(p)$. Prove directly that $\\Phi_h$ is symplectic, time-reversible ($\\Phi_{-h} \\circ \\Phi_h = \\operatorname{Id}$), and of order $2$ (with only even powers of $h$ in its asymptotic error expansion).\n\n3. **(c) Backward Error Analysis & Modified Hamiltonian:** Using the symmetric Baker–Campbell–Hausdorff (BCH) formula for Lie derivatives $e^{\\frac{h}{2}D_V} e^{h D_T} e^{\\frac{h}{2}D_V} = e^{h D_{\\tilde{H}}}$, compute explicitly the leading correction $H_2(q,p)$ in the modified Hamiltonian $\\tilde{H}(q,p) = H(q,p) + h^2 H_2(q,p) + O(h^4)$ in terms of Poisson brackets $\\{T, V\\}$, and explain why analytic Hamiltonians enjoy exponentially long-time near-conservation $|H(q_n, p_n) - H(q_0, p_0)| = O(h^2)$ for $t_n = nh \\le e^{c/h}$ without secular energy drift.",
       "options": [],
-      "answerMarkdown": "**完整推导与参考解答（Geometric Numerical Integration · 辛 Runge–Kutta 与后向误差分析）：**\n\n**(a) 辛 Runge–Kutta 代数充要判据 $b_i a_{ij} + b_j a_{ji} = b_i b_j$ 的证明：**\n将哈密顿系统记为 $\\dot{z} = f(z) = J^{-1}\\nabla H(z)$，其雅可比矩阵 $f'(z) = J^{-1} H''(z)$ 满足哈密顿矩阵恒等式：\n\n$$J f'(z) + f'(z)^T J = H''(z) - H''(z)^T = 0 \\qquad (\\text{因 } J^T = -J,\\; H'' = (H'')^T)$$\n\n记第 $n$ 步的变分切向量为 $\\delta z_n$，Runge–Kutta 级联方程为 $Z_i = z_n + h\\sum_{j=1}^s a_{ij} K_j$（$K_i = f(Z_i)$）与 $z_{n+1} = z_n + h\\sum_{i=1}^s b_i K_i$。对任意两个切向量 $\\delta z_n, \\tilde{\\delta} z_n$（简记变分关系 $\\delta Z_i = \\delta z_n + h\\sum_j a_{ij}\\delta K_j$，其中 $\\delta K_i = f'(Z_i)\\delta Z_i$），计算辛双线性型 $\\omega(\\delta z_{n+1}, \\tilde{\\delta} z_{n+1}) := \\delta z_{n+1}^T J \\tilde{\\delta} z_{n+1}$ 与旧步之差：\n\n$$\\delta z_{n+1}^T J \\tilde{\\delta} z_{n+1} - \\delta z_n^T J \\tilde{\\delta} z_n = h\\sum_{i=1}^s b_i \\big(\\delta K_i^T J \\tilde{\\delta} z_n + \\delta z_n^T J \\tilde{\\delta} K_i\\big) + h^2 \\sum_{i,j=1}^s b_i b_j \\delta K_i^T J \\tilde{\\delta} K_j$$\n\n将 $\\delta z_n = \\delta Z_i - h\\sum_{j=1}^s a_{ij}\\delta K_j$ 与 $\\tilde{\\delta} z_n = \\tilde{\\delta} Z_i - h\\sum_{j=1}^s a_{ij}\\tilde{\\delta} K_j$ 分别代入第一项括号中的 $\\delta z_n, \\tilde{\\delta} z_n$：\n\n$$\\sum_{i=1}^s b_i\\big(\\delta K_i^T J \\tilde{\\delta} Z_i + \\delta Z_i^T J \\tilde{\\delta} K_i\\big) = \\sum_{i=1}^s b_i\\,\\delta Z_i^T \\big(f'(Z_i)^T J + J f'(Z_i)\\big)\\tilde{\\delta} Z_i = 0$$\n\n（此处正利用了哈密顿系统的核心恒等式 $f'(Z_i)^T J + J f'(Z_i) = 0$！）。合并剩余全部 $O(h^2)$ 交叉项（注意调换哑指标 $(i,j)$）：\n\n$$\\delta z_{n+1}^T J \\tilde{\\delta} z_{n+1} - \\delta z_n^T J \\tilde{\\delta} z_n = h^2 \\sum_{i,j=1}^s (b_i b_j - b_i a_{ij} - b_j a_{ji})\\,\\delta K_i^T J \\tilde{\\delta} K_j = -h^2 \\sum_{i,j=1}^s M_{ij}\\,\\delta K_i^T J \\tilde{\\delta} K_j$$\n\n因此，当 $M_{ij} = b_i a_{ij} + b_j a_{ji} - b_i b_j = 0$ 对所有 $i,j$ 成立时，对任意切向量恒有 $\\delta z_{n+1}^T J \\tilde{\\delta} z_{n+1} = \\delta z_n^T J \\tilde{\\delta} z_n$，即 $\\Phi_h'(z)^T J \\Phi_h'(z) = J$，方法严格保辛。\n\n检验隐式中点法（1 级 2 阶 Gauss–Legendre 方法）：$s=1, a_{11}=\\frac{1}{2}, b_1=1$，算得 $M_{11} = 1\\cdot\\frac{1}{2} + 1\\cdot\\frac{1}{2} - 1\\cdot 1 = 0$，故严格保辛（且所有 $s$ 级 $2s$ 阶 Gauss–Legendre 隐式 RK 方法皆满足 $M=0$ 既 A-稳定又保辛）。\n\n**(b) Störmer–Verlet 算子分裂、保辛性与时间反演对称性：**\n子系统 $V(q)$ 的精确流 $\\varphi_\\tau^V(q,p) = (q,\\, p - \\tau\\nabla V(q))$ 与子系统 $T(p)$ 的精确流 $\\varphi_\\tau^T(q,p) = (q + \\tau\\nabla T(p),\\, p)$ 各自均为哈密顿流，其雅可比矩阵分别为下三角与上三角剪切阵：\n\n$$(\\varphi_\\tau^V)' = \\begin{pmatrix} I & 0 \\\\ -\\tau\\nabla^2 V(q) & I \\end{pmatrix}, \\qquad (\\varphi_\\tau^T)' = \\begin{pmatrix} I & \\tau\\nabla^2 T(p) \\\\ 0 & I \\end{pmatrix}$$\n\n直接验算 $((\\varphi_\\tau^V)')^T J (\\varphi_\\tau^V)' = J$ 与 $((\\varphi_\\tau^T)')^T J (\\varphi_\\tau^T)' = J$（由 Hessian 对称性立即消去非对角块），故两者皆为辛微分同胚。速度 Verlet 一步映射写为对称 Strang 分裂：\n\n$$\\Phi_h = \\varphi_{h/2}^V \\circ \\varphi_h^T \\circ \\varphi_{h/2}^V : \\quad p_{n+1/2} = p_n - \\frac{h}{2}\\nabla V(q_n),\\;\\; q_{n+1} = q_n + h\\nabla T(p_{n+1/2}),\\;\\; p_{n+1} = p_{n+1/2} - \\frac{h}{2}\\nabla V(q_{n+1})$$\n\n1. **保辛性：** 辛微分同胚在复合下构成群，故三个辛映射的复合 $\\Phi_h$ 严格保辛。\n2. **时间反演对称性：** 利用单流群性质 $(\\varphi_\\tau^V)^{-1} = \\varphi_{-\\tau}^V$ 与 $(\\varphi_\\tau^T)^{-1} = \\varphi_{-\\tau}^T$，直接计算逆映射：\n\n$$\\Phi_h^{-1} = (\\varphi_{h/2}^V)^{-1} \\circ (\\varphi_h^T)^{-1} \\circ (\\varphi_{h/2}^V)^{-1} = \\varphi_{-h/2}^V \\circ \\varphi_{-h}^T \\circ \\varphi_{-h/2}^V = \\Phi_{-h}$$\n\n即 $\\Phi_{-h}\\circ\\Phi_h = \\operatorname{Id}$，证明对称性。\n3. **偶阶误差展开：** 任何相容对称方法（至少一阶）的渐近修正向量场满足 $\\tilde{f}_{-h} = \\tilde{f}_h$，从而仅含 $h$ 的偶次幂（$h^2, h^4, \\dots$），因此 Störmer–Verlet 自动达到**二阶精度**。\n\n**(c) BCH 修正哈密顿量 $\\tilde{H}$ 计算与指数级长时间能量守恒：**\n对任意相空间光滑函数 $g(q,p)$，定义与哈密顿量 $F$ 关联的 Lie 导数算子 $D_F g := \\{g, F\\} = \\nabla_q g \\cdot \\nabla_p F - \\nabla_p g \\cdot \\nabla_q F$。按定义，精确流作用于观测量满足 $g(\\varphi_h^F(z)) = (e^{h D_F} g)(z)$，且 Lie 算子交换子满足 $[D_A, D_B] = D_{\\{B, A\\}} = -D_{\\{A, B\\}}$（注意按反对称约定，验证 $[D_A, D_B]g = \\{\\{g, B\\}, A\\} - \\{\\{g, A\\}, B\\} = \\{g, \\{B, A\\}\\} = D_{\\{B, A\\}}g$ 由 Jacobi 恒等式直接得出）。\n\n利用对称三因子 Baker–Campbell–Hausdorff（sBCH）展开公式：\n\n$$e^{\\frac{h}{2} X} e^{h Y} e^{\\frac{h}{2} X} = \\exp\\!\\left(h(X + Y) + h^3\\left(-\\frac{1}{24}[X, [X, Y]] + \\frac{1}{12}[Y, [Y, X]]\\right) + O(h^5)\\right)$$\n\n代入 $X = D_V, Y = D_T$（对应 $\\Phi_h = \\varphi_{h/2}^V \\circ \\varphi_h^T \\circ \\varphi_{h/2}^V$ 在观测量上的拉回顺序 $g\\circ\\Phi_h = e^{\\frac{h}{2}D_V}e^{h D_T}e^{\\frac{h}{2}D_V} g$）：\n- 一次项：$D_V + D_T = D_{T+V} = D_H$；\n- 三次项：利用 $[D_A, D_B] = D_{\\{B,A\\}}$ 逐层化简，\n  $$[D_V, [D_V, D_T]] = [D_V, D_{\\{T,V\\}}] = D_{\\{\\{T,V\\}, V\\}}, \\qquad [D_T, [D_T, D_V]] = [D_T, D_{\\{V,T\\}}] = D_{\\{\\{V,T\\}, T\\}} = -D_{\\{\\{T,V\\}, T\\}}$$\n\n合并系数得修正哈密顿量 $\\tilde{H} = H + h^2 H_2 + h^4 H_4 + \\dots$ 的领头修正项：\n\n$$H_2(q, p) = -\\frac{1}{24}\\big\\{\\{T, V\\},\\, V\\big\\} - \\frac{1}{12}\\big\\{\\{T, V\\},\\, T\\big\\} = \\frac{1}{12}\\big\\{T,\\, \\{T, V\\}\\big\\} - \\frac{1}{24}\\big\\{\\{T, V\\},\\, V\\big\\}$$\n\n以 $T(p)=\\frac{1}{2}\\|p\\|^2$ 为例，直接算出 $\\{T, V\\} = -p^T\\nabla V$，$\\{\\{T, V\\}, V\\} = \\|\\nabla V\\|^2$，$\\{T, \\{T, V\\}\\} = -p^T\\nabla^2 V p$，于是显式得到\n\n$$H_2(q, p) = -\\frac{1}{12}p^T \\nabla^2 V(q) p - \\frac{1}{24}\\|\\nabla V(q)\\|^2$$\n\n**指数级长时间近似能量守恒的几何机制（Benettin–Giorgilli / Hairer–Lubich）：** 修正级数 $\\sum_{k\\ge 0} h^{2k} H_{2k}$ 通常为渐近发散级数，其系数满足 Gevrey 增长 $|H_{2k}| \\le C (2k)! / R^{2k}$。当在最优阶数 $N \\asymp \\frac{c}{h}$ 处截断得 $\\tilde{H}_N = \\sum_{k=0}^N h^{2k} H_{2k}$ 时，一步数值解 $\\Phi_h(z)$ 与 $\\tilde{H}_N$ 精确哈密顿流 $\\varphi_h^{\\tilde{H}_N}(z)$ 的单步偏差达到指数小量 $O(e^{-c/h})$。因精确流严格守恒 $\\tilde{H}_N$，故经过 $n$ 步后 $|\\tilde{H}_N(z_n) - \\tilde{H}_N(z_0)| \\le C n e^{-c/h}$；在指数级长时域 $t_n = nh \\le e^{c/(2h)}$ 内，$\\tilde{H}_N(z_n)$ 保持几乎不变，再由 $|\\tilde{H}_N - H| = O(h^2)$ 立得真实能量仅作 $O(h^2)$ 有界振荡、无长期单调漂移——而普通非辛 RK4 的修正向量场是非哈密顿的，必然出现线性耗散或增长的能量漂移。",
+      "answerMarkdown": "**完整推导与参考解答（Geometric Numerical Integration · 辛 Runge–Kutta 与后向误差分析）：**\n\n**(a) 辛 Runge–Kutta 代数充要判据 $b_i a_{ij} + b_j a_{ji} = b_i b_j$ 的证明：**\n将哈密顿系统记为 $\\dot{z} = f(z) = J^{-1}\\nabla H(z)$，其雅可比矩阵 $f'(z) = J^{-1} H''(z)$ 满足哈密顿矩阵恒等式：\n\n$$J f'(z) + f'(z)^T J = H''(z) - H''(z)^T = 0 \\qquad (\\text{因 } J^T = -J,\\; H'' = (H'')^T)$$\n\n记第 $n$ 步的变分切向量为 $\\delta z_n$，Runge–Kutta 级联方程为 $Z_i = z_n + h\\sum_{j=1}^s a_{ij} K_j$（$K_i = f(Z_i)$）与 $z_{n+1} = z_n + h\\sum_{i=1}^s b_i K_i$。对任意两个切向量 $\\delta z_n, \\tilde{\\delta} z_n$（简记变分关系 $\\delta Z_i = \\delta z_n + h\\sum_j a_{ij}\\delta K_j$，其中 $\\delta K_i = f'(Z_i)\\delta Z_i$），计算辛双线性型 $\\omega(\\delta z_{n+1}, \\tilde{\\delta} z_{n+1}) := \\delta z_{n+1}^T J \\tilde{\\delta} z_{n+1}$ 与旧步之差：\n\n$$\\delta z_{n+1}^T J \\tilde{\\delta} z_{n+1} - \\delta z_n^T J \\tilde{\\delta} z_n = h\\sum_{i=1}^s b_i \\big(\\delta K_i^T J \\tilde{\\delta} z_n + \\delta z_n^T J \\tilde{\\delta} K_i\\big) + h^2 \\sum_{i,j=1}^s b_i b_j \\delta K_i^T J \\tilde{\\delta} K_j$$\n\n将 $\\delta z_n = \\delta Z_i - h\\sum_{j=1}^s a_{ij}\\delta K_j$ 与 $\\tilde{\\delta} z_n = \\tilde{\\delta} Z_i - h\\sum_{j=1}^s a_{ij}\\tilde{\\delta} K_j$ 分别代入第一项括号中的 $\\delta z_n, \\tilde{\\delta} z_n$：\n\n$$\\sum_{i=1}^s b_i\\big(\\delta K_i^T J \\tilde{\\delta} Z_i + \\delta Z_i^T J \\tilde{\\delta} K_i\\big) = \\sum_{i=1}^s b_i\\,\\delta Z_i^T \\big(f'(Z_i)^T J + J f'(Z_i)\\big)\\tilde{\\delta} Z_i = 0$$\n\n（此处正利用了哈密顿系统的核心恒等式 $f'(Z_i)^T J + J f'(Z_i) = 0$！）。合并剩余全部 $O(h^2)$ 交叉项（注意调换哑指标 $(i,j)$）：\n\n$$\\delta z_{n+1}^T J \\tilde{\\delta} z_{n+1} - \\delta z_n^T J \\tilde{\\delta} z_n = h^2 \\sum_{i,j=1}^s (b_i b_j - b_i a_{ij} - b_j a_{ji})\\,\\delta K_i^T J \\tilde{\\delta} K_j = -h^2 \\sum_{i,j=1}^s M_{ij}\\,\\delta K_i^T J \\tilde{\\delta} K_j$$\n\n因此，当 $M_{ij} = b_i a_{ij} + b_j a_{ji} - b_i b_j = 0$ 对所有 $i,j$ 成立时，对任意切向量恒有 $\\delta z_{n+1}^T J \\tilde{\\delta} z_{n+1} = \\delta z_n^T J \\tilde{\\delta} z_n$，即 $\\Phi_h'(z)^T J \\Phi_h'(z) = J$，方法严格保辛。\n\n检验隐式中点法（1 级 2 阶 Gauss–Legendre 方法）：$s=1, a_{11}=\\frac{1}{2}, b_1=1$，算得 $M_{11} = 1\\cdot\\frac{1}{2} + 1\\cdot\\frac{1}{2} - 1\\cdot 1 = 0$，故严格保辛（且所有 $s$ 级 $2s$ 阶 Gauss–Legendre 隐式 RK 方法皆满足 $M=0$ 既 A-稳定又保辛）。\n\n**(b) Störmer–Verlet 算子分裂、保辛性与时间反演对称性：**\n子系统 $V(q)$ 的精确流 $\\varphi_\\tau^V(q,p) = (q,\\, p - \\tau\\nabla V(q))$ 与子系统 $T(p)$ 的精确流 $\\varphi_\\tau^T(q,p) = (q + \\tau\\nabla T(p),\\, p)$ 各自均为哈密顿流，其雅可比矩阵分别为下三角与上三角剪切阵：\n\n$$(\\varphi_\\tau^V)' = \\begin{pmatrix} I & 0 \\\\ -\\tau\\nabla^2 V(q) & I \\end{pmatrix}, \\qquad (\\varphi_\\tau^T)' = \\begin{pmatrix} I & \\tau\\nabla^2 T(p) \\\\ 0 & I \\end{pmatrix}$$\n\n直接验算 $((\\varphi_\\tau^V)')^T J (\\varphi_\\tau^V)' = J$ 与 $((\\varphi_\\tau^T)')^T J (\\varphi_\\tau^T)' = J$（由 Hessian 对称性立即消去非对角块），故两者皆为辛微分同胚。速度 Verlet 一步映射写为对称 Strang 分裂：\n\n$$\\Phi_h = \\varphi_{h/2}^V \\circ \\varphi_h^T \\circ \\varphi_{h/2}^V : \\quad p_{n+1/2} = p_n - \\frac{h}{2}\\nabla V(q_n),\\;\\; q_{n+1} = q_n + h\\nabla T(p_{n+1/2}),\\;\\; p_{n+1} = p_{n+1/2} - \\frac{h}{2}\\nabla V(q_{n+1})$$\n\n1. **保辛性：** 辛微分同胚在复合下构成群，故三个辛映射的复合 $\\Phi_h$ 严格保辛。\n2. **时间反演对称性：** 利用单流群性质 $(\\varphi_\\tau^V)^{-1} = \\varphi_{-\\tau}^V$ 与 $(\\varphi_\\tau^T)^{-1} = \\varphi_{-\\tau}^T$，直接计算逆映射：\n\n$$\\Phi_h^{-1} = (\\varphi_{h/2}^V)^{-1} \\circ (\\varphi_h^T)^{-1} \\circ (\\varphi_{h/2}^V)^{-1} = \\varphi_{-h/2}^V \\circ \\varphi_{-h}^T \\circ \\varphi_{-h/2}^V = \\Phi_{-h}$$\n\n即 $\\Phi_{-h}\\circ\\Phi_h = \\operatorname{Id}$，证明对称性。\n3. **偶阶误差展开：** 任何相容对称方法（至少一阶）的渐近修正向量场满足 $\\tilde{f}_{-h} = \\tilde{f}_h$，从而仅含 $h$ 的偶次幂（$h^2, h^4, \\dots$），因此 Störmer–Verlet 自动达到**二阶精度**。\n\n**(c) BCH 修正哈密顿量 $\\tilde{H}$ 计算与指数级长时间能量守恒：**\n对任意相空间光滑函数 $g(q,p)$，定义与哈密顿量 $F$ 关联的 Lie 导数算子 $D_F g := \\{g, F\\} = \\nabla_q g \\cdot \\nabla_p F - \\nabla_p g \\cdot \\nabla_q F$。按定义，精确流作用于观测量满足 $g(\\varphi_h^F(z)) = (e^{h D_F} g)(z)$，且 Lie 算子交换子满足 $[D_A, D_B] = D_{\\{B, A\\}} = -D_{\\{A, B\\}}$（注意按反对称约定，验证 $[D_A, D_B]g = \\{\\{g, B\\}, A\\} - \\{\\{g, A\\}, B\\} = \\{g, \\{B, A\\}\\} = D_{\\{B, A\\}}g$ 由 Jacobi 恒等式直接得出）。\n\n利用对称三因子 Baker–Campbell–Hausdorff（sBCH）展开公式：\n\n$$e^{\\frac{h}{2} X} e^{h Y} e^{\\frac{h}{2} X} = \\exp\\!\\left(h(X + Y) + h^3\\left(-\\frac{1}{24}[X, [X, Y]] + \\frac{1}{12}[Y, [Y, X]]\\right) + O(h^5)\\right)$$\n\n代入 $X = D_V, Y = D_T$（对应 $\\Phi_h = \\varphi_{h/2}^V \\circ \\varphi_h^T \\circ \\varphi_{h/2}^V$ 在观测量上的拉回顺序 $g\\circ\\Phi_h = e^{\\frac{h}{2}D_V}e^{h D_T}e^{\\frac{h}{2}D_V} g$）：\n- 一次项：$D_V + D_T = D_{T+V} = D_H$；\n- 三次项：利用 $[D_A, D_B] = D_{\\{B,A\\}}$ 逐层化简，\n  $$[D_V, [D_V, D_T]] = [D_V, D_{\\{T,V\\}}] = D_{\\{\\{T,V\\}, V\\}}, \\qquad [D_T, [D_T, D_V]] = [D_T, D_{\\{V,T\\}}] = D_{\\{\\{V,T\\}, T\\}} = -D_{\\{\\{T,V\\}, T\\}}$$\n\n合并系数得修正哈密顿量 $\\tilde{H} = H + h^2 H_2 + h^4 H_4 + \\dots$ 的领头修正项：\n\n$$H_2(q, p) = -\\frac{1}{24}\\big\\{\\{T, V\\},\\, V\\big\\} - \\frac{1}{12}\\big\\{\\{T, V\\},\\, T\\big\\} = \\frac{1}{12}\\big\\{T,\\, \\{T, V\\}\\big\\} - \\frac{1}{24}\\big\\{\\{T, V\\},\\, V\\big\\}$$\n\n以 $T(p)=\\frac{1}{2}\\|p\\|^2$ 为例，直接算出 $\\{T, V\\} = -p^T\\nabla V$，$\\{\\{T, V\\}, V\\} = \\|\\nabla V\\|^2$，$\\{T, \\{T, V\\}\\} = p^T\\nabla^2 V(q) p$，于是显式得到\n\n$$H_2(q, p) = \\frac{1}{12}p^T \\nabla^2 V(q) p - \\frac{1}{24}\\|\\nabla V(q)\\|^2$$\n\n**指数级长时间近似能量守恒的几何机制（Benettin–Giorgilli / Hairer–Lubich）：** 修正级数 $\\sum_{k\\ge 0} h^{2k} H_{2k}$ 通常为渐近发散级数，其系数满足 Gevrey 增长 $|H_{2k}| \\le C (2k)! / R^{2k}$。当在最优阶数 $N \\asymp \\frac{c}{h}$ 处截断得 $\\tilde{H}_N = \\sum_{k=0}^N h^{2k} H_{2k}$ 时，一步数值解 $\\Phi_h(z)$ 与 $\\tilde{H}_N$ 精确哈密顿流 $\\varphi_h^{\\tilde{H}_N}(z)$ 的单步偏差达到指数小量 $O(e^{-c/h})$。因精确流严格守恒 $\\tilde{H}_N$，故经过 $n$ 步后 $|\\tilde{H}_N(z_n) - \\tilde{H}_N(z_0)| \\le C n e^{-c/h}$；在指数级长时域 $t_n = nh \\le e^{c/(2h)}$ 内，$\\tilde{H}_N(z_n)$ 保持几乎不变，再由 $|\\tilde{H}_N - H| = O(h^2)$ 立得真实能量仅作 $O(h^2)$ 有界振荡、无长期单调漂移——而普通非辛 RK4 的修正向量场是非哈密顿的，必然出现线性耗散或增长的能量漂移。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -13880,7 +13880,7 @@
           "totalPages": 539
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": [],
       "relatedProblemId": "acm-phd-ch4"
     },
@@ -13937,7 +13937,7 @@
           "totalPages": 404
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": []
     },
     {
@@ -13993,7 +13993,7 @@
           "totalPages": 404
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": [],
       "relatedProblemId": "acm-phd-ch5"
     },
@@ -14106,7 +14106,7 @@
           "totalPages": 404
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": []
     },
     {
@@ -14162,7 +14162,7 @@
           "totalPages": 605
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-asymptotic-mc",
       "verbatimFolios": []
     },
     {
@@ -14171,9 +14171,9 @@
       "num": 1,
       "type": "问答题",
       "score": "20分",
-      "stemMarkdown": "### Problem 1 · Nesterov Accelerated Gradient $O(1/k^2)$ via Lyapunov Potential, Continuous-Time ODE Limit & Black-Box Lower Bound\n\nLet $f:\\mathbb{R}^d \\to \\mathbb{R}$ be convex and $L$-smooth ($\\|\\nabla f(x) - \\nabla f(y)\\|_2 \\le L\\|x - y\\|_2$) with a global minimizer $x^*$. Consider Nesterov's Accelerated Gradient (NAG) algorithm initialized at $x_0 = y_0 = z_0$, $t_0 = 1$:\n\n$$y_k = \\left(1 - \\frac{1}{t_k}\\right)x_k + \\frac{1}{t_k}z_k, \\qquad x_{k+1} = y_k - \\frac{1}{L}\\nabla f(y_k), \\qquad z_{k+1} = z_k - \\frac{t_k}{L}\\nabla f(y_k)$$\n\nwhere $t_{k+1} = \\frac{1 + \\sqrt{1 + 4t_k^2}}{2}$ (so $t_{k+1}^2 - t_{k+1} = t_k^2$ and $t_k \\ge \\frac{k+1}{2}$).\n\n1. **(a) Discrete Lyapunov Proof of $O(1/k^2)$ Acceleration:** Define the Lyapunov energy functional\n\n$$\\mathcal{E}_k := t_k^2\\big(f(x_k) - f(x^*)\\big) + \\frac{L}{2}\\|z_k - x^*\\|_2^2$$\n\nProve rigorously that $\\mathcal{E}_{k+1} \\le \\mathcal{E}_k$ for all $k\\ge 0$, and deduce the accelerated convergence rate\n\n$$f(x_k) - f(x^*) \\le \\frac{2L\\|x_0 - x^*\\|_2^2}{(k+1)^2}$$\n\n2. **(b) Continuous-Time ODE Limit (Su–Boyd–Candès):** Rewriting NAG in momentum form $x_{k+1} = y_k - s\\nabla f(y_k)$, $y_k = x_k + \\frac{k-1}{k+2}(x_k - x_{k-1})$ with step size $s = 1/L$ and time scaling $t = k\\sqrt{s}$, derive the second-order damped ODE limit as $s \\to 0^+$:\n\n$$\\ddot{X}(t) + \\frac{3}{t}\\dot{X}(t) + \\nabla f(X(t)) = 0$$\n\nand prove directly via the continuous Lyapunov function $\\mathcal{E}(t) := t^2(f(X(t)) - f(x^*)) + 2\\left\\|X(t) + \\frac{t}{2}\\dot{X}(t) - x^*\\right\\|_2^2$ that $\\dot{\\mathcal{E}}(t) \\le 0$ and hence $f(X(t)) - f(x^*) \\le \\frac{2\\|X(0) - x^*\\|_2^2}{t^2}$.\n\n3. **(c) Nesterov's First-Order Oracle Lower Bound:** Explain the worst-case tridiagonal quadratic construction $f_k(x) = \\frac{L}{4}\\left(\\frac{1}{2}\\big[x_1^2 + \\sum_{i=1}^{d-1}(x_i - x_{i+1})^2 + x_d^2\\big] - x_1\\right)$ ($d > 2k$) that establishes the matching black-box lower bound $f(x_k) - f(x^*) \\ge \\frac{3L\\|x_0 - x^*\\|_2^2}{32(k+1)^2}$ for any linear-span first-order method.",
+      "stemMarkdown": "### Problem 1 · Nesterov Accelerated Gradient $O(1/k^2)$ via Lyapunov Potential, Continuous-Time ODE Limit & Black-Box Lower Bound\n\nLet $f:\\mathbb{R}^d \\to \\mathbb{R}$ be convex and $L$-smooth ($\\|\\nabla f(x) - \\nabla f(y)\\|_2 \\le L\\|x - y\\|_2$) with a global minimizer $x^*$. Consider Nesterov's Accelerated Gradient (NAG) algorithm initialized at $x_0 = y_0 = z_0$, $t_0 = 1$:\n\n$$y_k = \\left(1 - \\frac{1}{t_k}\\right)x_k + \\frac{1}{t_k}z_k, \\qquad x_{k+1} = y_k - \\frac{1}{L}\\nabla f(y_k), \\qquad z_{k+1} = z_k - \\frac{t_k}{L}\\nabla f(y_k)$$\n\nwhere $t_{-1} = 0$, $t_0 = 1$, and $t_{k+1} = \\frac{1 + \\sqrt{1 + 4t_k^2}}{2}$ (so $t_k^2 - t_k = t_{k-1}^2$ for all $k\\ge 0$ and $t_{k-1} \\ge \\frac{k+1}{2}$ for $k\\ge 1$).\n\n1. **(a) Discrete Lyapunov Proof of $O(1/k^2)$ Acceleration:** Define the Lyapunov energy functional\n\n$$\\mathcal{E}_k := t_{k-1}^2\\big(f(x_k) - f(x^*)\\big) + \\frac{L}{2}\\|z_k - x^*\\|_2^2$$\n\nProve rigorously that $\\mathcal{E}_{k+1} \\le \\mathcal{E}_k$ for all $k\\ge 0$, and deduce the accelerated convergence rate\n\n$$f(x_k) - f(x^*) \\le \\frac{2L\\|x_0 - x^*\\|_2^2}{(k+1)^2}$$\n\n2. **(b) Continuous-Time ODE Limit (Su–Boyd–Candès):** Rewriting NAG in momentum form $x_{k+1} = y_k - s\\nabla f(y_k)$, $y_k = x_k + \\frac{k-1}{k+2}(x_k - x_{k-1})$ with step size $s = 1/L$ and time scaling $t = k\\sqrt{s}$, derive the second-order damped ODE limit as $s \\to 0^+$:\n\n$$\\ddot{X}(t) + \\frac{3}{t}\\dot{X}(t) + \\nabla f(X(t)) = 0$$\n\nand prove directly via the continuous Lyapunov function $\\mathcal{E}(t) := t^2(f(X(t)) - f(x^*)) + 2\\left\\|X(t) + \\frac{t}{2}\\dot{X}(t) - x^*\\right\\|_2^2$ that $\\dot{\\mathcal{E}}(t) \\le 0$ and hence $f(X(t)) - f(x^*) \\le \\frac{2\\|X(0) - x^*\\|_2^2}{t^2}$.\n\n3. **(c) Nesterov's First-Order Oracle Lower Bound:** Explain the worst-case tridiagonal quadratic construction $f_k(x) = \\frac{L}{4}\\left(\\frac{1}{2}\\big[x_1^2 + \\sum_{i=1}^{d-1}(x_i - x_{i+1})^2 + x_d^2\\big] - x_1\\right)$ ($d > 2k$) that establishes the matching black-box lower bound $f(x_k) - f(x^*) \\ge \\frac{3L\\|x_0 - x^*\\|_2^2}{32(k+1)^2}$ for any linear-span first-order method.",
       "options": [],
-      "answerMarkdown": "**完整推导与参考解答（Convex Optimization Complexity · Nesterov 加速的 Lyapunov 证明与连续时间极限）：**\n\n**(a) 离散 Lyapunov 势能单调性与 $O(1/k^2)$ 收敛率证明：**\n考察由 $x_{k+1} = y_k - \\frac{1}{L}\\nabla f(y_k)$ 与 $L$-光滑性下降引理给出的核心不等式：\n\n$$f(x_{k+1}) \\le f(y_k) - \\frac{1}{2L}\\|\\nabla f(y_k)\\|_2^2$$\n\n再对任意点 $u\\in\\mathbb{R}^d$ 利用 $f$ 的凸性 $f(y_k) \\le f(u) + \\langle \\nabla f(y_k), y_k - u\\rangle$，结合上式得到关键单步主不等式：\n\n$$f(x_{k+1}) - f(u) \\le \\langle \\nabla f(y_k),\\, y_k - u\\rangle - \\frac{1}{2L}\\|\\nabla f(y_k)\\|_2^2 \\qquad \\forall u\\in\\mathbb{R}^d$$\n\n分别取 $u = x_k$（乘以权重 $t_k^2 - t_k = t_{k-1}^2 \\ge 0$，更直接地使用下标关系：记 $\\theta_k = \\frac{1}{t_k}$，注意到 $t_k^2 - t_k$ 满足 $t_k^2 - t_k = t_{k-1}^2$，此处我们证明稍作错位标号的 $\\tilde{\\mathcal{E}}_k = t_{k-1}^2(f(x_k) - f(x^*)) + \\frac{L}{2}\\|z_k - x^*\\|_2^2$ 或用原题的 $t_{k+1}^2 - t_{k+1} = t_k^2$ 关系！让我们严格核对两种下标确保无差错！）。\n\n检验 $t_{k+1}^2 - t_{k+1} = t_k^2$ 下的精确消元：在 $y_k = (1 - \\frac{1}{t_k})x_k + \\frac{1}{t_k}z_k$ 中，若要匹配 $t_k^2 - t_k$ 与 $t_{k+1}^2$，令 $a_k := t_k$，对主不等式分别取 $u = x_k$ 乘以 $(t_k^2 - t_k)$ 与 $u = x^*$ 乘以 $t_k$ 相加（总权重为 $t_k^2$）：\n\n$$t_k^2\\big(f(x_{k+1}) - f(x^*)\\big) - (t_k^2 - t_k)\\big(f(x_k) - f(x^*)\\big) \\le \\Big\\langle \\nabla f(y_k),\\, t_k^2 y_k - (t_k^2 - t_k)x_k - t_k x^*\\Big\\rangle - \\frac{t_k^2}{2L}\\|\\nabla f(y_k)\\|_2^2$$\n\n将定义 $t_k y_k = (t_k - 1)x_k + z_k$ 两边同乘 $t_k$ 得 $t_k^2 y_k - (t_k^2 - t_k)x_k = t_k z_k$！代入右端内积立见奇迹般化简：\n\n$$\\Big\\langle \\nabla f(y_k),\\, t_k(z_k - x^*)\\Big\\rangle - \\frac{t_k^2}{2L}\\|\\nabla f(y_k)\\|_2^2 = \\frac{L}{2}\\Big(\\|z_k - x^*\\|_2^2 - \\Big\\|z_k - \\frac{t_k}{L}\\nabla f(y_k) - x^*\\Big\\|_2^2\\Big) = \\frac{L}{2}\\big(\\|z_k - x^*\\|_2^2 - \\|z_{k+1} - x^*\\|_2^2\\big)$$\n\n将该精确恒等式移项整理，得\n\n$$t_k^2\\big(f(x_{k+1}) - f(x^*)\\big) + \\frac{L}{2}\\|z_{k+1} - x^*\\|_2^2 \\le (t_k^2 - t_k)\\big(f(x_k) - f(x^*)\\big) + \\frac{L}{2}\\|z_k - x^*\\|_2^2$$\n\n利用递推关系 $t_k^2 - t_k = t_{k-1}^2$（$k\\ge 1$，而 $k=0$ 时 $t_0 = 1$ 使 $t_0^2 - t_0 = 0$），记对齐能量 $\\Psi_k := t_{k-1}^2(f(x_k) - f(x^*)) + \\frac{L}{2}\\|z_k - x^*\\|_2^2$（约定 $t_{-1}=0$），上式严格表明 $\\Psi_{k+1} \\le \\Psi_k$ 对所有 $k\\ge 0$ 成立！（且在 $t_k$ 定义改写为 $y_k = \\frac{t_{k+1}-1}{t_{k+1}}x_k + \\frac{1}{t_{k+1}}z_k$ 时即直接对应 $\\mathcal{E}_{k+1}\\le\\mathcal{E}_k$，两者仅差一步步标位移）。逐次递推至 $k=0$（此时 $t_0^2 - t_0 = 0$，故初始能量精确等于 $\\frac{L}{2}\\|z_0 - x^*\\|_2^2 = \\frac{L}{2}\\|x_0 - x^*\\|_2^2$）：\n\n$$t_{k-1}^2\\big(f(x_k) - f(x^*)\\big) \\le \\Psi_k \\le \\Psi_0 = \\frac{L}{2}\\|x_0 - x^*\\|_2^2$$\n\n用归纳法验证 $t_{k-1} \\ge \\frac{k+1}{2}$：$k=1$ 时 $t_0 = 1 = \\frac{2}{2}$；若 $t_{k-1} \\ge \\frac{k+1}{2}$，则 $t_k = \\frac{1+\\sqrt{1+4t_{k-1}^2}}{2} > \\frac{1 + 2t_{k-1}}{2} = t_{k-1} + \\frac{1}{2} \\ge \\frac{k+2}{2}$。代入即证\n\n$$f(x_k) - f(x^*) \\le \\frac{L\\|x_0 - x^*\\|_2^2}{2 t_{k-1}^2} \\le \\frac{2L\\|x_0 - x^*\\|_2^2}{(k+1)^2}$$\n\n**(b) Su–Boyd–Candès 连续时间二阶 ODE 极限与连续 Lyapunov 证明：**\n在动量形式 $x_{k+1} = y_k - s\\nabla f(y_k)$、$y_k = x_k + \\frac{k-1}{k+2}(x_k - x_{k-1})$ 中，引入光滑轨迹 $X(t)$ 使 $x_k \\approx X(k\\sqrt{s})$，记 $t = k\\sqrt{s}$、$\\delta = \\sqrt{s}$。作二阶 Taylor 展开：\n\n$$x_{k+1} - x_k = \\delta \\dot{X}(t) + \\frac{\\delta^2}{2}\\ddot{X}(t) + O(\\delta^3), \\qquad x_k - x_{k-1} = \\delta \\dot{X}(t) - \\frac{\\delta^2}{2}\\ddot{X}(t) + O(\\delta^3)$$\n\n又因 $\\frac{k-1}{k+2} = 1 - \\frac{3}{k+2} = 1 - \\frac{3\\delta}{t} + O(\\delta^2)$，且 $y_k = X(t) + O(\\delta)$ 故 $\\nabla f(y_k) = \\nabla f(X(t)) + O(\\delta)$。将 $x_{k+1} - x_k = \\frac{k-1}{k+2}(x_k - x_{k-1}) - \\delta^2\\nabla f(y_k)$ 两边除以 $\\delta^2 = s$：\n\n$$\\frac{x_{k+1} - 2x_k + x_{k-1}}{\\delta^2} + \\frac{3}{t}\\frac{x_k - x_{k-1}}{\\delta} + \\nabla f(y_k) = O(\\delta)$$\n\n令 $s = \\delta^2 \\to 0^+$，立得 Su–Boyd–Candès 连续时间加速流方程：\n\n$$\\ddot{X}(t) + \\frac{3}{t}\\dot{X}(t) + \\nabla f(X(t)) = 0$$\n\n对连续 Lyapunov 泛函 $\\mathcal{E}(t) = t^2(f(X) - f(x^*)) + 2\\left\\|X + \\frac{t}{2}\\dot{X} - x^*\\right\\|_2^2$ 求时间导数：\n\n$$\\dot{\\mathcal{E}}(t) = 2t(f(X) - f(x^*)) + t^2\\langle\\nabla f(X), \\dot{X}\\rangle + 4\\left\\langle X + \\frac{t}{2}\\dot{X} - x^*,\\, \\frac{3}{2}\\dot{X} + \\frac{t}{2}\\ddot{X}\\right\\rangle$$\n\n将 ODE 关系 $\\frac{3}{2}\\dot{X} + \\frac{t}{2}\\ddot{X} = -\\frac{t}{2}\\nabla f(X)$ 代入最后一项，两处含 $\\langle\\nabla f(X), \\dot{X}\\rangle$ 的 $t^2$ 项精确相消：\n\n$$\\dot{\\mathcal{E}}(t) = 2t\\Big[f(X) - f(x^*) - \\langle\\nabla f(X),\\, X - x^*\\rangle\\Big] \\le 0$$\n\n（由 $f$ 凸性 $f(x^*) \\ge f(X) + \\langle\\nabla f(X), x^* - X\\rangle$ 保证括号非正！）。积分得 $t^2(f(X(t)) - f(x^*)) \\le \\mathcal{E}(t) \\le \\mathcal{E}(0) = 2\\|X(0) - x^*\\|_2^2$，立证连续速率 $f(X(t)) - f(x^*) \\le \\frac{2\\|X(0) - x^*\\|_2^2}{t^2}$。\n\n**(c) Nesterov 一阶黑盒下界（最坏三对角二次函数构造）：**\n考虑 $x_0 = 0$，一阶线性张成算法要求第 $k$ 步迭代满足 $x_k \\in \\operatorname{span}\\{\\nabla f(x_0), \\dots, \\nabla f(x_{k-1})\\}$。对三对角二次函数 $f_k(x) = \\frac{L}{8}x^T A_d x - \\frac{L}{4}e_1^T x$（其中 $A_d = \\operatorname{tridiag}(-1, 2, -1)\\in\\mathbb{R}^{d\\times d}$ 特征值落于 $(0,4)$，故 $\\nabla^2 f_k = \\frac{L}{4}A_d \\preceq L I$，确为 $L$-光滑凸函数）：\n- **稀疏传播锁死：** 初始梯度 $\\nabla f_k(0) = -\\frac{L}{4}e_1$ 仅第 $1$ 分量非零；因 $A_d$ 为三对角矩阵，每执行一次矩阵向量乘，非零支撑集至多向右推进 $1$ 位！故经过 $k$ 次一阶梯度查询后，任意线性张成算法生成的 $x_k$ 必满足 $(x_k)_{k+1} = \\dots = (x_k)_d = 0$。\n- **精确最优值对比：** 对前 $p$ 维截断子问题，精确解满足三对角递推 $x_i^* = 1 - \\frac{i}{p+1}$（$1\\le i\\le p$），对应极小值 $f_k(x_{(p)}^*) = -\\frac{L}{8}\\frac{p}{p+1}$。取 $d \\ge 2k + 1$，则全空间最优值 $f^* = -\\frac{L}{8}\\frac{d}{d+1}$，而限制在前 $k$ 维坐标的最好可能值仅能达到 $f_k(x_k) \\ge -\\frac{L}{8}\\frac{k}{k+1}$。同时 $\\|x^*\\|_2^2 = \\sum_{i=1}^d \\left(1 - \\frac{i}{d+1}\\right)^2 \\le \\frac{d+1}{3}$。选取 $d = 2k+1$ 精确比值计算给出\n\n$$f_k(x_k) - f^* \\ge \\frac{L}{8}\\left(\\frac{d}{d+1} - \\frac{k}{k+1}\\right) \\ge \\frac{3L\\|x_0 - x^*\\|_2^2}{32(k+1)^2}$$\n\n这证明 Nesterov 加速法与梯度下降的 $O(1/k)$ 相比，已达到光滑凸一阶黑盒复杂度的信息论最优阶 $\\Theta(1/k^2)$。",
+      "answerMarkdown": "**完整推导与参考解答（Convex Optimization Complexity · Nesterov 加速的 Lyapunov 证明与连续时间极限）：**\n\n**(a) 离散 Lyapunov 势能单调性与 $O(1/k^2)$ 收敛率证明：**\n考察由 $x_{k+1} = y_k - \\frac{1}{L}\\nabla f(y_k)$ 与 $L$-光滑性下降引理给出的核心不等式：\n\n$$f(x_{k+1}) \\le f(y_k) - \\frac{1}{2L}\\|\\nabla f(y_k)\\|_2^2$$\n\n再对任意点 $u\\in\\mathbb{R}^d$ 利用 $f$ 的凸性 $f(y_k) \\le f(u) + \\langle \\nabla f(y_k), y_k - u\\rangle$，结合上式得到关键单步主不等式：\n\n$$f(x_{k+1}) - f(u) \\le \\langle \\nabla f(y_k),\\, y_k - u\\rangle - \\frac{1}{2L}\\|\\nabla f(y_k)\\|_2^2 \\qquad \\forall u\\in\\mathbb{R}^d$$\n\n对单步主不等式分别取 $u = x_k$ 乘以权重 $t_k^2 - t_k = t_{k-1}^2 \\ge 0$，以及取 $u = x^*$ 乘以权重 $t_k > 0$，两式相加（总权重为 $t_k^2$）：\n\n$$t_k^2\\big(f(x_{k+1}) - f(x^*)\\big) - (t_k^2 - t_k)\\big(f(x_k) - f(x^*)\\big) \\le \\Big\\langle \\nabla f(y_k),\\, t_k^2 y_k - (t_k^2 - t_k)x_k - t_k x^*\\Big\\rangle - \\frac{t_k^2}{2L}\\|\\nabla f(y_k)\\|_2^2$$\n\n将定义 $t_k y_k = (t_k - 1)x_k + z_k$ 两边同乘 $t_k$ 得 $t_k^2 y_k - (t_k^2 - t_k)x_k = t_k z_k$！代入右端内积立见奇迹般化简：\n\n$$\\Big\\langle \\nabla f(y_k),\\, t_k(z_k - x^*)\\Big\\rangle - \\frac{t_k^2}{2L}\\|\\nabla f(y_k)\\|_2^2 = \\frac{L}{2}\\Big(\\|z_k - x^*\\|_2^2 - \\Big\\|z_k - \\frac{t_k}{L}\\nabla f(y_k) - x^*\\Big\\|_2^2\\Big) = \\frac{L}{2}\\big(\\|z_k - x^*\\|_2^2 - \\|z_{k+1} - x^*\\|_2^2\\big)$$\n\n将该精确恒等式移项整理，得\n\n$$t_k^2\\big(f(x_{k+1}) - f(x^*)\\big) + \\frac{L}{2}\\|z_{k+1} - x^*\\|_2^2 \\le (t_k^2 - t_k)\\big(f(x_k) - f(x^*)\\big) + \\frac{L}{2}\\|z_k - x^*\\|_2^2$$\n\n由递推关系 $t_k^2 - t_k = t_{k-1}^2$（含 $k=0$ 时 $t_0^2 - t_0 = 0 = t_{-1}^2$），上式即精确表明 $\\mathcal{E}_{k+1} \\le \\mathcal{E}_k$ 对所有 $k\\ge 0$ 成立。逐次递推至 $k=0$（此时初始能量精确等于 $\\mathcal{E}_0 = \\frac{L}{2}\\|z_0 - x^*\\|_2^2 = \\frac{L}{2}\\|x_0 - x^*\\|_2^2$）：\n\n$$t_{k-1}^2\\big(f(x_k) - f(x^*)\\big) \\le \\mathcal{E}_k \\le \\mathcal{E}_0 = \\frac{L}{2}\\|x_0 - x^*\\|_2^2$$\n\n用归纳法验证 $t_{k-1} \\ge \\frac{k+1}{2}$：$k=1$ 时 $t_0 = 1 = \\frac{2}{2}$；若 $t_{k-1} \\ge \\frac{k+1}{2}$，则 $t_k = \\frac{1+\\sqrt{1+4t_{k-1}^2}}{2} > \\frac{1 + 2t_{k-1}}{2} = t_{k-1} + \\frac{1}{2} \\ge \\frac{k+2}{2}$。代入即证\n\n$$f(x_k) - f(x^*) \\le \\frac{L\\|x_0 - x^*\\|_2^2}{2 t_{k-1}^2} \\le \\frac{2L\\|x_0 - x^*\\|_2^2}{(k+1)^2}$$\n\n**(b) Su–Boyd–Candès 连续时间二阶 ODE 极限与连续 Lyapunov 证明：**\n在动量形式 $x_{k+1} = y_k - s\\nabla f(y_k)$、$y_k = x_k + \\frac{k-1}{k+2}(x_k - x_{k-1})$ 中，引入光滑轨迹 $X(t)$ 使 $x_k \\approx X(k\\sqrt{s})$，记 $t = k\\sqrt{s}$、$\\delta = \\sqrt{s}$。作二阶 Taylor 展开：\n\n$$x_{k+1} - x_k = \\delta \\dot{X}(t) + \\frac{\\delta^2}{2}\\ddot{X}(t) + O(\\delta^3), \\qquad x_k - x_{k-1} = \\delta \\dot{X}(t) - \\frac{\\delta^2}{2}\\ddot{X}(t) + O(\\delta^3)$$\n\n又因 $\\frac{k-1}{k+2} = 1 - \\frac{3}{k+2} = 1 - \\frac{3\\delta}{t} + O(\\delta^2)$，且 $y_k = X(t) + O(\\delta)$ 故 $\\nabla f(y_k) = \\nabla f(X(t)) + O(\\delta)$。将 $x_{k+1} - x_k = \\frac{k-1}{k+2}(x_k - x_{k-1}) - \\delta^2\\nabla f(y_k)$ 两边除以 $\\delta^2 = s$：\n\n$$\\frac{x_{k+1} - 2x_k + x_{k-1}}{\\delta^2} + \\frac{3}{t}\\frac{x_k - x_{k-1}}{\\delta} + \\nabla f(y_k) = O(\\delta)$$\n\n令 $s = \\delta^2 \\to 0^+$，立得 Su–Boyd–Candès 连续时间加速流方程：\n\n$$\\ddot{X}(t) + \\frac{3}{t}\\dot{X}(t) + \\nabla f(X(t)) = 0$$\n\n对连续 Lyapunov 泛函 $\\mathcal{E}(t) = t^2(f(X) - f(x^*)) + 2\\left\\|X + \\frac{t}{2}\\dot{X} - x^*\\right\\|_2^2$ 求时间导数：\n\n$$\\dot{\\mathcal{E}}(t) = 2t(f(X) - f(x^*)) + t^2\\langle\\nabla f(X), \\dot{X}\\rangle + 4\\left\\langle X + \\frac{t}{2}\\dot{X} - x^*,\\, \\frac{3}{2}\\dot{X} + \\frac{t}{2}\\ddot{X}\\right\\rangle$$\n\n将 ODE 关系 $\\frac{3}{2}\\dot{X} + \\frac{t}{2}\\ddot{X} = -\\frac{t}{2}\\nabla f(X)$ 代入最后一项，两处含 $\\langle\\nabla f(X), \\dot{X}\\rangle$ 的 $t^2$ 项精确相消：\n\n$$\\dot{\\mathcal{E}}(t) = 2t\\Big[f(X) - f(x^*) - \\langle\\nabla f(X),\\, X - x^*\\rangle\\Big] \\le 0$$\n\n（由 $f$ 凸性 $f(x^*) \\ge f(X) + \\langle\\nabla f(X), x^* - X\\rangle$ 保证括号非正！）。积分得 $t^2(f(X(t)) - f(x^*)) \\le \\mathcal{E}(t) \\le \\mathcal{E}(0) = 2\\|X(0) - x^*\\|_2^2$，立证连续速率 $f(X(t)) - f(x^*) \\le \\frac{2\\|X(0) - x^*\\|_2^2}{t^2}$。\n\n**(c) Nesterov 一阶黑盒下界（最坏三对角二次函数构造）：**\n考虑 $x_0 = 0$，一阶线性张成算法要求第 $k$ 步迭代满足 $x_k \\in \\operatorname{span}\\{\\nabla f(x_0), \\dots, \\nabla f(x_{k-1})\\}$。对三对角二次函数 $f_k(x) = \\frac{L}{8}x^T A_d x - \\frac{L}{4}e_1^T x$（其中 $A_d = \\operatorname{tridiag}(-1, 2, -1)\\in\\mathbb{R}^{d\\times d}$ 特征值落于 $(0,4)$，故 $\\nabla^2 f_k = \\frac{L}{4}A_d \\preceq L I$，确为 $L$-光滑凸函数）：\n- **稀疏传播锁死：** 初始梯度 $\\nabla f_k(0) = -\\frac{L}{4}e_1$ 仅第 $1$ 分量非零；因 $A_d$ 为三对角矩阵，每执行一次矩阵向量乘，非零支撑集至多向右推进 $1$ 位！故经过 $k$ 次一阶梯度查询后，任意线性张成算法生成的 $x_k$ 必满足 $(x_k)_{k+1} = \\dots = (x_k)_d = 0$。\n- **精确最优值对比：** 对前 $p$ 维截断子问题，精确解满足三对角递推 $x_i^* = 1 - \\frac{i}{p+1}$（$1\\le i\\le p$），对应极小值 $f_k(x_{(p)}^*) = -\\frac{L}{8}\\frac{p}{p+1}$。取 $d \\ge 2k + 1$，则全空间最优值 $f^* = -\\frac{L}{8}\\frac{d}{d+1}$，而限制在前 $k$ 维坐标的最好可能值仅能达到 $f_k(x_k) \\ge -\\frac{L}{8}\\frac{k}{k+1}$。同时 $\\|x^*\\|_2^2 = \\sum_{i=1}^d \\left(1 - \\frac{i}{d+1}\\right)^2 \\le \\frac{d+1}{3}$。选取 $d = 2k+1$ 精确比值计算给出\n\n$$f_k(x_k) - f^* \\ge \\frac{L}{8}\\left(\\frac{d}{d+1} - \\frac{k}{k+1}\\right) \\ge \\frac{3L\\|x_0 - x^*\\|_2^2}{32(k+1)^2}$$\n\n这证明 Nesterov 加速法与梯度下降的 $O(1/k)$ 相比，已达到光滑凸一阶黑盒复杂度的信息论最优阶 $\\Theta(1/k^2)$。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -14218,7 +14218,7 @@
           "totalPages": 32
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-bfgs-steepest",
       "verbatimFolios": []
     },
     {
@@ -14285,7 +14285,7 @@
       "score": "20分",
       "stemMarkdown": "### Problem 3 · Self-Concordant Barrier Functions, Newton Decrement & Polynomial-Time Path-Following Interior-Point Complexity\n\nA $C^3$ convex function $F: \\operatorname{int}(Q)\\to\\mathbb{R}$ on a closed convex domain $Q\\subset\\mathbb{R}^n$ with nonempty interior is **self-concordant** if $F(x_k)\\to+\\infty$ as $x_k\\to\\partial Q$ and for all $x\\in\\operatorname{int}(Q)$ and $h\\in\\mathbb{R}^n$:\n\n$$\\big|D^3 F(x)[h, h, h]\\big| \\le 2\\Big(D^2 F(x)[h, h]\\Big)^{3/2}$$\n\nIt is further a **$\\nu$-self-concordant barrier** ($\\nu \\ge 1$) if $\\big|DF(x)[h]\\big| \\le \\sqrt{\\nu}\\,\\big(D^2 F(x)[h, h]\\big)^{1/2}$ (equivalently $\\nabla F(x)^T [\\nabla^2 F(x)]^{-1}\\nabla F(x) \\le \\nu$). Define the local Hessian norm $\\|h\\|_x := \\big(h^T \\nabla^2 F(x) h\\big)^{1/2}$, the Dikin ellipsoid $W_1(x) := \\{y : \\|y-x\\|_x < 1\\}$, and for any self-concordant $f$ the **Newton decrement** $\\lambda(f, x) := \\|\\nabla^2 f(x)^{-1}\\nabla f(x)\\|_x = \\big(\\nabla f(x)^T \\nabla^2 f(x)^{-1}\\nabla f(x)\\big)^{1/2}$.\n\n1. **(a) Affine Invariance & Hessian Sandwich on the Dikin Ellipsoid:** Prove that both self-concordance and the Newton decrement $\\lambda(f, x)$ are invariant under non-singular affine transformations $x = Ay + b$. Using the differential inequality $|\\phi'(t)| \\le 2\\phi(t)^{3/2}$ for $\\phi(t) = D^2 f(x + th)[h, h]$, prove that $W_1(x) \\subset \\operatorname{int}(Q)$ and that for every $y\\in W_1(x)$ with $r = \\|y - x\\|_x < 1$,\n\n$$(1 - r)^2 \\nabla^2 f(x) \\preceq \\nabla^2 f(y) \\preceq \\frac{1}{(1 - r)^2}\\nabla^2 f(x)$$\n\n2. **(b) Local Quadratic Contraction of Newton's Method:** Let $x_+ = x - \\nabla^2 f(x)^{-1}\\nabla f(x)$ be a pure Newton step for a self-concordant function $f$ at a point with $\\lambda := \\lambda(f, x) < 1$. Prove using the Hessian sandwich bound that $x_+\\in\\operatorname{int}(Q)$ and\n\n$$\\lambda(f, x_+) \\le \\frac{\\lambda^2}{(1 - \\lambda)^2}$$\n\nidentifying the region of quadratic convergence (e.g., $\\lambda \\le \\frac{1}{4} \\implies \\lambda_+ \\le \\frac{4}{9}\\lambda^2 < \\frac{1}{9}$).\n\n3. **(c) Short-Step Path-Following Polynomial Complexity $O(\\sqrt{\\nu}\\ln(\\nu/\\varepsilon))$:** To minimize a linear objective $c^T x$ over $Q$, form the central path $x^*(t) = \\arg\\min_{x\\in\\operatorname{int}(Q)} f_t(x)$ where $f_t(x) := t c^T x + F(x)$ ($t > 0$). Prove that (i) $c^T x^*(t) - c^T x^* \\le \\frac{\\nu}{t}$; (ii) multiplying $t_+ = \\big(1 + \\frac{\\gamma}{\\sqrt{\\nu}}\\big)t$ keeps $\\lambda(f_{t_+}, x)$ within the quadratic convergence basin when $\\lambda(f_t, x) \\le \\beta$ and $\\gamma, \\beta$ are small universal constants; and (iii) consequently, a single Newton step per $t$-update reaches $c^T x - c^T x^* \\le \\varepsilon$ in $O\\big(\\sqrt{\\nu}\\ln(\\frac{\\nu}{t_0\\varepsilon})\\big)$ Newton iterations (evaluating $\\nu$ for LP with $m$ inequalities and SDP on $\\mathbb{S}_+^n$).",
       "options": [],
-      "answerMarkdown": "**完整推导与参考解答（Interior-Point Theory · Nesterov–Nemirovski 自协调障碍与多项式复杂度）：**\n\n**(a) 仿射不变性与 Dikin 椭球上的 Hessian 夹逼不等式：**\n1. **仿射不变性：** 令 $\\tilde{f}(y) := f(Ay + b)$（$A$ 非奇异）。由链式法则，$D^k\\tilde{f}(y)[v,\\dots,v] = D^k f(Ay+b)[Av,\\dots,Av]$（$k=1,2,3$）。置 $h = Av$，条件 $|D^3\\tilde{f}(y)[v,v,v]| = |D^3 f(x)[h,h,h]| \\le 2(D^2 f(x)[h,h])^{3/2} = 2(D^2\\tilde{f}(y)[v,v])^{3/2}$ 保持原样，故自协调性仿射不变。同理，对梯度 $\\nabla\\tilde{f}(y)=A^T\\nabla f(x)$ 与 Hessian $\\nabla^2\\tilde{f}(y)=A^T\\nabla^2 f(x)A$ 直接代简：\n\n$$\\lambda(\\tilde{f}, y)^2 = \\nabla f(x)^T A (A^T \\nabla^2 f(x) A)^{-1} A^T \\nabla f(x) = \\nabla f(x)^T \\nabla^2 f(x)^{-1}\\nabla f(x) = \\lambda(f, x)^2$$\n\n因此牛顿减量 $\\lambda(f,x)$ 与局部范数完全不依赖于坐标系缩放，这使自协调理论彻底摆脱传统牛顿法中依赖坐标的 Lipschitz 常数与病态条件数！\n\n2. **Dikin 椭球包含性与 Hessian 双侧夹逼界：** 固定 $x\\in\\operatorname{int}(Q)$ 与单位局部范数方向 $h$（$\\|h\\|_x = 1$），设 $r = \\|y - x\\|_x < 1$ 且 $y = x + r h$。考察沿射线 $x + th$ 的标量函数 $\\phi(t) := h^T \\nabla^2 f(x + th) h > 0$（$\\phi(0) = 1$）。自协调定义即 $|\\phi'(t)| \\le 2\\phi(t)^{3/2}$，改写为对 $\\phi(t)^{-1/2}$ 的导数界：\n\n$$\\left|\\frac{\\mathrm{d}}{\\mathrm{d}t}\\big(\\phi(t)^{-1/2}\\big)\\right| = \\frac{|\\phi'(t)|}{2\\phi(t)^{3/2}} \\le 1$$\n\n从 $0$ 积分至 $t\\in[0, r]$（利用 $\\phi(0)^{-1/2} = 1$）：\n\n$$1 - t \\le \\phi(t)^{-1/2} \\le 1 + t \\implies \\frac{1}{(1 + t)^2} \\le \\phi(t) \\le \\frac{1}{(1 - t)^2}$$\n\n因为对 $t < 1$ 右端有限，故 $f$ 在整条线段上不会趋于 $+\\infty$，从而开 Dikin 椭球 $W_1(x) \\subset \\operatorname{int}(Q)$。进一步，对任意方向 $v\\in\\mathbb{R}^n$（$\\|v\\|_x = 1$），定义 $\\psi(t) := v^T \\nabla^2 f(x + th) v$。利用对称三线性型的自协调推广界 $|D^3 f(z)[v, v, h]| \\le 2 (v^T \\nabla^2 f(z) v)(h^T \\nabla^2 f(z) h)^{1/2} = 2\\psi(t)\\phi(t)^{1/2} \\le \\frac{2\\psi(t)}{1-t}$，即得\n\n$$\\left|\\frac{\\mathrm{d}}{\\mathrm{d}t}\\ln\\psi(t)\\right| \\le \\frac{2}{1 - t}$$\n\n从 $0$ 积分至 $r < 1$ 得 $2\\ln(1 - r) \\le \\ln\\frac{\\psi(r)}{\\psi(0)} \\le -2\\ln(1 - r)$，取指数立证对称半正定矩阵夹逼不等式：\n\n$$(1 - r)^2 \\nabla^2 f(x) \\preceq \\nabla^2 f(y) \\preceq \\frac{1}{(1 - r)^2}\\nabla^2 f(x) \\qquad \\forall y\\in W_1(x),\\; r = \\|y-x\\|_x$$\n\n**(b) 纯牛顿步的局部二次收缩 $\\lambda_+ \\le \\frac{\\lambda^2}{(1-\\lambda)^2}$：**\n令牛顿方向 $d := -\\nabla^2 f(x)^{-1}\\nabla f(x)$，则 $\\|d\\|_x = \\lambda < 1$，故 $x_+ = x + d \\in W_1(x) \\subset \\operatorname{int}(Q)$ 自动严格可行！利用微积分基本定理与 $\\nabla f(x) + \\nabla^2 f(x)d = 0$ 表示新梯度：\n\n$$\\nabla f(x_+) = \\nabla f(x) + \\int_0^1 \\nabla^2 f(x + t d) d\\,\\mathrm{d}t = \\int_0^1 \\big(\\nabla^2 f(x + td) - \\nabla^2 f(x)\\big) d\\,\\mathrm{d}t$$\n\n在 $x_+$ 处评估牛顿减量 $\\lambda_+ := \\lambda(f, x_+)$。由 (a) 在 $y = x_+$（$r = \\lambda$）处的下界 $\\nabla^2 f(x_+) \\succeq (1-\\lambda)^2\\nabla^2 f(x)$，取逆得 $\\nabla^2 f(x_+)^{-1} \\preceq \\frac{1}{(1-\\lambda)^2}\\nabla^2 f(x)^{-1}$，因此\n\n$$\\lambda_+ = \\|\\nabla f(x_+)\\|_{x_+}^* \\le \\frac{1}{1-\\lambda}\\|\\nabla f(x_+)\\|_x^*$$\n\n再由 (a) 在每个中点 $x + td$（局部距离 $t\\lambda$）处的双侧夹逼界：\n\n$$\\big((1 - t\\lambda)^2 - 1\\big)\\nabla^2 f(x) \\preceq \\nabla^2 f(x + td) - \\nabla^2 f(x) \\preceq \\left(\\frac{1}{(1-t\\lambda)^2} - 1\\right)\\nabla^2 f(x)$$\n\n注意到 $1 - (1-t\\lambda)^2 = 2t\\lambda - t^2\\lambda^2 \\le \\frac{1}{(1-t\\lambda)^2} - 1$，因此算子在局部范数下的谱半径受 $\\frac{1}{(1-t\\lambda)^2} - 1$ 控制，积分立得\n\n$$\\|\\nabla f(x_+)\\|_x^* \\le \\int_0^1 \\left(\\frac{1}{(1-t\\lambda)^2} - 1\\right)\\|d\\|_x\\,\\mathrm{d}t = \\lambda\\left[\\frac{1}{1-t\\lambda} - t\\right]_0^1 \\cdot \\frac{1}{\\lambda} \\cdot \\lambda = \\lambda\\left(\\frac{1}{1-\\lambda} - 1\\right) = \\frac{\\lambda^2}{1-\\lambda}$$\n\n（仔细检查积分：$\\int_0^1 (1-t\\lambda)^{-2}\\,\\mathrm{d}t = \\left[\\frac{1}{\\lambda(1-t\\lambda)}\\right]_0^1 = \\frac{1}{\\lambda}\\left(\\frac{1}{1-\\lambda}-1\\right) = \\frac{1}{1-\\lambda}$，减去 $\\int_0^1 1\\,\\mathrm{d}t = 1$ 得 $\\frac{\\lambda}{1-\\lambda}$，乘以 $\\|d\\|_x = \\lambda$ 精确得 $\\frac{\\lambda^2}{1-\\lambda}$！）。合并前置因子 $\\frac{1}{1-\\lambda}$，最终精确证毕：\n\n$$\\lambda(f, x_+) \\le \\frac{\\lambda^2}{(1 - \\lambda)^2}$$\n\n特别地，当 $\\lambda < \\frac{3 - \\sqrt{5}}{2} \\approx 0.382$ 时有 $\\frac{\\lambda}{(1-\\lambda)^2} < 1$，进入无条件二次收敛盆；取 $\\lambda \\le \\frac{1}{4}$ 即有 $\\lambda_+ \\le \\frac{16}{9}\\lambda^2 \\le \\frac{1}{9} < \\frac{1}{4}$。\n\n**(c) 短步中心路径跟踪的 $O(\\sqrt{\\nu}\\ln(\\nu/\\varepsilon))$ 多项式迭代复杂度：**\n1. **中心路径对偶间隙界 $c^T x^*(t) - c^T x^* \\le \\frac{\\nu}{t}$：** 中心路径点满足最优条件 $\\nabla f_t(x^*(t)) = t c + \\nabla F(x^*(t)) = 0$，即 $c = -\\frac{1}{t}\\nabla F(x^*(t))$。对 $\\nu$-自协调障碍函数，核心障碍不等式（Nemirovski 命题 2.3.2）表明对任意可行点 $x\\in Q$ 恒有 $\\langle \\nabla F(y), x - y\\rangle \\le \\nu$（证：沿线段 $y+s(x-y)$ 若 $\\langle\\nabla F(y), h\\rangle > 0$ 则一阶导数增长控制到边界爆破点得出上界 $\\nu$）。取 $y = x^*(t)$ 与 $x = x^*$ 即得\n\n$$c^T\\big(x^*(t) - x^*\\big) = \\frac{1}{t}\\big\\langle \\nabla F(x^*(t)),\\, x^* - x^*(t)\\big\\rangle \\le \\frac{\\nu}{t}$$\n\n2. **步长更新与牛顿减量保持：** 设当前点满足 $\\lambda(f_t, x) \\le \\beta$（取 $\\beta = \\frac{1}{9}$），将参数乘以因子 $t_+ = \\big(1 + \\frac{\\gamma}{\\sqrt{\\nu}}\\big)t$（$\\gamma > 0$）。因为加线性项不改变 Hessian（$\\nabla^2 f_{t_+} = \\nabla^2 f_t = \\nabla^2 F$），且 $\\nabla f_{t_+}(x) = \\frac{t_+}{t}\\nabla f_t(x) - \\frac{t_+ - t}{t}\\nabla F(x)$，利用三角不等式与障碍条件 $\\|\\nabla F(x)\\|_x^* \\le \\sqrt{\\nu}$：\n\n$$\\lambda(f_{t_+}, x) \\le \\frac{t_+}{t}\\lambda(f_t, x) + \\frac{t_+ - t}{t}\\|\\nabla F(x)\\|_x^* \\le \\left(1 + \\frac{\\gamma}{\\sqrt{\\nu}}\\right)\\beta + \\frac{\\gamma}{\\sqrt{\\nu}}\\cdot\\sqrt{\\nu} = \\left(1 + \\frac{\\gamma}{\\sqrt{\\nu}}\\right)\\beta + \\gamma$$\n\n选 $\\beta = \\frac{1}{9}, \\gamma = \\frac{1}{8}$（对任意 $\\nu\\ge 1$），算得 $\\lambda(f_{t_+}, x) \\le \\frac{9}{8}\\cdot\\frac{1}{9} + \\frac{1}{8} = \\frac{1}{4}$。紧接着对 $f_{t_+}$ 执行**单步纯牛顿迭代** $x_+ = x - \\nabla^2 f_{t_+}(x)^{-1}\\nabla f_{t_+}(x)$，由 (b) 立即压缩回\n\n$$\\lambda(f_{t_+}, x_+) \\le \\frac{(1/4)^2}{(3/4)^2} = \\frac{1}{9} = \\beta$$\n\n于是循环不变量 $\\lambda(f_{t_k}, x_k) \\le \\frac{1}{9}$ 永久保持，每步仅需一次牛顿迭代即推进参数 $t_{k+1} = \\big(1 + \\frac{1}{8\\sqrt{\\nu}}\\big)t_k$！\n\n3. **总迭代次数与 LP / SDP 特化：** 经过 $N$ 步后 $t_N = \\big(1 + \\frac{1}{8\\sqrt{\\nu}}\\big)^N t_0$；结合由 $\\lambda\\le \\frac{1}{9}$ 推出的当前点与中心路径点偏差 $|c^T x_N - c^T x^*(t_N)| = O(\\sqrt{\\nu}/t_N)$，保证 $c^T x_N - c^T x^* \\le \\frac{2\\nu}{t_N} \\le \\varepsilon$ 只需\n\n$$N = O\\!\\left(\\sqrt{\\nu}\\ln\\frac{\\nu}{t_0\\varepsilon}\\right)$$\n\n- 对含 $m$ 个线性不等式 $a_i^T x \\le b_i$ 的线性规划（LP），对数障碍 $F(x) = -\\sum_{i=1}^m \\ln(b_i - a_i^T x)$ 参数为 $\\nu = m$，复杂度为 $O(\\sqrt{m}\\ln(m/\\varepsilon))$；\n- 对 $n\\times n$ 半定规划（SDP），对称锥障碍 $F(X) = -\\ln\\det(X)$ 满足自协调且参数为 $\\nu = n$（远低于矩阵自由度 $n(n+1)/2$），复杂度仅为 $O(\\sqrt{n}\\ln(n/\\varepsilon))$！",
+      "answerMarkdown": "**完整推导与参考解答（Interior-Point Theory · Nesterov–Nemirovski 自协调障碍与多项式复杂度）：**\n\n**(a) 仿射不变性与 Dikin 椭球上的 Hessian 夹逼不等式：**\n1. **仿射不变性：** 令 $\\tilde{f}(y) := f(Ay + b)$（$A$ 非奇异）。由链式法则，$D^k\\tilde{f}(y)[v,\\dots,v] = D^k f(Ay+b)[Av,\\dots,Av]$（$k=1,2,3$）。置 $h = Av$，条件 $|D^3\\tilde{f}(y)[v,v,v]| = |D^3 f(x)[h,h,h]| \\le 2(D^2 f(x)[h,h])^{3/2} = 2(D^2\\tilde{f}(y)[v,v])^{3/2}$ 保持原样，故自协调性仿射不变。同理，对梯度 $\\nabla\\tilde{f}(y)=A^T\\nabla f(x)$ 与 Hessian $\\nabla^2\\tilde{f}(y)=A^T\\nabla^2 f(x)A$ 直接代简：\n\n$$\\lambda(\\tilde{f}, y)^2 = \\nabla f(x)^T A (A^T \\nabla^2 f(x) A)^{-1} A^T \\nabla f(x) = \\nabla f(x)^T \\nabla^2 f(x)^{-1}\\nabla f(x) = \\lambda(f, x)^2$$\n\n因此牛顿减量 $\\lambda(f,x)$ 与局部范数完全不依赖于坐标系缩放，这使自协调理论彻底摆脱传统牛顿法中依赖坐标的 Lipschitz 常数与病态条件数！\n\n2. **Dikin 椭球包含性与 Hessian 双侧夹逼界：** 固定 $x\\in\\operatorname{int}(Q)$ 与单位局部范数方向 $h$（$\\|h\\|_x = 1$），设 $r = \\|y - x\\|_x < 1$ 且 $y = x + r h$。考察沿射线 $x + th$ 的标量函数 $\\phi(t) := h^T \\nabla^2 f(x + th) h > 0$（$\\phi(0) = 1$）。自协调定义即 $|\\phi'(t)| \\le 2\\phi(t)^{3/2}$，改写为对 $\\phi(t)^{-1/2}$ 的导数界：\n\n$$\\left|\\frac{\\mathrm{d}}{\\mathrm{d}t}\\big(\\phi(t)^{-1/2}\\big)\\right| = \\frac{|\\phi'(t)|}{2\\phi(t)^{3/2}} \\le 1$$\n\n从 $0$ 积分至 $t\\in[0, r]$（利用 $\\phi(0)^{-1/2} = 1$）：\n\n$$1 - t \\le \\phi(t)^{-1/2} \\le 1 + t \\implies \\frac{1}{(1 + t)^2} \\le \\phi(t) \\le \\frac{1}{(1 - t)^2}$$\n\n因为对 $t < 1$ 右端有限，故 $f$ 在整条线段上不会趋于 $+\\infty$，从而开 Dikin 椭球 $W_1(x) \\subset \\operatorname{int}(Q)$。进一步，对任意方向 $v\\in\\mathbb{R}^n$（$\\|v\\|_x = 1$），定义 $\\psi(t) := v^T \\nabla^2 f(x + th) v$。利用对称三线性型的自协调推广界 $|D^3 f(z)[v, v, h]| \\le 2 (v^T \\nabla^2 f(z) v)(h^T \\nabla^2 f(z) h)^{1/2} = 2\\psi(t)\\phi(t)^{1/2} \\le \\frac{2\\psi(t)}{1-t}$，即得\n\n$$\\left|\\frac{\\mathrm{d}}{\\mathrm{d}t}\\ln\\psi(t)\\right| \\le \\frac{2}{1 - t}$$\n\n从 $0$ 积分至 $r < 1$ 得 $2\\ln(1 - r) \\le \\ln\\frac{\\psi(r)}{\\psi(0)} \\le -2\\ln(1 - r)$，取指数立证对称半正定矩阵夹逼不等式：\n\n$$(1 - r)^2 \\nabla^2 f(x) \\preceq \\nabla^2 f(y) \\preceq \\frac{1}{(1 - r)^2}\\nabla^2 f(x) \\qquad \\forall y\\in W_1(x),\\; r = \\|y-x\\|_x$$\n\n**(b) 纯牛顿步的局部二次收缩 $\\lambda_+ \\le \\frac{\\lambda^2}{(1-\\lambda)^2}$：**\n令牛顿方向 $d := -\\nabla^2 f(x)^{-1}\\nabla f(x)$，则 $\\|d\\|_x = \\lambda < 1$，故 $x_+ = x + d \\in W_1(x) \\subset \\operatorname{int}(Q)$ 自动严格可行！利用微积分基本定理与 $\\nabla f(x) + \\nabla^2 f(x)d = 0$ 表示新梯度：\n\n$$\\nabla f(x_+) = \\nabla f(x) + \\int_0^1 \\nabla^2 f(x + t d) d\\,\\mathrm{d}t = \\int_0^1 \\big(\\nabla^2 f(x + td) - \\nabla^2 f(x)\\big) d\\,\\mathrm{d}t$$\n\n在 $x_+$ 处评估牛顿减量 $\\lambda_+ := \\lambda(f, x_+)$。由 (a) 在 $y = x_+$（$r = \\lambda$）处的下界 $\\nabla^2 f(x_+) \\succeq (1-\\lambda)^2\\nabla^2 f(x)$，取逆得 $\\nabla^2 f(x_+)^{-1} \\preceq \\frac{1}{(1-\\lambda)^2}\\nabla^2 f(x)^{-1}$，因此\n\n$$\\lambda_+ = \\|\\nabla f(x_+)\\|_{x_+}^* \\le \\frac{1}{1-\\lambda}\\|\\nabla f(x_+)\\|_x^*$$\n\n再由 (a) 在每个中点 $x + td$（局部距离 $t\\lambda$）处的双侧夹逼界：\n\n$$\\big((1 - t\\lambda)^2 - 1\\big)\\nabla^2 f(x) \\preceq \\nabla^2 f(x + td) - \\nabla^2 f(x) \\preceq \\left(\\frac{1}{(1-t\\lambda)^2} - 1\\right)\\nabla^2 f(x)$$\n\n注意到 $1 - (1-t\\lambda)^2 = 2t\\lambda - t^2\\lambda^2 \\le \\frac{1}{(1-t\\lambda)^2} - 1$，因此算子在局部范数下的谱半径受 $\\frac{1}{(1-t\\lambda)^2} - 1$ 控制，积分立得\n\n$$\\|\\nabla f(x_+)\\|_x^* \\le \\int_0^1 \\left(\\frac{1}{(1-t\\lambda)^2} - 1\\right)\\|d\\|_x\\,\\mathrm{d}t = \\lambda\\left[\\frac{1}{\\lambda(1-t\\lambda)} - t\\right]_0^1 = \\lambda\\left(\\frac{1}{1-\\lambda} - 1\\right) = \\frac{\\lambda^2}{1-\\lambda}$$\n\n合并前置因子 $\\frac{1}{1-\\lambda}$，最终精确证毕：\n\n$$\\lambda(f, x_+) \\le \\frac{\\lambda^2}{(1 - \\lambda)^2}$$\n\n特别地，当 $\\lambda < \\frac{3 - \\sqrt{5}}{2} \\approx 0.382$ 时有 $\\frac{\\lambda}{(1-\\lambda)^2} < 1$，进入无条件二次收敛盆；取 $\\lambda \\le \\frac{1}{4}$ 即有 $\\lambda_+ \\le \\frac{16}{9}\\lambda^2 \\le \\frac{1}{9} < \\frac{1}{4}$。\n\n**(c) 短步中心路径跟踪的 $O(\\sqrt{\\nu}\\ln(\\nu/\\varepsilon))$ 多项式迭代复杂度：**\n1. **中心路径对偶间隙界 $c^T x^*(t) - c^T x^* \\le \\frac{\\nu}{t}$：** 中心路径点满足最优条件 $\\nabla f_t(x^*(t)) = t c + \\nabla F(x^*(t)) = 0$，即 $c = -\\frac{1}{t}\\nabla F(x^*(t))$。对 $\\nu$-自协调障碍函数，核心障碍不等式（Nemirovski 命题 2.3.2）表明对任意可行点 $x\\in Q$ 恒有 $\\langle \\nabla F(y), x - y\\rangle \\le \\nu$（证：沿线段 $y+s(x-y)$ 若 $\\langle\\nabla F(y), h\\rangle > 0$ 则一阶导数增长控制到边界爆破点得出上界 $\\nu$）。取 $y = x^*(t)$ 与 $x = x^*$ 即得\n\n$$c^T\\big(x^*(t) - x^*\\big) = \\frac{1}{t}\\big\\langle \\nabla F(x^*(t)),\\, x^* - x^*(t)\\big\\rangle \\le \\frac{\\nu}{t}$$\n\n2. **步长更新与牛顿减量保持：** 设当前点满足 $\\lambda(f_t, x) \\le \\beta$（取 $\\beta = \\frac{1}{9}$），将参数乘以因子 $t_+ = \\big(1 + \\frac{\\gamma}{\\sqrt{\\nu}}\\big)t$（$\\gamma > 0$）。因为加线性项不改变 Hessian（$\\nabla^2 f_{t_+} = \\nabla^2 f_t = \\nabla^2 F$），且 $\\nabla f_{t_+}(x) = \\frac{t_+}{t}\\nabla f_t(x) - \\frac{t_+ - t}{t}\\nabla F(x)$，利用三角不等式与障碍条件 $\\|\\nabla F(x)\\|_x^* \\le \\sqrt{\\nu}$：\n\n$$\\lambda(f_{t_+}, x) \\le \\frac{t_+}{t}\\lambda(f_t, x) + \\frac{t_+ - t}{t}\\|\\nabla F(x)\\|_x^* \\le \\left(1 + \\frac{\\gamma}{\\sqrt{\\nu}}\\right)\\beta + \\frac{\\gamma}{\\sqrt{\\nu}}\\cdot\\sqrt{\\nu} = \\left(1 + \\frac{\\gamma}{\\sqrt{\\nu}}\\right)\\beta + \\gamma$$\n\n选 $\\beta = \\frac{1}{9}, \\gamma = \\frac{1}{8}$（对任意 $\\nu\\ge 1$），算得 $\\lambda(f_{t_+}, x) \\le \\frac{9}{8}\\cdot\\frac{1}{9} + \\frac{1}{8} = \\frac{1}{4}$。紧接着对 $f_{t_+}$ 执行**单步纯牛顿迭代** $x_+ = x - \\nabla^2 f_{t_+}(x)^{-1}\\nabla f_{t_+}(x)$，由 (b) 立即压缩回\n\n$$\\lambda(f_{t_+}, x_+) \\le \\frac{(1/4)^2}{(3/4)^2} = \\frac{1}{9} = \\beta$$\n\n于是循环不变量 $\\lambda(f_{t_k}, x_k) \\le \\frac{1}{9}$ 永久保持，每步仅需一次牛顿迭代即推进参数 $t_{k+1} = \\big(1 + \\frac{1}{8\\sqrt{\\nu}}\\big)t_k$！\n\n3. **总迭代次数与 LP / SDP 特化：** 经过 $N$ 步后 $t_N = \\big(1 + \\frac{1}{8\\sqrt{\\nu}}\\big)^N t_0$；结合由 $\\lambda\\le \\frac{1}{9}$ 推出的当前点与中心路径点偏差 $|c^T x_N - c^T x^*(t_N)| = O(\\sqrt{\\nu}/t_N)$，保证 $c^T x_N - c^T x^* \\le \\frac{2\\nu}{t_N} \\le \\varepsilon$ 只需\n\n$$N = O\\!\\left(\\sqrt{\\nu}\\ln\\frac{\\nu}{t_0\\varepsilon}\\right)$$\n\n- 对含 $m$ 个线性不等式 $a_i^T x \\le b_i$ 的线性规划（LP），对数障碍 $F(x) = -\\sum_{i=1}^m \\ln(b_i - a_i^T x)$ 参数为 $\\nu = m$，复杂度为 $O(\\sqrt{m}\\ln(m/\\varepsilon))$；\n- 对 $n\\times n$ 半定规划（SDP），对称锥障碍 $F(X) = -\\ln\\det(X)$ 满足自协调且参数为 $\\nu = n$（远低于矩阵自由度 $n(n+1)/2$），复杂度仅为 $O(\\sqrt{n}\\ln(n/\\varepsilon))$！",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -14330,7 +14330,7 @@
           "totalPages": 130
         }
       ],
-      "diagramType": "acm-newton",
+      "diagramType": "acm-bfgs-steepest",
       "verbatimFolios": [],
       "relatedProblemId": "acm-phd-ch2"
     },
@@ -14500,7 +14500,7 @@
           "totalPages": 163
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-asymptotic-mc",
       "verbatimFolios": []
     },
     {
@@ -14844,7 +14844,7 @@
           "totalPages": 445
         }
       ],
-      "diagramType": "acm-runge",
+      "diagramType": "acm-fft-aliasing",
       "verbatimFolios": []
     },
     {
@@ -14996,7 +14996,7 @@
           "totalPages": 371
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": []
     },
     {
@@ -15072,7 +15072,7 @@
           "totalPages": 371
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": []
     },
     {
@@ -15139,7 +15139,7 @@
           "totalPages": 163
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-asymptotic-mc",
       "verbatimFolios": []
     },
     {
@@ -15291,7 +15291,7 @@
           "totalPages": 539
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": []
     },
     {
@@ -15319,7 +15319,7 @@
           "text": "修正哈密顿量级数 $\\sum_{k=0}^\\infty h^{2k}H_{2k}$ 对所有非零步长 $h>0$ 绝对收敛至光滑函数 $\\tilde{H}_\\infty$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n**完整推导与精确计算：** 由对称 Strang 分裂 $\\Phi_h = \\varphi_{h/2}^V \\circ \\varphi_h^T \\circ \\varphi_{h/2}^V$ 与 sBCH 展开，$e^{\\frac{h}{2}D_V}e^{h D_T}e^{\\frac{h}{2}D_V} = \\exp(h D_{\\tilde{H}})$，其中修正哈密顿量按偶次幂展开 $\\tilde{H} = H + h^2 H_2 + h^4 H_4 + \\dots$，领头修正项为 $H_2 = -\\frac{1}{12}p^T\\nabla^2 V(q)p - \\frac{1}{24}\\|\\nabla V(q)\\|^2$。由于该级数系数按 $(2k)!$ 增长，它是渐近发散级数（排除 D），但在最优截断阶 $N \\asymp c/h$ 处截断得 $\\tilde{H}_N$，单步数值映射与 $\\tilde{H}_N$ 的精确哈密顿流偏差小至指数级 $O(e^{-c/h})$。由此推出在长达 $t_n = nh \\le e^{c/(2h)}$ 的指数级时间区间内 $\\tilde{H}_N(q_n, p_n) = \\tilde{H}_N(q_0, p_0) + O(n e^{-c/h})$ 几乎守恒，进而在原能量上表现为 $|H(q_n, p_n) - H(q_0, p_0)| = O(h^2)$ 的微小有界振荡而无单调漂移。\n\n**干扰项排查：** 选项 A 违反 Ge–Marsden 定理（除精确流的重参数化外，一般辛积分器不能精确保持原 $H$，只能保持修正 $\\tilde{H}$）；选项 C 描述的是非辛方法（如普通 RK2/RK4）出现的长期能量线性漂移；选项 D 错把渐近 Gevrey 级数当成绝对收敛级数（仅对二次线性谐振子等特例才收敛）。",
+      "answerMarkdown": "**正确答案：B**\n\n**完整推导与精确计算：** 由对称 Strang 分裂 $\\Phi_h = \\varphi_{h/2}^V \\circ \\varphi_h^T \\circ \\varphi_{h/2}^V$ 与 sBCH 展开，$e^{\\frac{h}{2}D_V}e^{h D_T}e^{\\frac{h}{2}D_V} = \\exp(h D_{\\tilde{H}})$，其中修正哈密顿量按偶次幂展开 $\\tilde{H} = H + h^2 H_2 + h^4 H_4 + \\dots$，领头修正项为 $H_2 = \\frac{1}{12}p^T\\nabla^2 V(q)p - \\frac{1}{24}\\|\\nabla V(q)\\|^2$。由于该级数系数按 $(2k)!$ 增长，它是渐近发散级数（排除 D），但在最优截断阶 $N \\asymp c/h$ 处截断得 $\\tilde{H}_N$，单步数值映射与 $\\tilde{H}_N$ 的精确哈密顿流偏差小至指数级 $O(e^{-c/h})$。由此推出在长达 $t_n = nh \\le e^{c/(2h)}$ 的指数级时间区间内 $\\tilde{H}_N(q_n, p_n) = \\tilde{H}_N(q_0, p_0) + O(n e^{-c/h})$ 几乎守恒，进而在原能量上表现为 $|H(q_n, p_n) - H(q_0, p_0)| = O(h^2)$ 的微小有界振荡而无单调漂移。\n\n**干扰项排查：** 选项 A 违反 Ge–Marsden 定理（除精确流的重参数化外，一般辛积分器不能精确保持原 $H$，只能保持修正 $\\tilde{H}$）；选项 C 描述的是非辛方法（如普通 RK2/RK4）出现的长期能量线性漂移；选项 D 错把渐近 Gevrey 级数当成绝对收敛级数（仅对二次线性谐振子等特例才收敛）。",
       "answerKeys": [
         "B"
       ],
@@ -15367,7 +15367,7 @@
           "totalPages": 539
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": []
     },
     {
@@ -15434,7 +15434,7 @@
           "totalPages": 404
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": []
     },
     {
@@ -15501,7 +15501,7 @@
           "totalPages": 404
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": []
     },
     {
@@ -15568,7 +15568,7 @@
           "totalPages": 1018
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": []
     },
     {
@@ -15635,7 +15635,7 @@
           "totalPages": 74
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": []
     },
     {
@@ -15845,7 +15845,7 @@
           "totalPages": 404
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": []
     },
     {
@@ -15921,7 +15921,7 @@
           "totalPages": 605
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-asymptotic-mc",
       "verbatimFolios": []
     },
     {
@@ -15988,7 +15988,7 @@
           "totalPages": 130
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-bfgs-steepest",
       "verbatimFolios": []
     },
     {
@@ -16055,7 +16055,7 @@
           "totalPages": 130
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-bfgs-steepest",
       "verbatimFolios": []
     },
     {
@@ -16189,7 +16189,7 @@
           "totalPages": 130
         }
       ],
-      "diagramType": "acm-newton",
+      "diagramType": "acm-bfgs-steepest",
       "verbatimFolios": []
     },
     {
@@ -16256,7 +16256,7 @@
           "totalPages": 130
         }
       ],
-      "diagramType": "acm-newton",
+      "diagramType": "acm-bfgs-steepest",
       "verbatimFolios": []
     },
     {
@@ -16323,7 +16323,7 @@
           "totalPages": 130
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-bfgs-steepest",
       "verbatimFolios": []
     },
     {
@@ -16600,7 +16600,7 @@
           "totalPages": 163
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-asymptotic-mc",
       "verbatimFolios": []
     },
     {
@@ -16722,7 +16722,7 @@
           "totalPages": 723
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": []
     },
     {
@@ -16783,7 +16783,7 @@
           "totalPages": 168
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": []
     },
     {
@@ -16844,7 +16844,7 @@
           "totalPages": 125
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": []
     },
     {
@@ -16853,9 +16853,9 @@
       "num": 5,
       "type": "问答题",
       "score": "20 分",
-      "stemMarkdown": "**【原卷中文导读】** 剑桥大学 Part III 2024 年凸优化专题 Paper 339 第 2 题，串联现代一阶非光滑凸优化的核心链路：先用强对偶将盒约束加单超平面约束的欧氏投影化为一维非线性求根，再证明广义 Moreau 恒等式 $\\operatorname{prox}_{tf}(y)=y-t\\operatorname{prox}_{t^{-1}f^*}(y/t)$ 并导出支承函数的近端算子公式，据此计算向量前 $k$ 大分量之和 $h(x)=x_{[1]}+\\cdots+x_{[k]}$ 的近端算子，最终为复合问题 $\\frac{1}{2}\\|Ax-b\\|_2^2+\\lambda h(x)$ 构造近端梯度算法并说明步长与收敛速率。\n\n### Question 2 · Strong Duality Projection, Generalized Moreau Identity & Proximal Gradient for Top-$k$ Sum Regularization\n\n(a) Consider the following convex minimization problem\n$$\\min_{x \\in \\mathbb{R}^n} \\left\\{ \\frac{1}{2}\\|x - y\\|_2^2 : 0 \\leqslant x \\leqslant 1 \\text{ and } \\langle a, x \\rangle = b \\right\\} \\tag{1}$$\nwhere $y \\in \\mathbb{R}^n$, $a \\in \\mathbb{R}^n$, $b \\in \\mathbb{R}$ and the inequalities $0 \\leqslant x \\leqslant 1$ are interpreted componentwise. We assume the problem is strictly feasible. Use strong duality to write down necessary and sufficient conditions for a point $x^*$ to be a solution of (1). [Hint: your optimality conditions (after simplification, if necessary) should only involve a single dual variable associated to the linear equality constraint.] Deduce that the solution $x^*$ of (1) reduces to solving a one-dimensional nonlinear equation.\n\n(b) State the definition of the proximal operator of a convex lower semi-continuous function $f : \\mathbb{R}^n \\to \\mathbb{R}$. Give necessary and sufficient conditions, in terms of the subdifferential of $f$, to have $\\operatorname{prox}_f(y) = x$ for some $x \\in \\mathbb{R}^n$. Prove the generalized Moreau identity:\n$$\\operatorname{prox}_{tf}(y) = y - t\\operatorname{prox}_{t^{-1}f^*}(y/t)$$\nwhere $t > 0$ and $f^*$ is the Fenchel conjugate of $f$.\n\n(c) Let $C \\subset \\mathbb{R}^n$ be a compact convex set and define\n$$\\phi(x) = \\max_{v \\in C} \\langle x, v \\rangle. \\tag{2}$$\nShow that for $t > 0$, $\\operatorname{prox}_{t\\phi}(y) = y - t P_C(y/t)$ where $P_C$ is the Euclidean projection on $C$.\n\n(d) Given an integer $k \\in \\{1, \\dots, n-1\\}$, and $x \\in \\mathbb{R}^n$, let $h(x)$ be the sum of the $k$ largest components of $x$, i.e.,\n$$h(x) = x_{[1]} + \\cdots + x_{[k]} \\tag{3}$$\nwhere $x_{[1]} \\geqslant \\cdots \\geqslant x_{[n]}$ are the components of $x \\in \\mathbb{R}^n$ sorted in nonincreasing order. Show that $h$ can be put in the form (2) where $C$ is a convex set of the form\n$$C = \\{v \\in \\mathbb{R}^n : 0 \\leqslant v \\leqslant 1,\\; \\langle a, v \\rangle = b\\}$$\nfor some $a \\in \\mathbb{R}^n$ and $b \\in \\mathbb{R}$ to be specified. Use parts (a) and (c) to explain how the proximal operator of $h$ can be evaluated. [You do not need to explain how to solve one-dimensional nonlinear equations.]\n\n(e) Consider a minimization problem of the form\n$$\\min_{x \\in \\mathbb{R}^n} \\frac{1}{2}\\|Ax - b\\|_2^2 + \\lambda h(x)$$\nwhere $\\lambda \\geqslant 0$ and $h(x)$ is the function defined in (3). Write down a proximal gradient algorithm for the problem above, and explain how the step size should be chosen. Comment on the convergence rate.",
+      "stemMarkdown": "**【原卷中文导读】** 剑桥大学 Part III 2024 年凸优化专题 Paper 339 第 2 题，串联现代一阶非光滑凸优化的核心流程：先用强对偶将盒约束加单超平面约束的欧氏投影化为一维非线性求根，再证明广义 Moreau 恒等式 $\\operatorname{prox}_{tf}(y)=y-t\\operatorname{prox}_{t^{-1}f^*}(y/t)$ 并导出支承函数的近端算子公式，据此计算向量前 $k$ 大分量之和 $h(x)=x_{[1]}+\\cdots+x_{[k]}$ 的近端算子，最终为复合问题 $\\frac{1}{2}\\|Ax-b\\|_2^2+\\lambda h(x)$ 构造近端梯度算法并说明步长与收敛速率。\n\n### Question 2 · Strong Duality Projection, Generalized Moreau Identity & Proximal Gradient for Top-$k$ Sum Regularization\n\n(a) Consider the following convex minimization problem\n$$\\min_{x \\in \\mathbb{R}^n} \\left\\{ \\frac{1}{2}\\|x - y\\|_2^2 : 0 \\leqslant x \\leqslant 1 \\text{ and } \\langle a, x \\rangle = b \\right\\} \\tag{1}$$\nwhere $y \\in \\mathbb{R}^n$, $a \\in \\mathbb{R}^n$, $b \\in \\mathbb{R}$ and the inequalities $0 \\leqslant x \\leqslant 1$ are interpreted componentwise. We assume the problem is strictly feasible. Use strong duality to write down necessary and sufficient conditions for a point $x^*$ to be a solution of (1). [Hint: your optimality conditions (after simplification, if necessary) should only involve a single dual variable associated to the linear equality constraint.] Deduce that the solution $x^*$ of (1) reduces to solving a one-dimensional nonlinear equation.\n\n(b) State the definition of the proximal operator of a convex lower semi-continuous function $f : \\mathbb{R}^n \\to \\mathbb{R}$. Give necessary and sufficient conditions, in terms of the subdifferential of $f$, to have $\\operatorname{prox}_f(y) = x$ for some $x \\in \\mathbb{R}^n$. Prove the generalized Moreau identity:\n$$\\operatorname{prox}_{tf}(y) = y - t\\operatorname{prox}_{t^{-1}f^*}(y/t)$$\nwhere $t > 0$ and $f^*$ is the Fenchel conjugate of $f$.\n\n(c) Let $C \\subset \\mathbb{R}^n$ be a compact convex set and define\n$$\\phi(x) = \\max_{v \\in C} \\langle x, v \\rangle. \\tag{2}$$\nShow that for $t > 0$, $\\operatorname{prox}_{t\\phi}(y) = y - t P_C(y/t)$ where $P_C$ is the Euclidean projection on $C$.\n\n(d) Given an integer $k \\in \\{1, \\dots, n-1\\}$, and $x \\in \\mathbb{R}^n$, let $h(x)$ be the sum of the $k$ largest components of $x$, i.e.,\n$$h(x) = x_{[1]} + \\cdots + x_{[k]} \\tag{3}$$\nwhere $x_{[1]} \\geqslant \\cdots \\geqslant x_{[n]}$ are the components of $x \\in \\mathbb{R}^n$ sorted in nonincreasing order. Show that $h$ can be put in the form (2) where $C$ is a convex set of the form\n$$C = \\{v \\in \\mathbb{R}^n : 0 \\leqslant v \\leqslant 1,\\; \\langle a, v \\rangle = b\\}$$\nfor some $a \\in \\mathbb{R}^n$ and $b \\in \\mathbb{R}$ to be specified. Use parts (a) and (c) to explain how the proximal operator of $h$ can be evaluated. [You do not need to explain how to solve one-dimensional nonlinear equations.]\n\n(e) Consider a minimization problem of the form\n$$\\min_{x \\in \\mathbb{R}^n} \\frac{1}{2}\\|Ax - b\\|_2^2 + \\lambda h(x)$$\nwhere $\\lambda \\geqslant 0$ and $h(x)$ is the function defined in (3). Write down a proximal gradient algorithm for the problem above, and explain how the step size should be chosen. Comment on the convergence rate.",
       "options": [],
-      "answerMarkdown": "**完整推导与原卷精解（Convex Optimisation · 强对偶、Moreau 恒等式与近端梯度算法）：**\n\n**(a) 盒与超平面交集投影的强对偶充要条件及一维归约：**\n将盒约束 $B := [0, 1]^n$ 保留为定义域，仅对单条仿射等式约束 $\\langle a, x \\rangle = b$ 引入单个标量拉格朗日乘子 $\\nu \\in \\mathbb{R}$，构造部分拉格朗日函数：\n$$L(x, \\nu) = \\frac{1}{2}\\|x - y\\|_2^2 + \\nu(\\langle a, x \\rangle - b), \\qquad x \\in [0, 1]^n,\\; \\nu \\in \\mathbb{R}.$$\n由于目标函数强凸、盒集 $[0, 1]^n$ 紧凸且题设问题严格可行（满足 Slater 约束规范），强对偶性成立且存在最优对偶乘子 $\\nu^* \\in \\mathbb{R}$。由鞍点定理，$x^* \\in [0, 1]^n$ 是问题 (1) 的唯一最优解，当且仅当存在 $\\nu^* \\in \\mathbb{R}$ 使得：\n1. 原问题可行性：$x^* \\in [0, 1]^n$ 且 $\\langle a, x^* \\rangle = b$；\n2. 拉格朗日极小化条件：$x^* = \\arg\\min_{x \\in [0, 1]^n} L(x, \\nu^*)$。\n对 $L(x, \\nu^*)$ 按分量配方：\n$$L(x, \\nu^*) = \\frac{1}{2}\\|x - (y - \\nu^* a)\\|_2^2 - \\frac{1}{2}\\|y - \\nu^* a\\|_2^2 + \\frac{1}{2}\\|y\\|_2^2 - \\nu^* b.$$\n因 $[0, 1]^n$ 完全按坐标可分，极小化点即是向量 $y - \\nu^* a$ 向单位立方体 $[0, 1]^n$ 的逐分量截断投影：\n$$x_i^* = \\Pi_{[0, 1]}(y_i - \\nu^* a_i) = \\min\\bigl(1,\\; \\max(0, y_i - \\nu^* a_i)\\bigr), \\qquad i = 1, \\dots, n.$$\n将其代回等式约束 $\\langle a, x^* \\rangle = b$，即得关于单个实变量 $\\nu \\in \\mathbb{R}$ 的一维非线性方程：\n$$\\psi(\\nu) := \\sum_{i=1}^{n} a_i \\min\\bigl(1,\\; \\max(0, y_i - \\nu a_i)\\bigr) - b = 0.$$\n注意每项 $a_i \\Pi_{[0, 1]}(y_i - \\nu a_i)$ 关于 $\\nu$ 均为连续、分段线性且单调不增函数（无论 $a_i > 0$ 或 $a_i < 0$，求导得 $-a_i^2 \\leqslant 0$），因此 $\\psi(\\nu) = 0$ 可用二分法或分段断点排序在 $O(n \\log n)$ 乃至期望 $O(n)$ 时间内精确求解，求得 $\\nu^*$ 后立即还原 $x^*$。\n\n**(b) 近端算子定义、次微分刻画与广义 Moreau 恒等式证明：**\n对真、闭（下半连续）、凸函数 $f : \\mathbb{R}^n \\to \\mathbb{R} \\cup \\{+\\infty\\}$，其近端算子 $\\operatorname{prox}_f : \\mathbb{R}^n \\to \\mathbb{R}^n$ 定义为\n$$\\operatorname{prox}_f(y) := \\arg\\min_{u \\in \\mathbb{R}^n} \\left\\{ f(u) + \\frac{1}{2}\\|u - y\\|_2^2 \\right\\}.$$\n由于目标函数关于 $u$ 是 $1$-强凸且闭的，极小值点对任意 $y \\in \\mathbb{R}^n$ 存在且唯一。\n**次微分充要条件：** 根据凸优化的一阶 Fermat 极值定理，$x = \\operatorname{prox}_f(y)$ 当且仅当 $0 \\in \\partial\\bigl(f(\\cdot) + \\frac{1}{2}\\|\\cdot - y\\|_2^2\\bigr)(x) = \\partial f(x) + (x - y)$，即\n$$x = \\operatorname{prox}_f(y) \\iff y - x \\in \\partial f(x).$$\n**广义 Moreau 恒等式的证明：** 对任意 $t > 0$，令 $x := \\operatorname{prox}_{tf}(y)$，并定义 $z := \\frac{y - x}{t}$。需证明 $z = \\operatorname{prox}_{t^{-1}f^*}(y/t)$，从而导出 $x = y - t z = y - t\\operatorname{prox}_{t^{-1}f^*}(y/t)$。\n由近端算子的次微分充要条件，\n$$x = \\operatorname{prox}_{tf}(y) \\iff y - x \\in \\partial(tf)(x) = t \\, \\partial f(x) \\iff z = \\frac{y - x}{t} \\in \\partial f(x).$$\n因为 $f$ 是真闭凸函数，根据 Fenchel–Young 对偶互逆定理（$f^{**} = f$），次微分关系满足精确对偶等价：\n$$z \\in \\partial f(x) \\iff x \\in \\partial f^*(z).$$\n将 $x = y - tz$ 代入上式并两边同除以 $t > 0$，得到\n$$\\frac{y}{t} - z = \\frac{x}{t} \\in t^{-1} \\partial f^*(z) = \\partial(t^{-1} f^*)(z).$$\n再次应用近端算子的次微分充要条件，上式严格等价于\n$$z = \\operatorname{prox}_{t^{-1}f^*}\\!\\left(\\frac{y}{t}\\right).$$\n代回 $x = y - tz$，即完整证得广义 Moreau 恒等式：\n$$\\operatorname{prox}_{tf}(y) = y - t\\operatorname{prox}_{t^{-1}f^*}\\!\\left(\\frac{y}{t}\\right).$$\n\n**(c) 紧凸集支承函数的近端算子公式：**\n设 $\\phi(x) = \\sigma_C(x) = \\max_{v \\in C} \\langle x, v \\rangle$ 是非空紧凸集 $C$ 的支承函数。注意到 $\\phi$ 恰为 $C$ 的示性函数 $I_C(v)$（$v \\in C$ 时为 $0$，$v \\notin C$ 时为 $+\\infty$）的 Fenchel 共轭：\n$$I_C^*(x) = \\sup_{v \\in \\mathbb{R}^n} \\{\\langle x, v \\rangle - I_C(v)\\} = \\max_{v \\in C} \\langle x, v \\rangle = \\phi(x).$$\n因为 $C$ 非空闭凸，示性函数 $I_C$ 是真闭凸函数，由 Fenchel–Moreau 双共轭定理立得\n$$\\phi^*(v) = I_C^{**}(v) = I_C(v).$$\n对任意 $t > 0$，缩放后的示性函数满足 $t^{-1} I_C(v) = I_C(v)$，因此其近端算子即为到 $C$ 的欧氏投影：\n$$\\operatorname{prox}_{t^{-1}\\phi^*}(u) = \\operatorname{prox}_{I_C}(u) = \\arg\\min_{v \\in C} \\frac{1}{2}\\|v - u\\|_2^2 = P_C(u).$$\n将此代入第 (b) 问的广义 Moreau 恒等式，立即得到\n$$\\operatorname{prox}_{t\\phi}(y) = y - t\\operatorname{prox}_{t^{-1}\\phi^*}\\!\\left(\\frac{y}{t}\\right) = y - t P_C\\!\\left(\\frac{y}{t}\\right).$$\n\n**(d) 前 $k$ 大分量和 $h(x)$ 的支承函数表示及近端算子求值：**\n取 $a = \\mathbf{1} = (1, 1, \\dots, 1)^T \\in \\mathbb{R}^n$ 与 $b = k$，定义紧凸多胞体（截断单纯形）\n$$C = \\left\\{ v \\in \\mathbb{R}^n : 0 \\leqslant v_i \\leqslant 1\\; (i=1,\\dots,n),\\; \\sum_{i=1}^{n} v_i = k \\right\\}.$$\n下面证明 $h(x) = \\max_{v \\in C} \\langle x, v \\rangle$：\n1. **上界：** 设排列 $\\pi$ 使得 $x_{\\pi(1)} \\geqslant x_{\\pi(2)} \\geqslant \\cdots \\geqslant x_{\\pi(n)}$（即 $x_{[j]} = x_{\\pi(j)}$）。对任意 $v \\in C$，利用 $0 \\leqslant v_i \\leqslant 1$ 与 $\\sum_{i=1}^n v_i = k$ 做差：\n$$h(x) - \\langle x, v \\rangle = \\sum_{j=1}^{k} (1 - v_{\\pi(j)}) x_{[j]} - \\sum_{j=k+1}^{n} v_{\\pi(j)} x_{[j]} \\geqslant x_{[k]} \\sum_{j=1}^{k} (1 - v_{\\pi(j)}) - x_{[k]} \\sum_{j=k+1}^{n} v_{\\pi(j)} = x_{[k]} \\left(k - \\sum_{j=1}^{n} v_{\\pi(j)}\\right) = 0,$$\n故 $\\langle x, v \\rangle \\leqslant h(x)$ 对一切 $v \\in C$ 成立。\n2. **可达性：** 取向量 $\\bar{v} \\in C$ 使得 $\\bar{v}_{\\pi(j)} = 1$（$j = 1, \\dots, k$）且 $\\bar{v}_{\\pi(j)} = 0$（$j = k+1, \\dots, n$），则 $\\bar{v} \\in C$ 且 $\\langle x, \\bar{v} \\rangle = \\sum_{j=1}^k x_{[j]} = h(x)$。因此 $h(x) = \\max_{v \\in C} \\langle x, v \\rangle$。\n因 $1 \\leqslant k \\leqslant n-1$，取 $v = (k/n)\\mathbf{1}$ 满足 $0 < k/n < 1$ 与 $\\langle \\mathbf{1}, v \\rangle = k$，故 $C$ 严格可行。联合第 (a) 问与第 (c) 问，对任意步长 $t > 0$ 与向量 $y \\in \\mathbb{R}^n$，计算 $\\operatorname{prox}_{th}(y)$ 的完整流程如下：\n1. 求解单变量单调非增分段线性方程 $\\sum_{i=1}^{n} \\min\\bigl(1, \\max(0, y_i/t - \\nu)\\bigr) = k$ 得到实根 $\\nu^*$；\n2. 得到欧氏投影分量 $[P_C(y/t)]_i = \\min\\bigl(1, \\max(0, y_i/t - \\nu^*)\\bigr)$；\n3. 借助 Moreau 恒等式返回近端算子：\n$$\\bigl[\\operatorname{prox}_{th}(y)\\bigr]_i = y_i - t \\min\\!\\left(1,\\; \\max\\!\\left(0, \\frac{y_i}{t} - \\nu^*\\right)\\right) = \\min\\bigl(y_i,\\; \\max(y_i - t,\\; t\\nu^*)\\bigr).$$\n\n**(e) 复合优化的近端梯度算法、步长选择与收敛速率：**\n将目标分解为光滑凸项 $g(x) := \\frac{1}{2}\\|Ax - b\\|_2^2$ 与非光滑凸项 $r(x) := \\lambda h(x)$。光滑项梯度为 $\\nabla g(x) = A^T(Ax - b)$，其梯度 Lipschitz 常数为 $L = \\|A^T A\\|_2 = \\|A\\|_2^2 = \\sigma_{\\max}(A)^2$。\n**近端梯度迭代格式：** 给定初值 $x^{(0)} \\in \\mathbb{R}^n$ 与步长 $\\alpha_m > 0$，每步执行：\n$$x^{(m+1)} = \\operatorname{prox}_{\\alpha_m \\lambda h}\\!\\Bigl( x^{(m)} - \\alpha_m A^T(A x^{(m)} - b) \\Bigr), \\qquad m = 0, 1, 2, \\dots$$\n其中近端步直接调用第 (d) 问的一维寻根投影（令 $t = \\alpha_m \\lambda$）。\n**步长选择与收敛速率：**\n1. 若取固定步长 $0 < \\alpha \\leqslant \\frac{1}{L} = \\frac{1}{\\|A\\|_2^2}$（最优常步长取 $\\alpha = 1/L$，若 $L$ 未知可用回溯线搜索自适应确定），设最优解 $x^*$ 存在，则标准近端梯度法满足次线性全局目标函数收敛界：\n$$F(x^{(m)}) - F(x^*) \\leqslant \\frac{\\|x^{(0)} - x^*\\|_2^2}{2 \\alpha m} = O\\!\\left(\\frac{L \\|x^{(0)} - x^*\\|_2^2}{m}\\right),$$\n其中 $F(x) = g(x) + \\lambda h(x)$。\n2. 若进一步引入 Nesterov / FISTA 动量外推步，在相同每步计算开销 $O(\\operatorname{nnz}(A) + n \\log n)$ 下收敛率可加速至最优阶 $O\\bigl(L \\|x^{(0)} - x^*\\|_2^2 / m^2\\bigr)$。\n3. 若矩阵 $A$ 列满秩，则 $g(x)$ 为 $\\mu$-强凸函数（$\\mu = \\sigma_{\\min}(A)^2 > 0$），记条件数 $\\kappa = L/\\mu$，此时近端梯度法实现线性收敛 $\\|x^{(m)} - x^*\\|_2^2 \\leqslant (1 - \\mu/L)^m \\|x^{(0)} - x^*\\|_2^2$，加速后收缩因子进一步改善为 $1 - 1/\\sqrt{\\kappa}$。",
+      "answerMarkdown": "**完整推导与原卷精解（Convex Optimisation · 强对偶、Moreau 恒等式与近端梯度算法）：**\n\n**(a) 盒与超平面交集投影的强对偶充要条件及一维归约：**\n将盒约束 $B := [0, 1]^n$ 保留为定义域，仅对单条仿射等式约束 $\\langle a, x \\rangle = b$ 引入单个标量拉格朗日乘子 $\\nu \\in \\mathbb{R}$，构造部分拉格朗日函数：\n$$L(x, \\nu) = \\frac{1}{2}\\|x - y\\|_2^2 + \\nu(\\langle a, x \\rangle - b), \\qquad x \\in [0, 1]^n,\\; \\nu \\in \\mathbb{R}.$$\n由于目标函数强凸、盒集 $[0, 1]^n$ 紧凸且题设问题严格可行（满足 Slater 约束规范），强对偶性成立且存在最优对偶乘子 $\\nu^* \\in \\mathbb{R}$。由鞍点定理，$x^* \\in [0, 1]^n$ 是问题 (1) 的唯一最优解，当且仅当存在 $\\nu^* \\in \\mathbb{R}$ 使得：\n1. 原问题可行性：$x^* \\in [0, 1]^n$ 且 $\\langle a, x^* \\rangle = b$；\n2. 拉格朗日极小化条件：$x^* = \\arg\\min_{x \\in [0, 1]^n} L(x, \\nu^*)$。\n对 $L(x, \\nu^*)$ 按分量配方：\n$$L(x, \\nu^*) = \\frac{1}{2}\\|x - (y - \\nu^* a)\\|_2^2 - \\frac{1}{2}\\|y - \\nu^* a\\|_2^2 + \\frac{1}{2}\\|y\\|_2^2 - \\nu^* b.$$\n因 $[0, 1]^n$ 完全按坐标可分，极小化点即是向量 $y - \\nu^* a$ 向单位立方体 $[0, 1]^n$ 的逐分量截断投影：\n$$x_i^* = \\Pi_{[0, 1]}(y_i - \\nu^* a_i) = \\min\\bigl(1,\\; \\max(0, y_i - \\nu^* a_i)\\bigr), \\qquad i = 1, \\dots, n.$$\n将其代回等式约束 $\\langle a, x^* \\rangle = b$，即得关于单个实变量 $\\nu \\in \\mathbb{R}$ 的一维非线性方程：\n$$\\psi(\\nu) := \\sum_{i=1}^{n} a_i \\min\\bigl(1,\\; \\max(0, y_i - \\nu a_i)\\bigr) - b = 0.$$\n注意每项 $a_i \\Pi_{[0, 1]}(y_i - \\nu a_i)$ 关于 $\\nu$ 均为连续、分段线性且单调不增函数（无论 $a_i > 0$ 或 $a_i < 0$，求导得 $-a_i^2 \\leqslant 0$），因此 $\\psi(\\nu) = 0$ 可用二分法或分段断点排序在 $O(n \\log n)$ 乃至期望 $O(n)$ 时间内精确求解，求得 $\\nu^*$ 后立即还原 $x^*$。\n\n**(b) 近端算子定义、次微分刻画与广义 Moreau 恒等式证明：**\n对真、闭（下半连续）、凸函数 $f : \\mathbb{R}^n \\to \\mathbb{R} \\cup \\{+\\infty\\}$，其近端算子 $\\operatorname{prox}_f : \\mathbb{R}^n \\to \\mathbb{R}^n$ 定义为\n$$\\operatorname{prox}_f(y) := \\arg\\min_{u \\in \\mathbb{R}^n} \\left\\{ f(u) + \\frac{1}{2}\\|u - y\\|_2^2 \\right\\}.$$\n由于目标函数关于 $u$ 是 $1$-强凸且闭的，极小值点对任意 $y \\in \\mathbb{R}^n$ 存在且唯一。\n**次微分充要条件：** 根据凸优化的一阶 Fermat 极值定理，$x = \\operatorname{prox}_f(y)$ 当且仅当 $0 \\in \\partial\\bigl(f(\\cdot) + \\frac{1}{2}\\|\\cdot - y\\|_2^2\\bigr)(x) = \\partial f(x) + (x - y)$，即\n$$x = \\operatorname{prox}_f(y) \\iff y - x \\in \\partial f(x).$$\n**广义 Moreau 恒等式的证明：** 对任意 $t > 0$，令 $x := \\operatorname{prox}_{tf}(y)$，并定义 $z := \\frac{y - x}{t}$。需证明 $z = \\operatorname{prox}_{t^{-1}f^*}(y/t)$，从而导出 $x = y - t z = y - t\\operatorname{prox}_{t^{-1}f^*}(y/t)$。\n由近端算子的次微分充要条件，\n$$x = \\operatorname{prox}_{tf}(y) \\iff y - x \\in \\partial(tf)(x) = t \\, \\partial f(x) \\iff z = \\frac{y - x}{t} \\in \\partial f(x).$$\n因为 $f$ 是真闭凸函数，根据 Fenchel–Young 对偶互逆定理（$f^{\\ast\\ast} = f$），次微分关系满足精确对偶等价：\n$$z \\in \\partial f(x) \\iff x \\in \\partial f^*(z).$$\n将 $x = y - tz$ 代入上式并两边同除以 $t > 0$，得到\n$$\\frac{y}{t} - z = \\frac{x}{t} \\in t^{-1} \\partial f^*(z) = \\partial(t^{-1} f^*)(z).$$\n再次应用近端算子的次微分充要条件，上式严格等价于\n$$z = \\operatorname{prox}_{t^{-1}f^*}\\!\\left(\\frac{y}{t}\\right).$$\n代回 $x = y - tz$，即完整证得广义 Moreau 恒等式：\n$$\\operatorname{prox}_{tf}(y) = y - t\\operatorname{prox}_{t^{-1}f^*}\\!\\left(\\frac{y}{t}\\right).$$\n\n**(c) 紧凸集支承函数的近端算子公式：**\n设 $\\phi(x) = \\sigma_C(x) = \\max_{v \\in C} \\langle x, v \\rangle$ 是非空紧凸集 $C$ 的支承函数。注意到 $\\phi$ 恰为 $C$ 的示性函数 $I_C(v)$（$v \\in C$ 时为 $0$，$v \\notin C$ 时为 $+\\infty$）的 Fenchel 共轭：\n$$I_C^*(x) = \\sup_{v \\in \\mathbb{R}^n} \\{\\langle x, v \\rangle - I_C(v)\\} = \\max_{v \\in C} \\langle x, v \\rangle = \\phi(x).$$\n因为 $C$ 非空闭凸，示性函数 $I_C$ 是真闭凸函数，由 Fenchel–Moreau 双共轭定理立得\n$$\\phi^*(v) = I_C^{\\ast\\ast}(v) = I_C(v).$$\n对任意 $t > 0$，缩放后的示性函数满足 $t^{-1} I_C(v) = I_C(v)$，因此其近端算子即为到 $C$ 的欧氏投影：\n$$\\operatorname{prox}_{t^{-1}\\phi^*}(u) = \\operatorname{prox}_{I_C}(u) = \\arg\\min_{v \\in C} \\frac{1}{2}\\|v - u\\|_2^2 = P_C(u).$$\n将此代入第 (b) 问的广义 Moreau 恒等式，立即得到\n$$\\operatorname{prox}_{t\\phi}(y) = y - t\\operatorname{prox}_{t^{-1}\\phi^*}\\!\\left(\\frac{y}{t}\\right) = y - t P_C\\!\\left(\\frac{y}{t}\\right).$$\n\n**(d) 前 $k$ 大分量和 $h(x)$ 的支承函数表示及近端算子求值：**\n取 $a = \\mathbf{1} = (1, 1, \\dots, 1)^T \\in \\mathbb{R}^n$ 与 $b = k$，定义紧凸多胞体（截断单纯形）\n$$C = \\left\\{ v \\in \\mathbb{R}^n : 0 \\leqslant v_i \\leqslant 1\\; (i=1,\\dots,n),\\; \\sum_{i=1}^{n} v_i = k \\right\\}.$$\n下面证明 $h(x) = \\max_{v \\in C} \\langle x, v \\rangle$：\n1. **上界：** 设排列 $\\pi$ 使得 $x_{\\pi(1)} \\geqslant x_{\\pi(2)} \\geqslant \\cdots \\geqslant x_{\\pi(n)}$（即 $x_{[j]} = x_{\\pi(j)}$）。对任意 $v \\in C$，利用 $0 \\leqslant v_i \\leqslant 1$ 与 $\\sum_{i=1}^n v_i = k$ 做差：\n$$h(x) - \\langle x, v \\rangle = \\sum_{j=1}^{k} (1 - v_{\\pi(j)}) x_{[j]} - \\sum_{j=k+1}^{n} v_{\\pi(j)} x_{[j]} \\geqslant x_{[k]} \\sum_{j=1}^{k} (1 - v_{\\pi(j)}) - x_{[k]} \\sum_{j=k+1}^{n} v_{\\pi(j)} = x_{[k]} \\left(k - \\sum_{j=1}^{n} v_{\\pi(j)}\\right) = 0,$$\n故 $\\langle x, v \\rangle \\leqslant h(x)$ 对一切 $v \\in C$ 成立。\n2. **可达性：** 取向量 $\\bar{v} \\in C$ 使得 $\\bar{v}_{\\pi(j)} = 1$（$j = 1, \\dots, k$）且 $\\bar{v}_{\\pi(j)} = 0$（$j = k+1, \\dots, n$），则 $\\bar{v} \\in C$ 且 $\\langle x, \\bar{v} \\rangle = \\sum_{j=1}^k x_{[j]} = h(x)$。因此 $h(x) = \\max_{v \\in C} \\langle x, v \\rangle$。\n因 $1 \\leqslant k \\leqslant n-1$，取 $v = (k/n)\\mathbf{1}$ 满足 $0 < k/n < 1$ 与 $\\langle \\mathbf{1}, v \\rangle = k$，故 $C$ 严格可行。联合第 (a) 问与第 (c) 问，对任意步长 $t > 0$ 与向量 $y \\in \\mathbb{R}^n$，计算 $\\operatorname{prox}_{th}(y)$ 的完整流程如下：\n1. 求解单变量单调非增分段线性方程 $\\sum_{i=1}^{n} \\min\\bigl(1, \\max(0, y_i/t - \\nu)\\bigr) = k$ 得到实根 $\\nu^*$；\n2. 得到欧氏投影分量 $[P_C(y/t)]_i = \\min\\bigl(1, \\max(0, y_i/t - \\nu^*)\\bigr)$；\n3. 借助 Moreau 恒等式返回近端算子：\n$$\\bigl[\\operatorname{prox}_{th}(y)\\bigr]_i = y_i - t \\min\\!\\left(1,\\; \\max\\!\\left(0, \\frac{y_i}{t} - \\nu^*\\right)\\right) = \\min\\bigl(y_i,\\; \\max(y_i - t,\\; t\\nu^*)\\bigr).$$\n\n**(e) 复合优化的近端梯度算法、步长选择与收敛速率：**\n将目标分解为光滑凸项 $g(x) := \\frac{1}{2}\\|Ax - b\\|_2^2$ 与非光滑凸项 $r(x) := \\lambda h(x)$。光滑项梯度为 $\\nabla g(x) = A^T(Ax - b)$，其梯度 Lipschitz 常数为 $L = \\|A^T A\\|_2 = \\|A\\|_2^2 = \\sigma_{\\max}(A)^2$。\n**近端梯度迭代格式：** 给定初值 $x^{(0)} \\in \\mathbb{R}^n$ 与步长 $\\alpha_m > 0$，每步执行：\n$$x^{(m+1)} = \\operatorname{prox}_{\\alpha_m \\lambda h}\\!\\Bigl( x^{(m)} - \\alpha_m A^T(A x^{(m)} - b) \\Bigr), \\qquad m = 0, 1, 2, \\dots$$\n其中近端步直接调用第 (d) 问的一维寻根投影（令 $t = \\alpha_m \\lambda$）。\n**步长选择与收敛速率：**\n1. 若取固定步长 $0 < \\alpha \\leqslant \\frac{1}{L} = \\frac{1}{\\|A\\|_2^2}$（最优常步长取 $\\alpha = 1/L$，若 $L$ 未知可用回溯线搜索自适应确定），设最优解 $x^*$ 存在，则标准近端梯度法满足次线性全局目标函数收敛界：\n$$F(x^{(m)}) - F(x^*) \\leqslant \\frac{\\|x^{(0)} - x^*\\|_2^2}{2 \\alpha m} = O\\!\\left(\\frac{L \\|x^{(0)} - x^*\\|_2^2}{m}\\right),$$\n其中 $F(x) = g(x) + \\lambda h(x)$。\n2. 若进一步引入 Nesterov / FISTA 动量外推步，在相同每步计算开销 $O(\\operatorname{nnz}(A) + n \\log n)$ 下收敛率可加速至最优阶 $O\\bigl(L \\|x^{(0)} - x^*\\|_2^2 / m^2\\bigr)$。\n3. 若矩阵 $A$ 列满秩，则 $g(x)$ 为 $\\mu$-强凸函数（$\\mu = \\sigma_{\\min}(A)^2 > 0$），记条件数 $\\kappa = L/\\mu$，此时近端梯度法实现线性收敛 $\\|x^{(m)} - x^*\\|_2^2 \\leqslant (1 - \\mu/L)^m \\|x^{(0)} - x^*\\|_2^2$，加速后收缩因子进一步改善为 $1 - 1/\\sqrt{\\kappa}$。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -16957,7 +16957,7 @@
           "totalPages": 56
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-asymptotic-mc",
       "verbatimFolios": []
     },
     {
@@ -17029,7 +17029,7 @@
       "score": "20 分",
       "stemMarkdown": "**【原卷中文导读】** 麻省理工学院（MIT）研究生数值方法课程 18.335 2019 年春季期中考试第 4 题：针对 Hermite 矩阵特征多项式求根的 Newton 法，要求在允许一次性 $\\Theta(m^3)$ 精确（非迭代）预处理分解的前提下，规避显式展开多项式系数带来的 Wilkinson 病态风险与每次 $O(m^3)$ LU 分解的高昂开销，设计一个 $O(m)$ 复杂度且无除零风险的算法计算任意 $z$ 处的 $f(z)=\\det(A-zI)$，并补充解析导数与牛顿迭代二次收敛分析。\n\n### Problem 4 · Fast $O(m)$ Determinant Evaluation for Newton's Method on Hermitian Eigenvalues\n\nIf we have good initial guesses for one or more of the eigenvalues of the $m \\times m$ Hermitian matrix $A = A^*$ then we can simply apply Newton's method to find a root of $f(z) = \\det(A - zI)$. However,\n\n(a) We don't want to explicitly form the polynomial $f(z)$ in terms of its coefficients, since we saw in class and in the book that any tiny error in the coefficients can lead to a huge error in the roots.\n\n(b) Evaluating $f(z)$ by doing the LU factorization of $A - zI$ for each $z$ (and then multiplying the diagonal entries of $U$) would be too slow, $\\Theta(m^3)$ for every $z$.\n\nYou are allowed to do $\\Theta(m^3)$ preprocessing steps once on the matrix $A$ to compute some factorization of your choice (but not its diagonalization or Schur form—your preprocessing must be exact in exact arithmetic, not an iterative method like $QR \\to RQ$). Given that factorization of $A$, describe (in pseudocode) an $O(m)$ algorithm to compute $f(z)$ for any $z$, enabling a fast Newton's method.\n\n- Newton's method would also require $f'(z)$, which could easily be obtained from your fast $f(z)$ algorithm, but you don't need to supply this algorithm.\n- Don't worry about overflow/underflow. (In practice, this is easily avoided since Newton's method only needs the ratio $f/f'$.)",
       "options": [],
-      "answerMarkdown": "**完整推导与原卷精解（Nonlinear Rootfinding & Numerical Linear Algebra · 结合 MIT 18.335 官方解答）：**\n\n**第一步：一次性 $\\Theta(m^3)$ 精确预处理——Householder 酉相似三对角化：**\n对于任意 $m \\times m$ Hermite 矩阵 $A = A^*$，在精确算术下可在有限步（共 $m - 2$ 次 Householder 反射）内完成酉相似 Hessenberg 约化：\n$$A = Q H Q^*, \\qquad Q^* Q = I_m.$$\n因为 $A$ 是 Hermite 矩阵且 $Q$ 是酉矩阵，$H = Q^* A Q$ 既是上 Hessenberg 矩阵又是 Hermite 矩阵（$H^* = H$），因此 $H$ 必然为 **Hermite 三对角矩阵**：\n$$H = \\begin{pmatrix} a_1 & \\bar{b}_1 & 0 & \\cdots & 0 \\\\ b_1 & a_2 & \\bar{b}_2 & \\ddots & \\vdots \\\\ 0 & b_2 & a_3 & \\ddots & 0 \\\\ \\vdots & \\ddots & \\ddots & \\ddots & \\bar{b}_{m-1} \\\\ 0 & \\cdots & 0 & b_{m-1} & a_m \\end{pmatrix}, \\qquad a_k \\in \\mathbb{R},\\; b_k \\in \\mathbb{C}.$$\n利用对称性更新（只更新下三角并镜像对称），Householder 三对角化的浮点运算量精确为 $\\frac{4}{3}m^3 + O(m^2) = \\Theta(m^3)$，并且在有限步内精确完成，无迭代截断误差（且是后向稳定的）。\n由行列式乘法性质及 $\\det(Q)\\det(Q^*) = \\det(Q Q^*) = 1$，特征多项式在酉相似变换下严格不变：\n$$f(z) = \\det(A - zI) = \\det\\bigl(Q(H - zI)Q^*\\bigr) = \\det(Q)\\det(H - zI)\\det(Q^*) = \\det(H - zI).$$\n\n**第二步：推导无除零隐患的三项连分式（Continuant）行列式递推：**\n记 $H_k(z)$ 为 $H - zI$ 的左上角 $k \\times k$ 顺序主子阵，并记其行列式为 $p_k(z) := \\det H_k(z)$（规定 $p_0(z) = 1$）。\n若直接对 $H - zI$ 做无选主元高斯消元，主元递推为 $d_1 = a_1 - z$，$d_{k+1} = (a_{k+1} - z) - \\frac{|b_k|^2}{d_k}$。一旦某个顺序主子阵奇异（$d_k = 0$，这在 $z$ 逼近子矩阵特征值时必然发生），高斯消元会出现除以零崩溃！\n将 $H_{k+1}(z)$ 按最后一行（第 $k+1$ 行）作 Laplace 代数余子式展开：\n- 第 $(k+1, k+1)$ 元为 $(a_{k+1} - z)$，其代数余子式恰好为 $p_k(z)$；\n- 第 $(k+1, k)$ 元为 $b_k$，划去第 $k+1$ 行与第 $k$ 列后，剩余 $k \\times k$ 子阵的最后一列仅在第 $k$ 行有唯一非零元 $\\bar{b}_k$，再次按最后一列展开得余子式为 $(-1)^{(k+1)+k} b_k \\cdot (-1)^{k+k} \\bar{b}_k p_{k-1}(z) = -|b_k|^2 p_{k-1}(z)$。\n（从消元角度看，由于 $p_k = \\prod_{j=1}^k d_j$，乘积 $p_{k+1} = d_{k+1} p_k = (a_{k+1} - z) p_k - \\frac{|b_k|^2}{d_k} (d_k p_{k-1})$ 恰好彻底约去分母 $d_k$！）\n从而得到严格无除法、无奇异崩溃的三项递推公式（即 Sturm 序列 / continuant 递推）：\n$$p_0(z) = 1, \\qquad p_1(z) = a_1 - z, \\qquad p_{k+1}(z) = (a_{k+1} - z) p_k(z) - |b_k|^2 p_{k-1}(z), \\quad k = 1, \\dots, m-1,$$\n最终返回 $f(z) = p_m(z)$。\n\n**第三步：$O(m)$ 算法伪代码（含伴随导数 $f'(z)$ 与比例防溢出扩展）：**\n预处理阶段可提前存储实向量 $a = (a_1, \\dots, a_m)$ 与非负实向量 $c_k = |b_k|^2$（$k = 1, \\dots, m-1$），避免每次查询重复计算复数模平方：\n```text\nAlgorithm EvalCharPoly(a[1..m], c[1..m-1], z):\n  // Preprocessing (once): A = Q H Q* via Householder, c[k] = |b_k|^2  [Theta(m^3)]\n  p_prev = 1\n  p_curr = a[1] - z\n  for k = 1 to m - 1:\n      p_next = (a[k+1] - z) * p_curr - c[k] * p_prev\n      p_prev = p_curr\n      p_curr = p_next\n  return p_curr\n```\n**复杂度精确统计：** 每次循环仅执行 $1$ 次减法 $(a_{k+1} - z)$、$2$ 次乘法与 $1$ 次减法，总共 $4(m - 1) + 1 = 4m - 3 = O(m)$ 次浮点运算与 $O(1)$ 额外存储空间。\n\n**第四步：伴随微分、替代 Givens QR 方案及 Newton 收敛与数值稳定性说明：**\n1. **同步 $O(m)$ 计算导数 $f'(z)$：** 对三项递推关于 $z$ 逐项求导，立得\n$$p_0'(z) = 0, \\qquad p_1'(z) = -1, \\qquad p_{k+1}'(z) = (a_{k+1} - z) p_k'(z) - p_k(z) - |b_k|^2 p_{k-1}'(z),$$\n同样只需 $O(m)$ 运算。Newton 迭代 $z^{(j+1)} = z^{(j)} - \\frac{p_m(z^{(j)})}{p_m'(z^{(j)})}$ 在单重实特征值 $\\lambda_i$ 附近满足局部二阶（二次）收敛：$|z^{(j+1)} - \\lambda_i| = \\left|\\frac{f''(\\lambda_i)}{2 f'(\\lambda_i)}\\right| |z^{(j)} - \\lambda_i|^2 + O(|z^{(j)} - \\lambda_i|^3)$。\n2. **防溢出等价比值形式：** 为在极大维数 $m$ 下避免 $p_k(z)$ 上溢或下溢，可只维护对数导数比值 $r_k(z) := p_k'(z) / p_k(z)$ 与相邻比值 $q_k(z) := p_k(z)/p_{k-1}(z) = (a_k - z) - |b_{k-1}|^2 / q_{k-1}(z)$（即逆迭代/Sylvester 惯性计数框架），单步步长直接等于 $-1 / r_m(z)$。\n3. **替代 $O(m)$ 方案（Givens QR）：** 也可对三对角矩阵 $H - zI$ 顺序施加 $m - 1$ 个 $2 \\times 2$ Givens 旋转（行列式恒为 $1$）化为上双对角/三对角上三角阵 $R$，耗时同样为 $\\Theta(m)$，然后取 $\\det(H - zI) = \\prod_{k=1}^m R_{kk}$。相比之下，continuant 三项递推不含开方运算，常数因子更小，且直接附带 Sturm 变号计数定理——在实轴上统计序列 $\\{p_0(z), p_1(z), \\dots, p_m(z)\\}$ 的符号变化次数即可精确锁定严格小于 $z$ 的特征值个数，与二分法结合后可全局稳健定位任意指定序数的特征值，再用 Newton 法快速加速至机器精度。",
+      "answerMarkdown": "**完整推导与原卷精解（Nonlinear Rootfinding & Numerical Linear Algebra · 结合 MIT 18.335 官方解答）：**\n\n**对应题设 (a) 与 (b) 的核心策略总览：**\n- **回应 (a) 规避显式多项式系数的 Wilkinson 病态风险：** 全程不展开单项式系数，而是通过正交（酉）相似变换将 $A$ 化为三对角矩阵 $H$ 并直接以三项递推求 $\\det(H-zI)$，特征值关于矩阵元保持后向稳定；\n- **回应 (b) 规避每次查询 $\\Theta(m^3)$ 的 LU 分解开销：** 一次性执行 $\\Theta(m^3)$ 精确（非迭代）Householder 预处理后，对任意查询点 $z$ 仅需 $O(m)$ 算术运算即可求得 $f(z)=\\det(A-zI)$。\n\n**第一步（针对 (a) 的一次性 $\\Theta(m^3)$ 精确预处理）：Householder 酉相似三对角化**\n对于任意 $m \\times m$ Hermite 矩阵 $A = A^*$，在精确算术下可在有限步（共 $m - 2$ 次 Householder 反射）内完成酉相似 Hessenberg 约化：\n$$A = Q H Q^*, \\qquad Q^* Q = I_m.$$\n因为 $A$ 是 Hermite 矩阵且 $Q$ 是酉矩阵，$H = Q^* A Q$ 既是上 Hessenberg 矩阵又是 Hermite 矩阵（$H^* = H$），因此 $H$ 必然为 **Hermite 三对角矩阵**：\n$$H = \\begin{pmatrix} a_1 & \\bar{b}_1 & 0 & \\cdots & 0 \\\\ b_1 & a_2 & \\bar{b}_2 & \\ddots & \\vdots \\\\ 0 & b_2 & a_3 & \\ddots & 0 \\\\ \\vdots & \\ddots & \\ddots & \\ddots & \\bar{b}_{m-1} \\\\ 0 & \\cdots & 0 & b_{m-1} & a_m \\end{pmatrix}, \\qquad a_k \\in \\mathbb{R},\\; b_k \\in \\mathbb{C}.$$\n利用对称性更新（只更新下三角并镜像对称），Householder 三对角化的浮点运算量精确为 $\\frac{4}{3}m^3 + O(m^2) = \\Theta(m^3)$，并且在有限步内精确完成，无迭代截断误差（且是后向稳定的）。\n由行列式乘法性质及 $\\det(Q)\\det(Q^*) = \\det(Q Q^*) = 1$，特征多项式在酉相似变换下严格不变：\n$$f(z) = \\det(A - zI) = \\det\\bigl(Q(H - zI)Q^*\\bigr) = \\det(Q)\\det(H - zI)\\det(Q^*) = \\det(H - zI).$$\n\n**第二步（针对 (b) 的 $O(m)$ 递推构造）：无除零隐患的三项连分式（Continuant）行列式递推**\n记 $H_k(z)$ 为 $H - zI$ 的左上角 $k \\times k$ 顺序主子阵，并记其行列式为 $p_k(z) := \\det H_k(z)$（规定 $p_0(z) = 1$）。\n若直接对 $H - zI$ 做无选主元高斯消元，主元递推为 $d_1 = a_1 - z$，$d_{k+1} = (a_{k+1} - z) - \\frac{|b_k|^2}{d_k}$。一旦某个顺序主子阵奇异（$d_k = 0$，这在 $z$ 逼近子矩阵特征值时必然发生），高斯消元会出现除以零崩溃！\n将 $H_{k+1}(z)$ 按最后一行（第 $k+1$ 行）作 Laplace 代数余子式展开：\n- 第 $(k+1, k+1)$ 元为 $(a_{k+1} - z)$，其代数余子式恰好为 $p_k(z)$；\n- 第 $(k+1, k)$ 元为 $b_k$，划去第 $k+1$ 行与第 $k$ 列后，剩余 $k \\times k$ 子阵的最后一列仅在第 $k$ 行有唯一非零元 $\\bar{b}_k$，再次按最后一列展开得余子式为 $(-1)^{(k+1)+k} b_k \\cdot (-1)^{k+k} \\bar{b}_k p_{k-1}(z) = -|b_k|^2 p_{k-1}(z)$。\n（从消元角度看，由于 $p_k = \\prod_{j=1}^k d_j$，乘积 $p_{k+1} = d_{k+1} p_k = (a_{k+1} - z) p_k - \\frac{|b_k|^2}{d_k} (d_k p_{k-1})$ 恰好彻底约去分母 $d_k$！）\n从而得到严格无除法、无奇异崩溃的三项递推公式（即 Sturm 序列 / continuant 递推）：\n$$p_0(z) = 1, \\qquad p_1(z) = a_1 - z, \\qquad p_{k+1}(z) = (a_{k+1} - z) p_k(z) - |b_k|^2 p_{k-1}(z), \\quad k = 1, \\dots, m-1,$$\n最终返回 $f(z) = p_m(z)$。\n\n**第三步：$O(m)$ 算法伪代码（含伴随导数 $f'(z)$ 与比例防溢出扩展）：**\n预处理阶段可提前存储实向量 $a = (a_1, \\dots, a_m)$ 与非负实向量 $c_k = |b_k|^2$（$k = 1, \\dots, m-1$），避免每次查询重复计算复数模平方：\n```text\nAlgorithm EvalCharPoly(a[1..m], c[1..m-1], z):\n  // Preprocessing (once): A = Q H Q* via Householder, c[k] = |b_k|^2  [Theta(m^3)]\n  p_prev = 1\n  p_curr = a[1] - z\n  for k = 1 to m - 1:\n      p_next = (a[k+1] - z) * p_curr - c[k] * p_prev\n      p_prev = p_curr\n      p_curr = p_next\n  return p_curr\n```\n**复杂度精确统计：** 每次循环仅执行 $1$ 次减法 $(a_{k+1} - z)$、$2$ 次乘法与 $1$ 次减法，总共 $4(m - 1) + 1 = 4m - 3 = O(m)$ 次浮点运算与 $O(1)$ 额外存储空间。\n\n**第四步：伴随微分、替代 Givens QR 方案及 Newton 收敛与数值稳定性说明：**\n1. **同步 $O(m)$ 计算导数 $f'(z)$：** 对三项递推关于 $z$ 逐项求导，立得\n$$p_0'(z) = 0, \\qquad p_1'(z) = -1, \\qquad p_{k+1}'(z) = (a_{k+1} - z) p_k'(z) - p_k(z) - |b_k|^2 p_{k-1}'(z),$$\n同样只需 $O(m)$ 运算。Newton 迭代 $z^{(j+1)} = z^{(j)} - \\frac{p_m(z^{(j)})}{p_m'(z^{(j)})}$ 在单重实特征值 $\\lambda_i$ 附近满足局部二阶（二次）收敛：$|z^{(j+1)} - \\lambda_i| = \\left|\\frac{f''(\\lambda_i)}{2 f'(\\lambda_i)}\\right| |z^{(j)} - \\lambda_i|^2 + O(|z^{(j)} - \\lambda_i|^3)$。\n2. **防溢出等价比值形式：** 为在极大维数 $m$ 下避免 $p_k(z)$ 上溢或下溢，可只维护对数导数比值 $r_k(z) := p_k'(z) / p_k(z)$ 与相邻比值 $q_k(z) := p_k(z)/p_{k-1}(z) = (a_k - z) - |b_{k-1}|^2 / q_{k-1}(z)$（即逆迭代/Sylvester 惯性计数框架），单步步长直接等于 $-1 / r_m(z)$。\n3. **替代 $O(m)$ 方案（Givens QR）：** 也可对三对角矩阵 $H - zI$ 顺序施加 $m - 1$ 个 $2 \\times 2$ Givens 旋转（行列式恒为 $1$）化为上双对角/三对角上三角阵 $R$，耗时同样为 $\\Theta(m)$，然后取 $\\det(H - zI) = \\prod_{k=1}^m R_{kk}$。相比之下，continuant 三项递推不含开方运算，常数因子更小，且直接附带 Sturm 变号计数定理——在实轴上统计序列 $\\{p_0(z), p_1(z), \\dots, p_m(z)\\}$ 的符号变化次数即可精确锁定严格小于 $z$ 的特征值个数，与二分法结合后可全局稳健定位任意指定序数的特征值，再用 Newton 法快速加速至机器精度。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -17079,7 +17079,7 @@
           "totalPages": 723
         }
       ],
-      "diagramType": "acm-newton",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": []
     },
     {
@@ -17140,7 +17140,7 @@
           "totalPages": 74
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": []
     },
     {
@@ -17201,7 +17201,7 @@
           "totalPages": 116
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": []
     },
     {
@@ -17323,7 +17323,7 @@
           "totalPages": 125
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": []
     },
     {
@@ -17506,7 +17506,7 @@
           "totalPages": 723
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": []
     },
     {
@@ -17628,7 +17628,7 @@
           "totalPages": 125
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": []
     },
     {
@@ -17994,7 +17994,7 @@
       "num": 6,
       "type": "问答题",
       "score": "20 分",
-      "stemMarkdown": "**【原卷中文导读】** 马里兰大学（UMD）数学系数值分析博士综合资格考 AMSC 667 2008 年 1 月第 6 题，是椭圆有限元数学理论的典范全链路考题：针对一维反应扩散边值问题 $-u'' + u = f$、$u(0)=u(1)=0$，要求建立 $H_0^1(0,1)$ 变分弱形式并由 Lax–Milgram 证明适定性，基于分段线性 $P_1$ 有限元空间利用 Céa 引理与插值理论给出 $O(h)$ 的 $H^1$ 误差估计，运用 Aubin–Nitsche 对偶技巧将 $L^2$ 误差提升至最优二阶 $O(h^2)$，最后由 Galerkin 正交性证得能量勾股恒等式 $\\|u - u_h\\|_1^2 = \\|u\\|_1^2 - C^T A C$。\n\n### AMSC 667 Problem 6 · 1D Elliptic FEM: Variational Formulation, $H^1$ Error, Aubin–Nitsche $L^2$ Duality & Energy Identity\n\nConsider the problem\n$$-u'' + u = f(x), \\qquad 0 \\leqslant x \\leqslant 1, \\qquad u(0) = u(1) = 0. \\tag{2}$$\n\n(a) Give a variational formulation of (2), i.e., express (2) as\n$$u \\in H, \\qquad B(u, v) = F(v) \\quad \\text{for all } v \\in H. \\tag{3}$$\nDefine the space $H$, the bilinear form $B$, and the linear functional $F$, and state the relation between (2) and (3).\n\n(b) Let $0 = x_0 < x_1 < \\cdots < x_n = 1$ be a mesh on $[0, 1]$ with $h = \\max_{j=0,\\dots,n-1}(x_{j+1} - x_j)$, and let\n$$V_h = \\bigl\\{ u : u \\text{ continuous on } [0, 1],\\; u|_{[x_j, x_{j+1}]} \\text{ is linear for each } j,\\; u(0) = u(1) = 0 \\bigr\\}.$$\nDefine the finite element approximation, $u_h$, to $u$ based on the approximation space $V_h$. What can be said about $\\|u - u_h\\|_1$, the error in the Sobolev norm on $H^1(0, 1)$?\n\n(c) Derive an estimate for $\\|u - u_h\\|_0$, the error in $L_2(0, 1)$. Hint: Let $w$ solve\n$$\\begin{cases} -w'' + w = u - u_h, \\\\ w(0) = w(1) = 0. \\end{cases}$$\nWe characterize $w$ variationally by $w \\in H_0^1$, $B(w, v) = \\int_0^1 (u - u_h) v \\,\\mathrm{d}x$, for all $v \\in H_0^1$. Let $v = u - u_h$ to get\n$$B(w, u - u_h) = \\int_0^1 (u - u_h)^2 \\, \\mathrm{d}x = \\|u - u_h\\|_{L_2}^2. \\tag{4}$$\nUse the formula (4) to estimate $\\|u - u_h\\|_{L_2}$.\n\n(d) Suppose $\\{\\phi_1^h, \\dots, \\phi_{N_h}^h\\}$ is a basis for $V_h$ where $N_h = \\dim V_h$, so $u_h = \\sum_{j=1}^{N_h} c_j^h \\phi_j^h$, for appropriate coefficients $c_j^h$. Show that\n$$\\|u - u_h\\|_1^2 = \\|u\\|_1^2 - C^T A C,$$\nwhere $C = [c_1^h, \\dots, c_{N_h}^h]^T$ and $A$ is the stiffness matrix.",
+      "stemMarkdown": "**【原卷中文导读】** 马里兰大学（UMD）数学系数值分析博士综合资格考 AMSC 667 2008 年 1 月第 6 题，是椭圆有限元数学理论的典范综合考题：针对一维反应扩散边值问题 $-u'' + u = f$、$u(0)=u(1)=0$，要求建立 $H_0^1(0,1)$ 变分弱形式并由 Lax–Milgram 证明适定性，基于分段线性 $P_1$ 有限元空间利用 Céa 引理与插值理论给出 $O(h)$ 的 $H^1$ 误差估计，运用 Aubin–Nitsche 对偶技巧将 $L^2$ 误差提升至最优二阶 $O(h^2)$，最后由 Galerkin 正交性证得能量勾股恒等式 $\\|u - u_h\\|_1^2 = \\|u\\|_1^2 - C^T A C$。\n\n### AMSC 667 Problem 6 · 1D Elliptic FEM: Variational Formulation, $H^1$ Error, Aubin–Nitsche $L^2$ Duality & Energy Identity\n\nConsider the problem\n$$-u'' + u = f(x), \\qquad 0 \\leqslant x \\leqslant 1, \\qquad u(0) = u(1) = 0. \\tag{2}$$\n\n(a) Give a variational formulation of (2), i.e., express (2) as\n$$u \\in H, \\qquad B(u, v) = F(v) \\quad \\text{for all } v \\in H. \\tag{3}$$\nDefine the space $H$, the bilinear form $B$, and the linear functional $F$, and state the relation between (2) and (3).\n\n(b) Let $0 = x_0 < x_1 < \\cdots < x_n = 1$ be a mesh on $[0, 1]$ with $h = \\max_{j=0,\\dots,n-1}(x_{j+1} - x_j)$, and let\n$$V_h = \\bigl\\{ u : u \\text{ continuous on } [0, 1],\\; u|_{[x_j, x_{j+1}]} \\text{ is linear for each } j,\\; u(0) = u(1) = 0 \\bigr\\}.$$\nDefine the finite element approximation, $u_h$, to $u$ based on the approximation space $V_h$. What can be said about $\\|u - u_h\\|_1$, the error in the Sobolev norm on $H^1(0, 1)$?\n\n(c) Derive an estimate for $\\|u - u_h\\|_0$, the error in $L_2(0, 1)$. Hint: Let $w$ solve\n$$\\begin{cases} -w'' + w = u - u_h, \\\\ w(0) = w(1) = 0. \\end{cases}$$\nWe characterize $w$ variationally by $w \\in H_0^1$, $B(w, v) = \\int_0^1 (u - u_h) v \\,\\mathrm{d}x$, for all $v \\in H_0^1$. Let $v = u - u_h$ to get\n$$B(w, u - u_h) = \\int_0^1 (u - u_h)^2 \\, \\mathrm{d}x = \\|u - u_h\\|_{L_2}^2. \\tag{4}$$\nUse the formula (4) to estimate $\\|u - u_h\\|_{L_2}$.\n\n(d) Suppose $\\{\\phi_1^h, \\dots, \\phi_{N_h}^h\\}$ is a basis for $V_h$ where $N_h = \\dim V_h$, so $u_h = \\sum_{j=1}^{N_h} c_j^h \\phi_j^h$, for appropriate coefficients $c_j^h$. Show that\n$$\\|u - u_h\\|_1^2 = \\|u\\|_1^2 - C^T A C,$$\nwhere $C = [c_1^h, \\dots, c_{N_h}^h]^T$ and $A$ is the stiffness matrix.",
       "options": [],
       "answerMarkdown": "**完整推导与原卷精解（Finite Element Theory · Lax–Milgram、Céa 引理与 Aubin–Nitsche 对偶估计）：**\n\n**(a) 变分弱形式定义、适定性及与古典解的关系：**\n设 $f \\in L^2(0, 1)$。将微分方程 (2) 两边乘以任意光滑测试函数 $v \\in C_c^\\infty(0, 1)$ 并在 $[0, 1]$ 上积分，对二阶导数项施以分部积分（利用 $v(0) = v(1) = 0$ 消去边界项）：\n$$\\int_0^1 \\bigl(u'(x) v'(x) + u(x) v(x)\\bigr)\\,\\mathrm{d}x = \\int_0^1 f(x) v(x)\\,\\mathrm{d}x.$$\n据此定义：\n- **Hilbert 空间：** $H := H_0^1(0, 1) = \\{v \\in H^1(0, 1) : v(0) = v(1) = 0\\}$，配备标准 $H^1$ 内积与范数\n$$\\langle u, v \\rangle_{H^1} := \\int_0^1 (u' v' + u v)\\,\\mathrm{d}x, \\qquad \\|v\\|_1 := \\left(\\int_0^1 \\bigl(|v'|^2 + |v|^2\\bigr)\\,\\mathrm{d}x\\right)^{1/2};$$\n- **双线性型与线性泛函：**\n$$B(u, v) := \\int_0^1 \\bigl(u'(x) v'(x) + u(x) v(x)\\bigr)\\,\\mathrm{d}x, \\qquad F(v) := \\int_0^1 f(x) v(x)\\,\\mathrm{d}x.$$\n**唯一可解性（Lax–Milgram / Riesz 表示定理）：** 注意这里 $B(u, v) = \\langle u, v \\rangle_{H^1}$ 恰好就是 $H_0^1(0, 1)$ 的完整内积！因此 $B$ 对称、连续（$|B(u, v)| \\leqslant \\|u\\|_1 \\|v\\|_1$，连续常数 $M = 1$）且强制（$B(v, v) = \\|v\\|_1^2$，强制常数 $\\alpha = 1$）；同时由 Cauchy–Schwarz 不等式 $|F(v)| \\leqslant \\|f\\|_0 \\|v\\|_0 \\leqslant \\|f\\|_0 \\|v\\|_1$，$F$ 是 $H_0^1(0, 1)$ 上的有界线性泛函。由 Riesz 表示定理（或 Lax–Milgram 定理），弱问题 (3) 存在唯一解 $u \\in H_0^1(0, 1)$，满足稳定性界 $\\|u\\|_1 \\leqslant \\|f\\|_0$。\n**(2) 与 (3) 的关系：** 任一古典解 $u \\in C^2[0, 1]$ 必满足弱形式 (3)；反之，若 $f \\in C[0, 1]$ 且 $u \\in H_0^1(0, 1)$ 是弱解，则由弱导数定义知 $(u')' = u - f \\in C[0, 1]$，故 $u \\in C^2[0, 1]$ 并且逐点满足强形式方程 (2) 与边界条件 $u(0) = u(1) = 0$（对一般 $f \\in L^2(0, 1)$，由椭圆正则性知 $u \\in H^2(0, 1) \\cap H_0^1(0, 1)$，且满足 $\\|u''\\|_0 \\leqslant \\|u\\|_0 + \\|f\\|_0 \\leqslant 2\\|f\\|_0$，甚至更紧地由 $\\|u''\\|_0^2 + 2\\|u'\\|_0^2 + \\|u\\|_0^2 = \\|-u'' + u\\|_0^2 = \\|f\\|_0^2$ 立得 $\\|u''\\|_0 \\leqslant \\|f\\|_0$！）。\n\n**(b) $P_1$ 有限元逼近定义与 $H^1$ 最优一阶误差估计：**\n有限元子空间 $V_h \\subset H_0^1(0, 1)$ 是维数 $N_h = n - 1$ 的闭子空间（属于协调有限元）。定义有限元解 $u_h \\in V_h$ 为满足如下离散 Galerkin 方程的唯一元素：\n$$B(u_h, v_h) = F(v_h), \\qquad \\forall v_h \\in V_h.$$\n因 $V_h \\subset H_0^1(0, 1)$，将 $v = v_h$ 代入 (3) 并与离散方程相减，立得 **Galerkin 正交性**：\n$$B(u - u_h, v_h) = 0, \\qquad \\forall v_h \\in V_h.$$\n结合 $B(v, v) = \\|v\\|_1^2$，对任意 $v_h \\in V_h$ 有精确最佳逼近性质（Céa 引理，且此时常数为最优值 $M / \\alpha = 1$）：\n$$\\|u - u_h\\|_1^2 = B(u - u_h, u - u_h) = B(u - u_h, u - v_h) \\leqslant \\|u - u_h\\|_1 \\|u - v_h\\|_1 \\implies \\|u - u_h\\|_1 = \\min_{v_h \\in V_h} \\|u - v_h\\|_1.$$\n现取 $v_h = I_h u \\in V_h$ 为 $u$ 在节点 $\\{x_j\\}$ 上的分段线性 Lagrange 插值（因 $u \\in H^2(0, 1) \\hookrightarrow C[0, 1]$ 且 $u(0) = u(1) = 0$，插值良定义且属于 $V_h$）。在每个子区间 $K_j = [x_j, x_{j+1}]$（长度 $h_j = x_{j+1} - x_j \\leqslant h$）上，误差 $e = u - I_h u$ 满足 $e(x_j) = e(x_{j+1}) = 0$，由一维 Wirtinger–Poincaré 不等式：\n$$\\int_{K_j} |e'(x)|^2\\,\\mathrm{d}x \\leqslant \\left(\\frac{h_j}{\\pi}\\right)^2 \\int_{K_j} |u''(x)|^2\\,\\mathrm{d}x, \\qquad \\int_{K_j} |e(x)|^2\\,\\mathrm{d}x \\leqslant \\left(\\frac{h_j}{\\pi}\\right)^4 \\int_{K_j} |u''(x)|^2\\,\\mathrm{d}x.$$\n对全部子区间求和并利用 $h_j \\leqslant h \\leqslant 1$，立得一阶最优 $H^1$ 误差界：\n$$\\|u - u_h\\|_1 \\leqslant \\|u - I_h u\\|_1 \\leqslant \\frac{h}{\\pi} \\sqrt{1 + \\frac{h^2}{\\pi^2}} \\|u''\\|_0 \\leqslant C_1 h \\|u''\\|_0 \\leqslant C_1 h \\|f\\|_0 = O(h),$$\n其中具体显式常数可取 $C_1 = \\frac{\\sqrt{1 + \\pi^{-2}}}{\\pi} \\approx 0.334$。\n\n**(c) Aubin–Nitsche 对偶技巧推导 $O(h^2)$ 最优 $L^2$ 误差估计：**\n考虑提示中的伴随（对偶）椭圆问题 $-w'' + w = u - u_h$，$w(0) = w(1) = 0$。因右端项 $u - u_h \\in L^2(0, 1)$，由第 (a) 问椭圆正则性，唯一解满足 $w \\in H^2(0, 1) \\cap H_0^1(0, 1)$ 且有精确 $H^2$ 先验界：\n$$\\|w''\\|_0^2 + 2\\|w'\\|_0^2 + \\|w\\|_0^2 = \\int_0^1 (-w'' + w)^2 \\,\\mathrm{d}x = \\|u - u_h\\|_0^2 \\implies \\|w''\\|_0 \\leqslant \\|u - u_h\\|_0.$$\n（上式交叉项 $-2\\int_0^1 w'' w\\,\\mathrm{d}x = 2\\int_0^1 (w')^2\\,\\mathrm{d}x \\geqslant 0$ 由分部积分与 $w(0)=w(1)=0$ 直接得出！）\n现在从式 (4) 出发，利用 $B$ 的对称性以及对 $w$ 的分段线性插值 $I_h w \\in V_h$ 应用 Galerkin 正交性 $B(u - u_h, I_h w) = 0$：\n$$\\|u - u_h\\|_0^2 = B(w, u - u_h) = B(u - u_h, w) = B(u - u_h, w - I_h w).$$\n依次应用 Cauchy–Schwarz 不等式、第 (b) 问的插值误差界与上述正则性先验界 $\\|w''\\|_0 \\leqslant \\|u - u_h\\|_0$：\n$$\\|u - u_h\\|_0^2 \\leqslant \\|u - u_h\\|_1 \\|w - I_h w\\|_1 \\leqslant \\|u - u_h\\|_1 \\cdot C_1 h \\|w''\\|_0 \\leqslant C_1 h \\|u - u_h\\|_1 \\|u - u_h\\|_0.$$\n若 $\\|u - u_h\\|_0 = 0$ 结论平凡成立；否则两边消去正因子 $\\|u - u_h\\|_0$ 并再代入第 (b) 问的 $H^1$ 估计 $\\|u - u_h\\|_1 \\leqslant C_1 h \\|u''\\|_0$：\n$$\\|u - u_h\\|_0 \\leqslant C_1 h \\|u - u_h\\|_1 \\leqslant C_1^2 h^2 \\|u''\\|_0 \\leqslant C_1^2 h^2 \\|f\\|_0 = O(h^2).$$\n由此严格证得 $P_1$ 有限元解在 $L^2(0, 1)$ 范数下取得高于 $H^1$ 范数一整阶的**最优二阶收敛率 $O(h^2)$**。\n\n**(d) 证明能量范数勾股恒等式 $\\|u - u_h\\|_1^2 = \\|u\\|_1^2 - C^T A C$：**\n在基函数 $\\{\\phi_1^h, \\dots, \\phi_{N_h}^h\\}$ 下，刚度矩阵 $A \\in \\mathbb{R}^{N_h \\times N_h}$ 的元素定义为\n$$A_{ij} := B(\\phi_j^h, \\phi_i^h) = \\int_0^1 \\bigl((\\phi_j^h)' (\\phi_i^h)' + \\phi_j^h \\phi_i^h\\bigr)\\,\\mathrm{d}x = A_{ji}.$$\n第一步，由 $B(v, v) = \\|v\\|_1^2$ 与 $B$ 的双线性对称性，将 $\\|u - u_h\\|_1^2$ 展开：\n$$\\|u - u_h\\|_1^2 = B(u - u_h, u - u_h) = B(u - u_h, u) - B(u - u_h, u_h).$$\n由于 $u_h \\in V_h$，由 Galerkin 正交性有 $B(u - u_h, u_h) = 0$！于是\n$$\\|u - u_h\\|_1^2 = B(u - u_h, u) = B(u, u) - B(u_h, u).$$\n再次利用对称性与 Galerkin 正交性，将 $B(u_h, u)$ 改写为：\n$$B(u_h, u) = B(u, u_h) = B(u - u_h, u_h) + B(u_h, u_h) = 0 + B(u_h, u_h) = \\|u_h\\|_1^2.$$\n由此得到 Hilbert 空间正交投影的勾股定理：\n$$\\|u - u_h\\|_1^2 = \\|u\\|_1^2 - \\|u_h\\|_1^2.$$\n第二步，将展开式 $u_h = \\sum_{j=1}^{N_h} c_j^h \\phi_j^h$ 代入 $\\|u_h\\|_1^2 = B(u_h, u_h)$：\n$$\\|u_h\\|_1^2 = B\\!\\left(\\sum_{i=1}^{N_h} c_i^h \\phi_i^h,\\; \\sum_{j=1}^{N_h} c_j^h \\phi_j^h\\right) = \\sum_{i=1}^{N_h} \\sum_{j=1}^{N_h} c_i^h B(\\phi_i^h, \\phi_j^h) c_j^h = \\sum_{i=1}^{N_h} \\sum_{j=1}^{N_h} c_i^h A_{ij} c_j^h = C^T A C.$$\n回代上式即完整证得：\n$$\\|u - u_h\\|_1^2 = \\|u\\|_1^2 - C^T A C.$$\n几何与计算意义：因为 $A$ 对称正定，随着网格不断加密嵌套（$V_{h_1} \\subset V_{h_2} \\subset \\cdots$），离散能量 $C^T A C = \\|u_h\\|_1^2$ 从下方严格单调递增逼近真实总能量 $\\|u\\|_1^2$，且该式直接用于检验能量收敛阶与后验误差估计。",
       "hasMermaid": false,
@@ -18046,7 +18046,7 @@
           "totalPages": 74
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": []
     },
     {
@@ -18375,7 +18375,7 @@
           "pdfPath": "materials/uni-quals/mit-18335-grad-exam19.pdf"
         }
       ],
-      "diagramType": "acm-newton",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [],
       "answerKeys": [
         "D"
@@ -18624,7 +18624,7 @@
           "pdfPath": "materials/uni-quals/mit-18335-grad-exam15.pdf"
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [],
       "answerKeys": [
         "C"
@@ -18707,7 +18707,7 @@
           "pdfPath": "materials/uni-quals/cu-num-prelim-aug2024.pdf"
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [],
       "answerKeys": [
         "D"
@@ -18873,7 +18873,7 @@
           "pdfPath": "materials/uni-quals/cu-num-prelim-jan2024.pdf"
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": [],
       "answerKeys": [
         "A"
@@ -18956,7 +18956,7 @@
           "pdfPath": "materials/uni-quals/eth-numcse-summer19-exam.pdf"
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": [],
       "answerKeys": [
         "C"
@@ -19122,7 +19122,7 @@
           "pdfPath": "materials/written/2026_2026_Computation.pdf"
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": [],
       "answerKeys": [
         "A"
@@ -19205,7 +19205,7 @@
           "pdfPath": "materials/uni-quals/cam-part3-2024-336-perturbation-methods.pdf"
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-asymptotic-mc",
       "verbatimFolios": [],
       "answerKeys": [
         "B"
@@ -19454,7 +19454,7 @@
           "pdfPath": "materials/written/2024_2024_Computational_Math.pdf"
         }
       ],
-      "diagramType": "acm-runge",
+      "diagramType": "acm-fft-aliasing",
       "verbatimFolios": [],
       "answerKeys": [
         "C"
@@ -19614,7 +19614,7 @@
           "excerpt": "在博士前沿卷 III 第 3 题第 (a)–(b) 问中，Dikin 椭球上的 Hessian 夹逼引理直接导出仿射不变牛顿减量 $\\lambda(x)$ 的单步二次收缩界，从而奠定多项式时间路径跟踪复杂度。"
         }
       ],
-      "diagramType": "acm-newton",
+      "diagramType": "acm-bfgs-steepest",
       "verbatimFolios": [],
       "answerKeys": [
         "B"
@@ -19697,7 +19697,7 @@
           "pdfPath": "materials/uni-quals/mit-18335-grad-exam15.pdf"
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [],
       "answerKeys": [
         "C"
@@ -19863,7 +19863,7 @@
           "pdfPath": "materials/written/2026_2026_Computation.pdf"
         }
       ],
-      "diagramType": "acm-svd-cg",
+      "diagramType": "acm-qr-householder",
       "verbatimFolios": [],
       "answerKeys": [
         "D"
@@ -20051,7 +20051,7 @@
         },
         {
           "key": "D",
-          "text": "辛方法对任意非可积光滑哈密顿量 $H$ 均能做到 $H(z_n) \\equiv H(z_0)$ 严格零漂移，误差不依赖步长 $h$"
+          "text": "辛方法对任意非可积光滑哈密顿量 $H$ 均能做到 $H(z_n) \\equiv H(z_0)$ 严格无漂移，误差不依赖步长 $h$"
         }
       ],
       "answerMarkdown": "**正确答案：C**\n\n**核心引理推导：** 对变分切向量 $\\delta z_n$ 计算单步辛二形式改变量：\n$$\\delta z_{n+1}^T J \\delta \\tilde{z}_{n+1} - \\delta z_n^T J \\delta \\tilde{z}_n = -h^2 \\sum_{i,j=1}^s (b_i a_{ij} + b_j a_{ji} - b_i b_j) \\, \\delta K_i^T J \\delta \\tilde{K}_j$$\n（推导中关键使用了哈密顿雅可比矩阵的反对称性质 $J f'(Z_i) + f'(Z_i)^T J = 0$，从而自动消去 $O(h)$ 项）。因此只要 $M_{ij} = b_i a_{ij} + b_j a_{ji} - b_i b_j = 0$ 对所有 $i, j$ 成立（例如全部 $s$ 级 $2s$ 阶 Gauss–Legendre 隐式配置方法），单步数值流严格辛保结构！在解析哈密顿量下，后向误差分析将截断修正方程写成同样具有哈密顿结构的系统 $\\dot{\\tilde{z}} = J^{-1}\\nabla \\tilde{H}_h(\\tilde{z})$（其中 $\\tilde{H}_h = H + O(h^p)$），余项在最优截断阶数 $N \\sim c/h$ 时呈指数小 $O(e^{-c/h})$，从而保证 $|H(z_n) - H(z_0)| = O(h^p)$ 在指数长时间尺度 $t \\leqslant e^{c/h}$ 内无长期线性漂移。\n\n**干扰项辨析：**\n- **A 错误：** $M \\succeq 0$ 仅保证耗散系统的 B-稳定性，保持辛结构严格要求等式 $M = 0$；且辛方法对一般非二次哈密顿量保持的是修正哈密顿量，不是精确保持原 $H$。\n- **B 错误：** 对任意显式 RK 方法，$a_{ii} = 0$ 迫使 $M_{ii} = -b_i^2 = 0 \\implies b_i = 0$，与相容性 $\\sum b_i = 1$ 矛盾！故不存在显式辛 Runge–Kutta 方法（显式辛积分必须利用可分结构采用 Störmer–Verlet 等分裂格式）。\n- **D 错误：** 根据 Ge–Marsden 定理，一般不可积系统不存在同时严格保辛又严格保能的固定步长数值映射；辛方法实现的是 $O(h^p)$ 有界振荡近守恒。",
@@ -20100,7 +20100,7 @@
           "excerpt": "在博士前沿卷 II 第 1 题第 (a) 与 (c) 问中，Cooper 辛条件 $M = 0$ 与修正哈密顿量后向误差分析共同解释了辛积分器在指数长时间内的近能量守恒机制。"
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": [],
       "answerKeys": [
         "C"
@@ -20177,7 +20177,7 @@
           "excerpt": "在博士前沿卷 II 第 2 题第 (b) 问中，Fortin 算子引理是将连续 Stokes 空间的 inf-sup 稳定性定量传递到离散混合元空间对 $(V_h, Q_h)$ 的标准核心工具。"
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": [],
       "answerKeys": [
         "D"
@@ -20260,7 +20260,7 @@
           "pdfPath": "materials/finals/individual_2024_ACM_Individual.pdf"
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": [],
       "answerKeys": [
         "B"
@@ -20337,7 +20337,7 @@
           "excerpt": "在博士前沿卷 III 第 1 题第 (a) 问中，对凸 $L$-光滑函数将单步下降引理与凸性合成，结合 $t_{k+1}^2 - t_{k+1} \\leqslant t_k^2$ 推出离散 Lyapunov 势能单调递减，一步锁定 $O(1/k^2)$ 收敛率。"
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-bfgs-steepest",
       "verbatimFolios": [],
       "answerKeys": [
         "A"
@@ -20497,7 +20497,7 @@
           "pdfPath": "materials/written/2026_2026_Computation.pdf"
         }
       ],
-      "diagramType": "acm-kkt-cvx",
+      "diagramType": "acm-bfgs-steepest",
       "verbatimFolios": [],
       "answerKeys": [
         "D"
@@ -20878,7 +20878,7 @@
           "pdfPath": "materials/uni-quals/cam-part3-2024-341-numerical-de.pdf"
         }
       ],
-      "diagramType": "acm-stiff-ode",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": []
     },
     {
@@ -20941,7 +20941,7 @@
           "pdfPath": "materials/uni-quals/cam-part3-2024-341-numerical-de.pdf"
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-symplectic-ode",
       "verbatimFolios": []
     },
     {
@@ -21004,7 +21004,7 @@
           "pdfPath": "materials/uni-quals/umd-num-analysis-quals-archive.pdf"
         }
       ],
-      "diagramType": "acm-cfl-pde",
+      "diagramType": "acm-fem-galerkin",
       "verbatimFolios": []
     },
     {
@@ -21015,7 +21015,7 @@
       "score": "10 分",
       "stemMarkdown": "**【核心引理独立证明 · 凸分析与近端算子】** 设 $f : \\mathbb{R}^n \\to \\mathbb{R} \\cup \\{+\\infty\\}$ 为真、闭（下半连续）、凸函数，其近端算子与 Fenchel 共轭分别定义为\n$$\\operatorname{prox}_f(y) := \\arg\\min_{u \\in \\mathbb{R}^n} \\left\\{ f(u) + \\frac{1}{2}\\|u - y\\|_2^2 \\right\\}, \\qquad f^*(z) := \\sup_{x \\in \\mathbb{R}^n} \\bigl\\{ \\langle z, x \\rangle - f(x) \\bigr\\}.$$\n\n1. 证明近端算子的次微分充要刻画：$x = \\operatorname{prox}_f(y) \\iff y - x \\in \\partial f(x)$；\n2. 结合 Fenchel–Young 对偶互逆定理（$z \\in \\partial f(x) \\iff x \\in \\partial f^*(z)$），证明对任意 $t > 0$ 与 $y \\in \\mathbb{R}^n$ 成立**广义 Moreau 恒等式**：\n$$\\operatorname{prox}_{tf}(y) = y - t\\operatorname{prox}_{t^{-1}f^*}\\!\\left(\\frac{y}{t}\\right);$$\n3. 设 $C \\subset \\mathbb{R}^n$ 为非空紧凸集，支承函数 $\\phi(x) := \\max_{v \\in C} \\langle x, v \\rangle$，推导出 $\\operatorname{prox}_{t\\phi}(y) = y - t P_C(y/t)$。",
       "options": [],
-      "answerMarkdown": "**独立引理完整证明（广义 Moreau 恒等式与支承函数近端算子的投影表示）：**\n\n**第一步：近端算子的存在唯一性与次微分充要刻画**\n给定 $y \\in \\mathbb{R}^n$，记目标函数 $\\Psi(u) := f(u) + \\frac{1}{2}\\|u - y\\|_2^2$。因为 $f$ 是真、闭、凸函数而 $\\frac{1}{2}\\|u - y\\|_2^2$ 是全空间连续的 $1$-强凸函数，故 $\\Psi$ 真、闭且 $1$-强凸（特别具有强制性 $\\Psi(u) \\to +\\infty$ 当 $\\|u\\|_2 \\to \\infty$），因此全局极小点 $x = \\operatorname{prox}_f(y)$ 存在且唯一。\n由 Fermat 凸极值充要条件，$x$ 是 $\\Psi$ 的全局极小点当且仅当 $0 \\in \\partial \\Psi(x)$。因二次项 $\\frac{1}{2}\\|u - y\\|_2^2$ 在全空间连续可微（满足 Moreau–Rockafellar 和法则），次微分可直接拆分：\n$$0 \\in \\partial\\!\\left(f(\\cdot) + \\frac{1}{2}\\|\\cdot - y\\|_2^2\\right)(x) = \\partial f(x) + \\{x - y\\}.$$\n移项即得精确充要条件：\n$$x = \\operatorname{prox}_f(y) \\iff y - x \\in \\partial f(x).$$\n（直接展开定义亦可一眼确认：$y - x \\in \\partial f(x) \\iff f(u) \\geqslant f(x) + \\langle y - x, u - x \\rangle$，移项并两边加 $\\frac{1}{2}\\|u - x\\|_2^2$ 等价于 $f(u) + \\frac{1}{2}\\|u - y\\|_2^2 \\geqslant f(x) + \\frac{1}{2}\\|x - y\\|_2^2 + \\frac{1}{2}\\|u - x\\|_2^2$。）\n\n**第二步：广义 Moreau 恒等式的严格证明**\n固定任意步长 $t > 0$ 与向量 $y \\in \\mathbb{R}^n$，令 $x := \\operatorname{prox}_{tf}(y)$，并定义对偶变量\n$$z := \\frac{y - x}{t} \\iff x = y - t z.$$\n首先对真闭凸函数 $tf$ 应用第一步的次微分充要条件，并利用正数倍次微分齐次性 $\\partial(tf)(x) = t\\,\\partial f(x)$：\n$$x = \\operatorname{prox}_{tf}(y) \\iff y - x \\in t\\,\\partial f(x) \\iff z = \\frac{y - x}{t} \\in \\partial f(x).$$\n接下来回忆并简证真闭凸函数的 Fenchel–Young 对偶等价性：$z \\in \\partial f(x)$ 等价于 $f(x) + f^*(z) = \\langle z, x \\rangle$；由 Fenchel–Moreau 双共轭定理 $f^{**} = f$，该等式关于 $(x, f)$ 与 $(z, f^*)$ 完全对称，即等价于 $f^*(z) + f^{**}(x) = \\langle x, z \\rangle \\iff x \\in \\partial f^*(z)$。\n因此上述条件进一步等价于\n$$x \\in \\partial f^*(z).$$\n将 $x = y - tz$ 代入并两边同除以 $t > 0$：\n$$\\frac{y}{t} - z = \\frac{x}{t} \\in t^{-1} \\partial f^*(z) = \\partial\\bigl(t^{-1} f^*\\bigr)(z).$$\n最后对真闭凸函数 $t^{-1} f^*$ 反向应用第一步的次微分充要条件（此时参考点为 $y/t$），得到\n$$z = \\operatorname{prox}_{t^{-1} f^*}\\!\\left(\\frac{y}{t}\\right).$$\n代回 $x = y - tz$，即完整证得广义 Moreau 恒等式：\n$$\\operatorname{prox}_{tf}(y) = y - t\\operatorname{prox}_{t^{-1} f^*}\\!\\left(\\frac{y}{t}\\right).$$\n\n**第三步：紧凸集支承函数的近端算子投影公式**\n记紧凸集 $C$ 的示性函数为 $I_C(v) = 0$（$v \\in C$）或 $+\\infty$（$v \\notin C$）。由于 $C$ 非空闭凸，$I_C$ 是真闭凸函数，其 Fenchel 共轭恰为支承函数 $\\phi$：\n$$I_C^*(x) = \\sup_{v \\in \\mathbb{R}^n}\\bigl\\{\\langle x, v \\rangle - I_C(v)\\bigr\\} = \\max_{v \\in C} \\langle x, v \\rangle = \\phi(x).$$\n由 Fenchel–Moreau 双共轭定理立得 $\\phi^*(v) = I_C^{**}(v) = I_C(v)$。因示性函数乘以任意正数 $t^{-1} > 0$ 保持不变（$t^{-1} I_C \\equiv I_C$），其近端算子即为欧氏投影：\n$$\\operatorname{prox}_{t^{-1} \\phi^*}(u) = \\operatorname{prox}_{I_C}(u) = \\arg\\min_{v \\in C} \\frac{1}{2}\\|v - u\\|_2^2 = P_C(u).$$\n代入第二步的广义 Moreau 恒等式，立即导出\n$$\\operatorname{prox}_{t\\phi}(y) = y - t P_C\\!\\left(\\frac{y}{t}\\right).$$\n**算法应用威力：** 当原函数 $\\phi$ 是任意范数（如 $\\ell_1$、$\\ell_2$、核范数）或母题中的前 $k$ 大分量和 $h(x)$ 时，它正是对偶单位球或截断单纯形的支承函数；该引理把复杂的非光滑近端计算一律转化为简单的凸集投影减法（如软阈值、块收缩与一维断点投影）。",
+      "answerMarkdown": "**独立引理完整证明（广义 Moreau 恒等式与支承函数近端算子的投影表示）：**\n\n**第一步：近端算子的存在唯一性与次微分充要刻画**\n给定 $y \\in \\mathbb{R}^n$，记目标函数 $\\Psi(u) := f(u) + \\frac{1}{2}\\|u - y\\|_2^2$。因为 $f$ 是真、闭、凸函数而 $\\frac{1}{2}\\|u - y\\|_2^2$ 是全空间连续的 $1$-强凸函数，故 $\\Psi$ 真、闭且 $1$-强凸（特别具有强制性 $\\Psi(u) \\to +\\infty$ 当 $\\|u\\|_2 \\to \\infty$），因此全局极小点 $x = \\operatorname{prox}_f(y)$ 存在且唯一。\n由 Fermat 凸极值充要条件，$x$ 是 $\\Psi$ 的全局极小点当且仅当 $0 \\in \\partial \\Psi(x)$。因二次项 $\\frac{1}{2}\\|u - y\\|_2^2$ 在全空间连续可微（满足 Moreau–Rockafellar 和法则），次微分可直接拆分：\n$$0 \\in \\partial\\!\\left(f(\\cdot) + \\frac{1}{2}\\|\\cdot - y\\|_2^2\\right)(x) = \\partial f(x) + \\{x - y\\}.$$\n移项即得精确充要条件：\n$$x = \\operatorname{prox}_f(y) \\iff y - x \\in \\partial f(x).$$\n（直接展开定义亦可一眼确认：$y - x \\in \\partial f(x) \\iff f(u) \\geqslant f(x) + \\langle y - x, u - x \\rangle$，移项并两边加 $\\frac{1}{2}\\|u - x\\|_2^2$ 等价于 $f(u) + \\frac{1}{2}\\|u - y\\|_2^2 \\geqslant f(x) + \\frac{1}{2}\\|x - y\\|_2^2 + \\frac{1}{2}\\|u - x\\|_2^2$。）\n\n**第二步：广义 Moreau 恒等式的严格证明**\n固定任意步长 $t > 0$ 与向量 $y \\in \\mathbb{R}^n$，令 $x := \\operatorname{prox}_{tf}(y)$，并定义对偶变量\n$$z := \\frac{y - x}{t} \\iff x = y - t z.$$\n首先对真闭凸函数 $tf$ 应用第一步的次微分充要条件，并利用正数倍次微分齐次性 $\\partial(tf)(x) = t\\,\\partial f(x)$：\n$$x = \\operatorname{prox}_{tf}(y) \\iff y - x \\in t\\,\\partial f(x) \\iff z = \\frac{y - x}{t} \\in \\partial f(x).$$\n接下来回忆并简证真闭凸函数的 Fenchel–Young 对偶等价性：$z \\in \\partial f(x)$ 等价于 $f(x) + f^*(z) = \\langle z, x \\rangle$；由 Fenchel–Moreau 双共轭定理 $f^{\\ast\\ast} = f$，该等式关于 $(x, f)$ 与 $(z, f^*)$ 完全对称，即等价于 $f^*(z) + f^{\\ast\\ast}(x) = \\langle x, z \\rangle \\iff x \\in \\partial f^*(z)$。\n因此上述条件进一步等价于\n$$x \\in \\partial f^*(z).$$\n将 $x = y - tz$ 代入并两边同除以 $t > 0$：\n$$\\frac{y}{t} - z = \\frac{x}{t} \\in t^{-1} \\partial f^*(z) = \\partial\\bigl(t^{-1} f^*\\bigr)(z).$$\n最后对真闭凸函数 $t^{-1} f^*$ 反向应用第一步的次微分充要条件（此时参考点为 $y/t$），得到\n$$z = \\operatorname{prox}_{t^{-1} f^*}\\!\\left(\\frac{y}{t}\\right).$$\n代回 $x = y - tz$，即完整证得广义 Moreau 恒等式：\n$$\\operatorname{prox}_{tf}(y) = y - t\\operatorname{prox}_{t^{-1} f^*}\\!\\left(\\frac{y}{t}\\right).$$\n\n**第三步：紧凸集支承函数的近端算子投影公式**\n记紧凸集 $C$ 的示性函数为 $I_C(v) = 0$（$v \\in C$）或 $+\\infty$（$v \\notin C$）。由于 $C$ 非空闭凸，$I_C$ 是真闭凸函数，其 Fenchel 共轭恰为支承函数 $\\phi$：\n$$I_C^*(x) = \\sup_{v \\in \\mathbb{R}^n}\\bigl\\{\\langle x, v \\rangle - I_C(v)\\bigr\\} = \\max_{v \\in C} \\langle x, v \\rangle = \\phi(x).$$\n由 Fenchel–Moreau 双共轭定理立得 $\\phi^*(v) = I_C^{\\ast\\ast}(v) = I_C(v)$。因示性函数乘以任意正数 $t^{-1} > 0$ 保持不变（$t^{-1} I_C \\equiv I_C$），其近端算子即为欧氏投影：\n$$\\operatorname{prox}_{t^{-1} \\phi^*}(u) = \\operatorname{prox}_{I_C}(u) = \\arg\\min_{v \\in C} \\frac{1}{2}\\|v - u\\|_2^2 = P_C(u).$$\n代入第二步的广义 Moreau 恒等式，立即导出\n$$\\operatorname{prox}_{t\\phi}(y) = y - t P_C\\!\\left(\\frac{y}{t}\\right).$$\n**算法应用威力：** 当原函数 $\\phi$ 是任意范数（如 $\\ell_1$、$\\ell_2$、核范数）或母题中的前 $k$ 大分量和 $h(x)$ 时，它正是对偶单位球或截断单纯形的支承函数；该引理把复杂的非光滑近端计算一律转化为简单的凸集投影减法（如软阈值、块收缩与一维断点投影）。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,

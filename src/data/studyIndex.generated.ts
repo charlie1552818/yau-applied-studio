@@ -243,7 +243,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "Fenchel-Legendre 凸共轭、次微分、近端算子与 $\\ell_1$ 稀疏恢复",
       "syllabusTag": "Module 6 · 共轭、次微分与近端算子",
       "anchorCount": 2,
-      "searchText": "Fenchel-Legendre 凸共轭、次微分、近端算子与 $\\ell_1$ 稀疏恢复 Module 6 · 共轭、次微分与近端算子 Log-Sum-Exp $\\operatorname{lse}(z)=\\log\\sum e^{z_i}$ 的共轭为单纯形负熵 $\\sum y_i\\log y_i$，双共轭 $\\operatorname{lse}^{**}=\\operatorname{lse}$ 立即导出 Softmax 变分原理（2025 Team P2） 次微分运算法则（2026 P6）：$f(x)=\\max_i"
+      "searchText": "Fenchel-Legendre 凸共轭、次微分、近端算子与 $\\ell_1$ 稀疏恢复 Module 6 · 共轭、次微分与近端算子 Log-Sum-Exp $\\operatorname{lse}(z)=\\log\\sum e^{z_i}$ 的共轭为单纯形负熵 $\\sum y_i\\log y_i$，双共轭 $\\operatorname{lse}^{\\ast\\ast}=\\operatorname{lse}$ 立即导出 Softmax 变分原理（2025 Team P2） 次微分运算法则（2026 P6）：$f(x)="
     },
     {
       "id": "kc-ch6-3",

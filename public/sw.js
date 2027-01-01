@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'yau-applied-studio-shell-v37';
-const RUNTIME_CACHE = 'yau-applied-studio-runtime-v37';
+const SHELL_CACHE = 'yau-applied-studio-shell-v38';
+const RUNTIME_CACHE = 'yau-applied-studio-runtime-v38';
 const MAX_RUNTIME_ENTRIES = 56;
 
 const BASE = self.registration.scope;

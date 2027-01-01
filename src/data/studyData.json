@@ -278,7 +278,7 @@
           "page": "P.116",
           "searchPrefix": "*3.5 CONVERGENCE OF THE NEWTON AND SECANT METHOD",
           "fullText": "Conte & de Boor §3.5 Convergence of the Newton and Secant Methods：在单根邻域内，牛顿法呈现二次收敛（有效数字每步翻倍），而割线法每次迭代仅需一次函数求值，收敛阶为黄金比例 $\\frac{1+\\sqrt{5}}{2}\\approx 1.618$。",
-          "highlight": "在单根邻域内，牛顿法呈现二次收敛，而割线法收敛阶为黄金比例 $\\frac{1+\\sqrt{5}}{2}\\approx 1.618$",
+          "highlight": "在单根邻域内，牛顿法呈现二次收敛（有效数字每步翻倍），而割线法每次迭代仅需一次函数求值，收敛阶为黄金比例 $\\frac{1+\\sqrt{5}}{2}\\approx 1.618$",
           "marginNote": "单根 $p=2$，重根 $p=1$（系数 $(m-1)/m$），两点法可至 $p=3$"
         }
       ],
@@ -399,7 +399,7 @@
           "page": "P.125",
           "searchPrefix": "C H A P T E R 6 Eigenvectors CONTENTS 6.1 Motiva",
           "fullText": "ETH NumCSE Ch.6 Eigenvectors：特征值算法无法通过有限次代数根式求得，必须依赖幂迭代、子空间迭代与带位移 QR 迭代，先经 Householder 相似约化为上 Hessenberg / 对称三对角形再高速收敛。",
-          "highlight": "特征值算法必须依赖幂迭代、子空间迭代与带位移 QR 迭代",
+          "highlight": "必须依赖幂迭代、子空间迭代与带位移 QR 迭代",
           "marginNote": "带位移 QR 累计分解：$\\hat{Q}_{k+1}\\hat{R}_{k+1}=\\prod_{i=0}^k(A-\\sigma_i I)$"
         },
         {
@@ -462,7 +462,7 @@
           "page": "P.133",
           "searchPrefix": "4.1. JACOBI, GAUSS-SEIDEL, AND SOR 113 for the J",
           "fullText": "Saad §4.1 Jacobi, Gauss-Seidel, and SOR：矩阵分裂 $A=M-N$ 诱导的定常迭代 $x^{(k+1)}=M^{-1}Nx^{(k)}+M^{-1}b$ 对任意初值收敛当且仅当迭代矩阵谱半径 $\\rho(M^{-1}N)<1$。",
-          "highlight": "矩阵分裂 $A=M-N$ 诱导的定常迭代收敛当且仅当 $\\rho(M^{-1}N)<1$",
+          "highlight": "矩阵分裂 $A=M-N$ 诱导的定常迭代 $x^{(k+1)}=M^{-1}Nx^{(k)}+M^{-1}b$ 对任意初值收敛当且仅当迭代矩阵谱半径 $\\rho(M^{-1}N)<1$",
           "marginNote": "三对角矩阵记住 $\\rho(B_{GS}) = \\rho(B_J)^2$"
         }
       ],
@@ -776,7 +776,7 @@
           "page": "P.105",
           "searchPrefix": "3.3 The conjugate function 91 f(x) (0, −f ∗(y))",
           "fullText": "Boyd & Vandenberghe §3.3 The Conjugate Function：函数 $f$ 的凸共轭 $f^*(y)=\\sup_x(y^Tx-f(x))$ 作为仿射函数的逐点上确界恒为闭凸函数，且满足 Fenchel 不等式 $f(x)+f^*(y)\\ge y^Tx$。",
-          "highlight": "凸共轭 $f^*(y)=\\sup_x(y^Tx-f(x))$ 恒为闭凸函数，且满足 Fenchel 不等式",
+          "highlight": "凸共轭 $f^*(y)=\\sup_x(y^Tx-f(x))$ 作为仿射函数的逐点上确界恒为闭凸函数，且满足 Fenchel 不等式",
           "marginNote": "LSE $\\leftrightarrow$ 单纯形负熵；$f^*(y)$ 是强对偶与 Softmax 核心"
         },
         {
@@ -790,7 +790,7 @@
           "page": "P.481",
           "searchPrefix": "9.3 Gradient descent method 467 step length that",
           "fullText": "Boyd & Vandenberghe §9.3 Gradient Descent Method：对 $\\mu$-强凸且 $L$-光滑目标，定步长或回溯线搜索梯度下降以条件数比 $\\kappa=L/\\mu$ 控制线性收敛速率，当步长 $\\alpha > 2/L$ 时发散振荡。",
-          "highlight": "对 $\\mu$-强凸且 $L$-光滑目标，梯度下降以条件数比 $\\kappa=L/\\mu$ 控制线性收敛速率",
+          "highlight": "对 $\\mu$-强凸且 $L$-光滑目标，定步长或回溯线搜索梯度下降以条件数比 $\\kappa=L/\\mu$ 控制线性收敛速率",
           "marginNote": "GD 稳定步长上界 $\\alpha < 2/L$，最优定步长 $\\alpha = 2/(L+\\mu)$"
         }
       ],
